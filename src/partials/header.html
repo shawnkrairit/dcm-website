@@ -1,0 +1,44 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="DCM home" data-th-al="หน้าแรก DCM">
+      <img src="assets/img/dcm-logo.png" alt="" width="44" height="45">
+      <span class="brand__name" data-th="ดิจิทัล คอร์ปอเรท<br>เมเนจเมนท์">Digital Corporate<br>Management</span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-th-al="เมนูหลัก" data-nav>
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a class="nav__link" href="index.html" data-key="home" data-th="หน้าแรก">Home</a>
+      <a class="nav__link" href="about.html" data-key="about" data-th="เกี่ยวกับเรา">About</a>
+      <a class="nav__link" href="solutions.html" data-key="solutions" data-th="โซลูชัน">Solutions</a>
+      <a class="nav__link" href="products.html" data-key="products" data-th="ผลิตภัณฑ์">Products</a>
+      <a class="nav__link" href="contact.html" data-key="contact" data-th="ติดต่อเรา">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="lang" type="button" data-lang-toggle aria-label="Switch language: English or Thai" data-th-al="เปลี่ยนภาษา: อังกฤษหรือไทย">
+        <span class="lang__thumb" aria-hidden="true"></span>
+        <span class="lang__opt" data-l="en" lang="en">EN</span>
+        <span class="lang__opt" data-l="th" lang="th">ไทย</span>
+      </button>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html?subject=demo" data-th="ขอทดลองใช้งาน">Request a demo</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-th-al="เปิดเมนู" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <nav class="mobile-menu__nav" aria-label="Mobile" data-th-al="เมนูมือถือ">
+    <a href="index.html" data-key="home" data-th="หน้าแรก">Home</a>
+    <a href="about.html" data-key="about" data-th="เกี่ยวกับเรา">About</a>
+    <a href="solutions.html" data-key="solutions" data-th="โซลูชัน">Solutions</a>
+    <a href="products.html" data-key="products" data-th="ผลิตภัณฑ์">Products</a>
+    <a href="contact.html" data-key="contact" data-th="ติดต่อเรา">Contact</a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--primary btn--lg btn--block" href="contact.html?subject=demo" data-th="ขอทดลองใช้งาน">Request a demo</a>
+    <a class="mobile-menu__line" href="mailto:contact@dcm.co.th"><svg class="i"><use href="#i-mail"/></svg>contact@dcm.co.th</a>
+    <a class="mobile-menu__line" href="tel:+6622330055"><svg class="i"><use href="#i-phone"/></svg>+66 2 233 0055</a>
+  </div>
+</div>

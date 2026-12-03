@@ -1,0 +1,7 @@
+# Build output: GitHub Actions rebuilds it on every push
+site/
+
+# macOS and Python leftovers
+.DS_Store
+__pycache__/
+*.pyc

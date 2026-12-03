@@ -1,0 +1,175 @@
+<!--{"key": "contact", "title_en": "Contact | DCM", "title_th": "ติดต่อเรา | DCM", "desc": "Talk to DCM about DTime, Dmeets or custom software. Email contact@dcm.co.th, call +66 2 233 0055, or visit us at Charn Issara Tower 1, Bangkok."}-->
+<section class="page-hero">
+  <div class="timegrid" aria-hidden="true"></div>
+  <div class="container">
+    <ol class="crumbs" data-anim="1">
+      <li><a href="index.html" data-th="หน้าแรก">Home</a></li>
+      <li aria-current="page" data-th="ติดต่อเรา">Contact</li>
+    </ol>
+    <h1 class="h-1" data-anim="1" data-th="ติดต่อเรา">Contact us</h1>
+    <p class="lead" data-anim="2" data-th="มีคำถามหรือข้อสงสัย? ส่งข้อความหาเราแล้วทีมงานจะติดต่อกลับโดยเร็วที่สุด">Have a question? Send us a message and we'll get back to you as soon as possible.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:clamp(32px,4vw,56px)">
+  <div class="container contact">
+    <div class="contact__info">
+      <h2 class="h-3" data-th="ช่องทางติดต่อ">Get in touch</h2>
+      <p data-th="ไม่ว่าคุณจะสนใจผลิตภัณฑ์ ต้องการความช่วยเหลือ หรืออยากพูดคุยเกี่ยวกับโซลูชันที่เหมาะกับธุรกิจของคุณ ทีมงานของเราพร้อมให้คำแนะนำเสมอ">Whether you're interested in our products, need support or want to discuss a custom solution, our team is here to help.</p>
+
+      <ul class="channels">
+        <li class="channel">
+          <span class="icon-tile"><svg class="i"><use href="#i-mail"/></svg></span>
+          <div>
+            <h3 data-th="อีเมล">Email</h3>
+            <a href="mailto:contact@dcm.co.th">contact@dcm.co.th</a><button class="copy-btn" type="button" data-copy="contact@dcm.co.th" data-th="คัดลอก">Copy</button>
+            <small data-th="สำหรับการสอบถามทั่วไป">For general inquiries</small>
+          </div>
+        </li>
+        <li class="channel">
+          <span class="icon-tile"><svg class="i"><use href="#i-phone"/></svg></span>
+          <div>
+            <h3 data-th="โทรศัพท์">Phone</h3>
+            <a href="tel:+6622330055">+66 2 233 0055</a>
+            <small data-th="จันทร์-ศุกร์ 09.00-18.00 น.">Mon to Fri, 9:00 to 18:00</small>
+          </div>
+        </li>
+        <li class="channel">
+          <span class="icon-tile"><svg class="i"><use href="#i-pin"/></svg></span>
+          <div>
+            <h3 data-th="สำนักงาน">Office</h3>
+            <address data-th="942/69 อาคารชาญอิสสระ ทาวเวอร์ 1 ชั้น 2 ถนนพระรามที่ 4 แขวงสุริยวงศ์ เขตบางรัก กรุงเทพมหานคร 10500">942/69 2nd Floor, Charn Issara Tower 1, Rama IV Road, Suriya Wong, Bang Rak, Bangkok 10500</address>
+            <a class="link" style="margin-top:6px" href="https://www.google.com/maps/search/?api=1&amp;query=Charn+Issara+Tower+1+Rama+IV+Road+Bangkok" target="_blank" rel="noopener"><span data-th="เปิดใน Google Maps">Open in Google Maps</span><svg class="i"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </li>
+        <li class="channel">
+          <span class="icon-tile"><svg class="i"><use href="#i-clock"/></svg></span>
+          <div>
+            <h3 data-th="เวลาทำการ">Business hours</h3>
+            <ul class="hours">
+              <li><span data-th="จันทร์ - ศุกร์">Monday to Friday</span><span data-th="09.00 - 18.00 น.">9:00 to 18:00</span></li>
+              <li><span data-th="เสาร์ - อาทิตย์">Saturday and Sunday</span><span data-th="ปิดทำการ">Closed</span></li>
+            </ul>
+            <div class="open-state" data-open-state aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span></span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!--
+      Delivery: with data-endpoint empty, "Send by email" opens the visitor's email app with the
+      message addressed to data-to. To send straight from the page instead, set data-endpoint to a
+      form service or your own API that accepts a JSON POST (for example a Formspree form URL).
+    -->
+    <div class="form-card" data-form-card data-mode="mail" data-to="contact@dcm.co.th" data-endpoint="">
+      <div data-form-intro>
+        <h2 data-th="ส่งข้อความถึงเรา">Send us a message</h2>
+        <p style="margin-top:8px;color:var(--slate);font-size:.9375rem" data-th="เราตอบกลับทุกคำถามภายใน 24 ชั่วโมงทำการ หากเป็นเรื่องเร่งด่วน กรุณาโทรหาเราโดยตรง">We reply to every inquiry within 24 business hours. For urgent matters, please call us.</p>
+      </div>
+
+      <form class="form" data-contact-form novalidate>
+        <div class="field">
+          <label for="f-name"><span data-th="ชื่อ-นามสกุล">Full name</span> <em aria-hidden="true">*</em></label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name" data-th-ph="ชื่อของคุณ" aria-describedby="e-name">
+          <span class="err" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="f-company" data-th="บริษัท">Company</label>
+          <input class="input" id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company name" data-th-ph="ชื่อบริษัท">
+        </div>
+        <div class="field">
+          <label for="f-email"><span data-th="อีเมล">Email</span> <em aria-hidden="true">*</em></label>
+          <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="name@company.com" aria-describedby="e-email">
+          <span class="err" id="e-email"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone" data-th="โทรศัพท์">Phone</label>
+          <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+66 8X XXX XXXX">
+        </div>
+        <div class="field field--full">
+          <label for="f-subject"><span data-th="หัวข้อ">Subject</span> <em aria-hidden="true">*</em></label>
+          <select class="input" id="f-subject" name="subject" required aria-describedby="e-subject">
+            <option value="" data-th="เลือกหัวข้อ">Select a subject</option>
+            <option value="demo" data-th="ขอทดลองใช้ผลิตภัณฑ์">Request a product demo</option>
+            <option value="sales" data-th="สอบถามการขาย">Sales inquiry</option>
+            <option value="support" data-th="ความช่วยเหลือด้านเทคนิค">Technical support</option>
+            <option value="custom" data-th="โซลูชันเฉพาะ">Custom solution</option>
+            <option value="partnership" data-th="โอกาสความร่วมมือ">Partnership opportunity</option>
+            <option value="other" data-th="อื่นๆ">Other</option>
+          </select>
+          <span class="err" id="e-subject"></span>
+        </div>
+        <div class="field field--full">
+          <label for="f-message"><span data-th="ข้อความ">Message</span> <em aria-hidden="true">*</em></label>
+          <textarea class="input" id="f-message" name="message" rows="5" maxlength="1000" required placeholder="How can we help?" data-th-ph="ให้เราช่วยอะไรได้บ้าง?" aria-describedby="e-message"></textarea>
+          <span class="err" id="e-message"></span>
+          <span class="counter" data-counter aria-hidden="true"></span>
+        </div>
+        <div class="field field--full">
+          <label class="consent-check">
+            <input type="checkbox" name="consent" aria-describedby="e-consent">
+            <span data-th='ฉันยินยอมให้ DCM ใช้ข้อมูลนี้เพื่อตอบกลับคำถามของฉัน ตาม<a href="privacy-policy.html">นโยบายความเป็นส่วนตัว</a>'>I agree that DCM may use these details to reply to my inquiry, as described in the <a href="privacy-policy.html">privacy policy</a>.</span>
+          </label>
+          <span class="err" id="e-consent"></span>
+        </div>
+        <div class="form__submit">
+          <button class="btn btn--primary btn--lg" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <svg class="i"><use href="#i-send"/></svg>
+            <span data-mode-only="post" data-th="ส่งข้อความ">Send message</span>
+            <span data-mode-only="mail" data-th="ส่งทางอีเมล">Send by email</span>
+          </button>
+          <small data-th="* จำเป็นต้องกรอก">* Required</small>
+          <p class="form__note" data-mode-only="mail" data-th="ปุ่มนี้จะเปิดแอปอีเมลของคุณ พร้อมข้อความที่ส่งถึง contact@dcm.co.th">This opens your email app with your message addressed to contact@dcm.co.th.</p>
+          <p class="form__alert" role="alert" data-form-alert hidden></p>
+        </div>
+      </form>
+
+      <div class="sent" data-sent hidden>
+        <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <h2 tabindex="-1" data-th="ส่งข้อความแล้ว">Message sent</h2>
+        <p data-th="ขอบคุณที่ติดต่อเรา ทีมงานจะตอบกลับทางอีเมลภายใน 24 ชั่วโมงทำการ">Thanks for getting in touch. Our team will reply by email within 24 business hours.</p>
+        <button class="btn btn--ghost" type="button" data-again data-th="ส่งข้อความอีกครั้ง">Send another message</button>
+      </div>
+
+      <div class="sent" data-handoff hidden>
+        <span class="tick tick--mail"><svg class="i"><use href="#i-mail"/></svg></span>
+        <h2 tabindex="-1" data-th="กด &quot;ส่ง&quot; ในแอปอีเมลของคุณ">Press Send in your email app</h2>
+        <p data-th="เราเปิดอีเมลถึง contact@dcm.co.th พร้อมข้อความของคุณไว้แล้ว เมื่อกดส่ง ทีมงานจะตอบกลับภายใน 24 ชั่วโมงทำการ">We've opened an email to contact@dcm.co.th with your message filled in. Once you send it, our team will reply within 24 business hours.</p>
+        <p class="sent__help" data-th="แอปอีเมลไม่เปิดขึ้นมา? คัดลอกข้อความแล้วส่งถึง contact@dcm.co.th จากอีเมลใดก็ได้">No email app opened? Copy your message and send it to contact@dcm.co.th from any email account.</p>
+        <div class="sent__actions">
+          <button class="btn btn--primary" type="button" data-copy-message><svg class="i"><use href="#i-file"/></svg><span data-th="คัดลอกข้อความ">Copy message</span></button>
+          <a class="btn btn--ghost" href="mailto:contact@dcm.co.th" data-mail-again data-th="เปิดอีเมลอีกครั้ง">Open email again</a>
+        </div>
+        <button class="link-btn" type="button" data-again data-th="เริ่มใหม่">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h-2" data-th="คำถามที่พบบ่อย">Frequently asked questions</h2>
+      <p class="lead" data-th="คำตอบสั้นๆ สำหรับคำถามที่พบบ่อย">Quick answers to common questions.</p>
+    </div>
+    <div class="faq">
+      <div class="acc" data-acc>
+        <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-1"><span data-th="มีช่วงทดลองใช้ฟรีไหม?">Do you offer free trials?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-1"><div><p data-th="มีครับ เรามีเดโมและช่วงทดลองใช้ฟรีสำหรับผลิตภัณฑ์ส่วนใหญ่ ติดต่อเราเพื่อนัดหมายเดโมได้เลย">Yes. We offer free demos and trial periods for most of our products. Contact us to schedule a demo.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-2"><span data-th="มีซัพพอร์ตการใช้งานด้วยหรือไม่?">Is technical support included?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-2"><div><p data-th="ผลิตภัณฑ์ทั้งหมดของเรารวมซัพพอร์ตการใช้งาน โดยมีระดับการซัพพอร์ตให้เลือกตามความต้องการ">Yes. All our products include technical support, with different support tiers based on your needs.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-3"><span data-th="สามารถปรับแต่งโซลูชันให้เหมาะกับธุรกิจของเราได้หรือไม่?">Can you customize solutions for our business?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-3"><div><p data-th="ได้ เราเชี่ยวชาญในการพัฒนาโซลูชันที่ออกแบบเฉพาะให้ตรงกับความต้องการของคุณ">Absolutely. We specialize in building solutions tailored to your specific requirements.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-4"><span data-th="ระบบของคุณเป็นไปตามข้อกำหนดของ PDPA หรือไม่?">Are your systems PDPA compliant?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-4"><div><p data-th="โซลูชันของเราพัฒนาขึ้นโดยคำนึงถึงข้อกำหนดของ PDPA และมีฟีเจอร์ที่ช่วยสนับสนุนให้องค์กรปฏิบัติตามกฎหมายได้อย่างเหมาะสม">Yes. All our solutions are built with PDPA compliance in mind and include features that help you stay compliant.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>

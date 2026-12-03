@@ -1,0 +1,50 @@
+# DCM website
+
+A redesign of [dcm.co.th](https://dcm.co.th) for Digital Corporate Management Co., Ltd.: business software for Thai organizations (DTime, Dmeets, custom development and PDPA work). It is bilingual: English and Thai.
+
+**Preview:** https://shawnkrairit.github.io/dcm-website/
+
+The preview is view-only. Every page carries `noindex` and `robots.txt` blocks crawlers, so it stays out of search engines and does not compete with dcm.co.th.
+
+## Pages
+
+| Page | File |
+| --- | --- |
+| Home | `src/pages/index.html` |
+| About (with Leadership) | `src/pages/about.html` |
+| Solutions | `src/pages/solutions.html` |
+| Products: DTime and Dmeets | `src/pages/products.html` |
+| Contact | `src/pages/contact.html` |
+| Privacy policy | `src/pages/privacy-policy.html` |
+
+## Build
+
+Plain HTML, CSS and JavaScript. There is no framework and no dependencies, only Python 3.
+
+```bash
+python3 build.py             # production build into site/
+python3 build.py --preview   # the same, kept out of search engines
+python3 -m http.server 4321 --directory site
+```
+
+`build.py` adds the shared header, footer and icon sprite to every page, marks the current page in the nav, and removes the editor notes (`<!-- ... -->`) from the published HTML.
+
+Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--preview` and publishes `site/` to GitHub Pages.
+
+## How it is put together
+
+- `src/assets/css/site.css`: design tokens (brand blue `#2062a4`, navy, mist), components and motion. Interface motion stays under 300 ms. Hover effects apply only to mouse pointers. The site respects the reduce-motion, reduce-transparency and increase-contrast settings.
+- `src/assets/js/site.js`: the language switch (saved in `localStorage` as `dcm-lang`), the product demos, tabs, form checks and the contact hand-off.
+- `src/assets/img/`: the DCM, DTime and Dmeets logos, the office photo and five drawn Solutions illustrations (SVG).
+- Thai text sits next to the English in the markup: `data-th` for text, `data-th-ph` for placeholders, `data-th-al` for aria-labels and `data-th-alt` for alt text.
+- Fonts: Anuphan for headings and IBM Plex Sans Thai Looped for body text, both from Google Fonts.
+
+## Contact form
+
+By default, **Send by email** opens the visitor's email app with the message addressed to `contact@dcm.co.th`. To send straight from the page instead, set `data-endpoint` on the form card in `src/pages/contact.html` to a form service, or to your own API that accepts a JSON POST.
+
+## Before going live
+
+- [ ] Chanyanit Krairit: the Thai spelling of the name, and confirm the draft bio (`src/pages/about.html`).
+- [ ] Confirm that the About page may mention Dej-Udom & Associates.
+- [ ] Build without `--preview` for the live domain.

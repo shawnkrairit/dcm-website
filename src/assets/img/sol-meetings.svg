@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <!-- Online meetings: a four-person call, the vote on agenda item 3 (passed), and the agenda rail. -->
+  <defs>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0e1a30" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="#f3f6fa"/>
+  <path d="M64 0V480M128 0V480M192 0V480M256 0V480M320 0V480M384 0V480M448 0V480M512 0V480M576 0V480" stroke="#e3e9f1"/>
+
+  <!-- Video call -->
+  <rect x="48" y="52" width="292" height="244" rx="18" fill="#0e1a30" filter="url(#lift)"/>
+  <g fill="#1b2c4a">
+    <rect x="60" y="64" width="130" height="106" rx="10"/>
+    <rect x="198" y="64" width="130" height="106" rx="10"/>
+    <rect x="60" y="178" width="130" height="106" rx="10"/>
+    <rect x="198" y="178" width="130" height="106" rx="10"/>
+  </g>
+  <g fill="#9cc0ec">
+    <circle cx="125" cy="108" r="16"/>
+    <path d="M95 170A30 28 0 0 1 155 170Z"/>
+  </g>
+  <g fill="#7fa9dc">
+    <circle cx="263" cy="108" r="16"/>
+    <path d="M233 170A30 28 0 0 1 293 170Z"/>
+  </g>
+  <g fill="#b9d2f0">
+    <circle cx="125" cy="222" r="16"/>
+    <path d="M95 284A30 28 0 0 1 155 284Z"/>
+  </g>
+  <g fill="#8fb6e6">
+    <circle cx="263" cy="222" r="16"/>
+    <path d="M233 284A30 28 0 0 1 293 284Z"/>
+  </g>
+  <rect x="61.25" y="65.25" width="127.5" height="103.5" rx="9" stroke="#9cc0ec" stroke-width="2.5"/>
+  <circle cx="312" cy="80" r="7" fill="#e0a43a"/>
+
+  <!-- Vote on agenda item 3 -->
+  <rect x="296" y="124" width="292" height="176" rx="18" fill="#fff" filter="url(#lift)"/>
+  <rect x="320" y="148" width="96" height="8" rx="4" fill="#c9d6e6"/>
+  <rect x="320" y="164" width="176" height="12" rx="6" fill="#0e1a30"/>
+  <g fill="#dfe6ef">
+    <rect x="320" y="200" width="48" height="8" rx="4"/>
+    <rect x="320" y="228" width="48" height="8" rx="4"/>
+    <rect x="320" y="256" width="48" height="8" rx="4"/>
+  </g>
+  <g fill="#edf3fb">
+    <rect x="380" y="199" width="180" height="10" rx="5"/>
+    <rect x="380" y="227" width="180" height="10" rx="5"/>
+    <rect x="380" y="255" width="180" height="10" rx="5"/>
+  </g>
+  <rect x="380" y="199" width="148" height="10" rx="5" fill="#2062a4"/>
+  <rect x="380" y="227" width="22" height="10" rx="5" fill="#9cc0ec"/>
+  <rect x="380" y="255" width="14" height="10" rx="5" fill="#c9d6e6"/>
+  <circle cx="578" cy="130" r="18" fill="#15895a" stroke="#f3f6fa" stroke-width="4"/>
+  <path d="M570 130.5l5.5 5.5 11-11" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Agenda rail: items 1 and 2 done, item 3 now, item 4 next -->
+  <path d="M56 340H584" stroke="#d3deec" stroke-width="2" stroke-linecap="round"/>
+  <path d="M96 340H368" stroke="#2062a4" stroke-width="3"/>
+  <circle cx="96" cy="340" r="7" fill="#2062a4" stroke="#f3f6fa" stroke-width="4"/>
+  <circle cx="232" cy="340" r="7" fill="#2062a4" stroke="#f3f6fa" stroke-width="4"/>
+  <circle cx="368" cy="340" r="16" fill="#2062a4" fill-opacity=".14"/>
+  <circle cx="368" cy="340" r="7" fill="#2062a4" stroke="#f3f6fa" stroke-width="4"/>
+  <circle cx="504" cy="340" r="6" fill="#fff" stroke="#c3d3e6" stroke-width="2.5"/>
+</svg>

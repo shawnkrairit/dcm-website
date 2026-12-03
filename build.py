@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Assemble the DCM redesign into plain static HTML.
+
+src/pages/*.html  -> site/*.html  (header, footer and icon sprite injected)
+src/assets/       -> site/assets/
+
+Each page starts with a JSON comment holding its metadata:
+<!--{"key": "home", "title_en": "...", "title_th": "...", "desc": "..."}-->
+Run:  python3 build.py             production build
+      python3 build.py --preview   public preview: every page kept out of search engines
+"""
+import json
+import pathlib
+import re
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = ROOT / "src"
+OUT = ROOT / "site"
+
+SHELL = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title_en}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="title-th" content="{{title_th}}">
+<meta name="theme-color" content="#2062A4">{{robots}}
+<link rel="icon" href="assets/img/dcm-logo.png">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      if (localStorage.getItem('dcm-lang') === 'th') { d.lang = 'th'; d.dataset.lang = 'th'; }
+    } catch (e) {}
+    // A view transition can be skipped (fast clicks, back/forward cache); swallow the expected rejection.
+    function quiet(e) { var v = e.viewTransition, no = function () {}; if (v) { v.ready.catch(no); v.finished.catch(no); if (v.updateCallbackDone) v.updateCallbackDone.catch(no); } }
+    addEventListener('pagereveal', quiet);
+    addEventListener('pageswap', quiet);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="{{key}}">
+{{sprite}}
+<a class="skip-link" href="#main" data-th="ข้ามไปยังเนื้อหา">Skip to content</a>
+{{header}}
+<main id="main">
+{{body}}
+</main>
+{{footer}}
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build(preview: bool = False) -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(SRC / "assets", OUT / "assets")
+
+    partial = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "partials").iterdir()}
+
+    for page in sorted((SRC / "pages").glob("*.html")):
+        raw = page.read_text(encoding="utf-8")
+        match = re.match(r"<!--(.*?)-->\s*", raw, re.S)
+        if not match:
+            raise SystemExit(f"{page.name}: missing metadata comment")
+        meta = json.loads(match.group(1))
+        body = raw[match.end():]
+
+        header = partial["header"].replace(
+            f'data-key="{meta["key"]}"', f'data-key="{meta["key"]}" aria-current="page"'
+        )
+        html = SHELL
+        for name, value in {
+            "title_en": meta["title_en"],
+            "title_th": meta["title_th"],
+            "desc": meta["desc"],
+            "key": meta["key"],
+            "sprite": partial["icons"],
+            "header": header,
+            "footer": partial["footer"],
+            "body": body,
+            "robots": '\n<meta name="robots" content="noindex, nofollow">' if preview else "",
+        }.items():
+            html = html.replace("{{" + name + "}}", value)
+
+        # Sprite icons sit next to visible text, so screen readers should skip them.
+        html = re.sub(r'<svg class="(i[^"]*)">', r'<svg class="\1" aria-hidden="true">', html)
+
+        # Notes for editors stay in src; the published pages do not carry them.
+        html = re.sub(r"[ \t]*<!--.*?-->[ \t]*\n?", "", html, flags=re.S)
+
+        (OUT / page.name).write_text(html, encoding="utf-8")
+        print(f"built {page.name}")
+
+    # GitHub Pages: serve files as they are (no Jekyll).
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    if preview:
+        (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        print("preview: noindex on every page, robots.txt disallows all")
+
+
+if __name__ == "__main__":
+    build(preview="--preview" in sys.argv[1:])
