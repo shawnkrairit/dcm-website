@@ -2,7 +2,8 @@
 <!-- ============================ HERO ============================ -->
 <section class="hero">
   <div class="timegrid" aria-hidden="true"></div>
-  <div class="container hero__grid">
+  <div class="hero__base" aria-hidden="true"></div>
+  <div class="container">
     <div class="hero__copy">
       <h1 class="h-hero" data-anim="1" data-th="ขับเคลื่อนธุรกิจให้ก้าวไกล ด้วยโซลูชันดิจิทัลอัจฉริยะ">Great businesses are built with smart digital solutions</h1>
       <p class="lead" data-anim="2" data-th="เราช่วยให้องค์กรไทยดำเนินงานได้ง่ายขึ้น ลดขั้นตอนที่ซับซ้อนและงานเอกสาร พร้อมเพิ่มประสิทธิภาพด้วยซอฟต์แวร์ธุรกิจที่ปลอดภัยและออกแบบมาให้เหมาะกับตลาดไทย">We help Thai organizations simplify operations, reduce paperwork, and work more efficiently through secure, localized business software.</p>
@@ -17,91 +18,102 @@
       </ul>
     </div>
 
-    <div class="hero__stage" data-anim="5">
-      <div class="today" data-today role="group" aria-label="Example of a working day in DTime and Dmeets: an employee checks in by GPS, a leave request is approved, a board resolution passes 7 to 1, and official minutes are signed." data-th-al="ตัวอย่างหนึ่งวันทำงานใน DTime และ Dmeets: พนักงานเช็คอินด้วย GPS คำขอลาได้รับอนุมัติ มติคณะกรรมการผ่าน 7 ต่อ 1 และรายงานการประชุมได้รับการลงนาม">
-        <div class="today__bar">
-          <div class="today__title">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span data-th="วันนี้">Today</span>
-            <span class="today__date" data-date="short"></span>
-          </div>
-          <div class="today__tools">
-            <span class="clock-pill" data-clock="hms">--:--:--</span>
-            <button class="icon-btn" type="button" data-replay aria-label="Replay the day" data-th-al="เล่นอีกครั้ง"><svg class="i"><use href="#i-refresh"/></svg></button>
-          </div>
+    <div class="hero__stage">
+      <figure class="hero__shot" data-anim="5">
+        <div class="hero__shot-in">
+          <div class="shots__bar" aria-hidden="true"><i></i><i></i><i></i><span class="shots__url"><svg class="i"><use href="#i-lock"/></svg>dtimeadmin.dcm.co.th</span></div>
+          <img src="assets/img/shots/dtime-dashboard.webp" width="2000" height="820" alt="The DTime dashboard: vacation balance, a pending leave request, today&#39;s attendance on a map with a Check in button, and time-off approvals" data-th-alt="แดชบอร์ด DTime: วันลาพักร้อนคงเหลือ คำขอลารออนุมัติ การลงเวลาวันนี้บนแผนที่พร้อมปุ่มเช็คอิน และรายการอนุมัติการลา" fetchpriority="high" decoding="async">
         </div>
-
-        <ol class="rail">
-          <li class="rail__item">
-            <span class="rail__time">08:57</span>
-            <span class="rail__node"></span>
-            <div class="rail__card">
-              <div class="rail__head">
-                <i class="avatar">NS</i>
-                <span data-th="ณัฐยา เช็คอินแล้ว">Nattaya checked in</span>
-                <span class="chip chip--green"><svg class="i"><use href="#i-check"/></svg><span data-th="ยืนยัน GPS">GPS verified</span></span>
-              </div>
-              <div class="rail__row">
-                <span class="pin"><svg class="i"><use href="#i-pin"/></svg></span>
-                <span data-th="อาคารชาญอิสสระ ทาวเวอร์ 1 ถนนพระราม 4">Charn Issara Tower 1, Rama IV Road</span>
-                <span class="rail__app">DTime</span>
-              </div>
+      </figure>
+      <div class="hero__today" data-anim="6">
+        <div class="today" data-today role="group" aria-label="Example of a working day in DTime and Dmeets: an employee checks in by GPS, a leave request is approved, a board resolution passes 7 to 1, and official minutes are signed." data-th-al="ตัวอย่างหนึ่งวันทำงานใน DTime และ Dmeets: พนักงานเช็คอินด้วย GPS คำขอลาได้รับอนุมัติ มติคณะกรรมการผ่าน 7 ต่อ 1 และรายงานการประชุมได้รับการลงนาม">
+          <div class="today__bar">
+            <div class="today__title">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-th="วันนี้">Today</span>
+              <span class="today__date" data-date="short"></span>
             </div>
-          </li>
-
-          <li class="rail__item">
-            <span class="rail__time">10:30</span>
-            <span class="rail__node"></span>
-            <div class="rail__card">
-              <div class="rail__head">
-                <i class="avatar avatar--b">PK</i>
-                <span data-th="ลาพักร้อน 2 วัน">Annual leave, 2 days</span>
-                <span class="status" data-status>
-                  <span class="chip chip--amber status__a" data-th="รออนุมัติ">Pending</span>
-                  <span class="chip chip--green status__b"><svg class="i"><use href="#i-check"/></svg><span data-th="อนุมัติแล้ว">Approved</span></span>
-                </span>
-              </div>
-              <div class="rail__row">
-                <span data-th="อนุมัติโดยผู้จัดการฝ่ายบุคคล วันลาคงเหลือ 8 วัน">Approved by HR manager, 8 days left</span>
-                <span class="rail__app">DTime</span>
-              </div>
+            <div class="today__tools">
+              <span class="clock-pill" data-clock="hms">--:--:--</span>
+              <button class="icon-btn" type="button" data-replay aria-label="Replay the day" data-th-al="เล่นอีกครั้ง"><svg class="i"><use href="#i-refresh"/></svg></button>
             </div>
-          </li>
+          </div>
 
-          <li class="rail__item">
-            <span class="rail__time">14:00</span>
-            <span class="rail__node"></span>
-            <div class="rail__card">
-              <div class="rail__head">
-                <svg class="i"><use href="#i-vote"/></svg>
-                <span data-th="ประชุมคณะกรรมการ มติที่ 3/2569">Board meeting, resolution 3/2569</span>
-                <span class="chip chip--green chip--pass" data-th="ผ่านมติ">Passed</span>
+          <ol class="rail">
+            <li class="rail__item">
+              <span class="rail__time">08:57</span>
+              <span class="rail__node"></span>
+              <div class="rail__card">
+                <div class="rail__head">
+                  <i class="avatar">NS</i>
+                  <span data-th="ณัฐยา เช็คอินแล้ว">Nattaya checked in</span>
+                  <span class="chip chip--green"><svg class="i"><use href="#i-check"/></svg><span data-th="ยืนยัน GPS">GPS verified</span></span>
+                </div>
+                <div class="rail__row">
+                  <span class="pin"><svg class="i"><use href="#i-pin"/></svg></span>
+                  <span data-th="อาคารชาญอิสสระ ทาวเวอร์ 1 ถนนพระราม 4">Charn Issara Tower 1, Rama IV Road</span>
+                  <span class="rail__app">DTime</span>
+                </div>
               </div>
-              <div class="vbars">
-                <div class="vbar"><span data-th="เห็นด้วย">For</span><span class="vbar__track"><span class="vbar__fill" style="--v:.778"></span></span><b data-to="7">0</b></div>
-                <div class="vbar vbar--b"><span data-th="ไม่เห็นด้วย">Against</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b data-to="1">0</b></div>
-                <div class="vbar vbar--c"><span data-th="งดออกเสียง">Abstain</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b data-to="1">0</b></div>
-              </div>
-            </div>
-          </li>
+            </li>
 
-          <li class="rail__item">
-            <span class="rail__time">14:42</span>
-            <span class="rail__node"></span>
-            <div class="rail__card">
-              <div class="rail__head">
-                <svg class="i"><use href="#i-file"/></svg>
-                <span data-th="รายงานการประชุมอย่างเป็นทางการ">Official minutes ready</span>
-                <span class="rail__app">Dmeets</span>
+            <li class="rail__item">
+              <span class="rail__time">10:30</span>
+              <span class="rail__node"></span>
+              <div class="rail__card">
+                <div class="rail__head">
+                  <i class="avatar avatar--b">PK</i>
+                  <span data-th="ลาพักร้อน 2 วัน">Annual leave, 2 days</span>
+                  <span class="status" data-status>
+                    <span class="chip chip--amber status__a" data-th="รออนุมัติ">Pending</span>
+                    <span class="chip chip--green status__b"><svg class="i"><use href="#i-check"/></svg><span data-th="อนุมัติแล้ว">Approved</span></span>
+                  </span>
+                </div>
+                <div class="rail__row">
+                  <span data-th="อนุมัติโดยผู้จัดการฝ่ายบุคคล วันลาคงเหลือ 8 วัน">Approved by HR manager, 8 days left</span>
+                  <span class="rail__app">DTime</span>
+                </div>
               </div>
-              <div class="rail__row">
-                <svg class="sig" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="1" d="M3 20c6-9 11-15 14-12s-4 14 2 12 7-14 12-13-2 13 4 12 6-10 10-9-1 9 3 9 5-6 8-5 2 5 6 4 8-2 14-3 14-1 20-1"/></svg>
-                <span data-th="ลงนามโดยทนายความที่ปรึกษา">Signed by licensed legal advisor</span>
+            </li>
+
+            <li class="rail__item">
+              <span class="rail__time">14:00</span>
+              <span class="rail__node"></span>
+              <div class="rail__card">
+                <div class="rail__head">
+                  <svg class="i"><use href="#i-vote"/></svg>
+                  <span data-th="ประชุมคณะกรรมการ มติที่ 3/2569">Board meeting, resolution 3/2569</span>
+                  <span class="chip chip--green chip--pass" data-th="ผ่านมติ">Passed</span>
+                </div>
+                <div class="vbars">
+                  <div class="vbar"><span data-th="เห็นด้วย">For</span><span class="vbar__track"><span class="vbar__fill" style="--v:.778"></span></span><b data-to="7">0</b></div>
+                  <div class="vbar vbar--b"><span data-th="ไม่เห็นด้วย">Against</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b data-to="1">0</b></div>
+                  <div class="vbar vbar--c"><span data-th="งดออกเสียง">Abstain</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b data-to="1">0</b></div>
+                </div>
               </div>
-            </div>
-          </li>
-        </ol>
+            </li>
+
+            <li class="rail__item">
+              <span class="rail__time">14:42</span>
+              <span class="rail__node"></span>
+              <div class="rail__card">
+                <div class="rail__head">
+                  <svg class="i"><use href="#i-file"/></svg>
+                  <span data-th="รายงานการประชุมอย่างเป็นทางการ">Official minutes ready</span>
+                  <span class="rail__app">Dmeets</span>
+                </div>
+                <div class="rail__row">
+                  <svg class="sig" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="1" d="M3 20c6-9 11-15 14-12s-4 14 2 12 7-14 12-13-2 13 4 12 6-10 10-9-1 9 3 9 5-6 8-5 2 5 6 4 8-2 14-3 14-1 20-1"/></svg>
+                  <span data-th="ลงนามโดยทนายความที่ปรึกษา">Signed by licensed legal advisor</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
+      <figure class="hero__phone" data-anim="7">
+        <img src="assets/img/shots/dmeets-mobile-join.webp" width="640" height="1340" alt="Dmeets on a phone: join a meeting with its meeting ID" data-th-alt="Dmeets บนมือถือ: เข้าร่วมประชุมด้วยรหัสการประชุม" decoding="async">
+      </figure>
     </div>
   </div>
 </section>

@@ -710,9 +710,10 @@
   }
 
   function initCopy() {
-    $$('[data-copy]').forEach((btn) => {
+    $$('[data-copy], [data-copy-url]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) { return; }
+        const text = btn.hasAttribute('data-copy-url') ? location.href.split('#')[0] : btn.dataset.copy;
+        try { await navigator.clipboard.writeText(text); } catch (e) { return; }
         const before = btn.innerHTML;
         btn.textContent = t('copied');
         btn.classList.add('is-done');
@@ -905,6 +906,75 @@
   }
 
   /* ------------------------------------------------------------------
+     Products: numbered hotspots on the real screens
+     ------------------------------------------------------------------ */
+  function initHotspots() {
+    const hots = $$('.hot');
+    if (!hots.length) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isOpen = (h) => h.getAttribute('aria-expanded') === 'true';
+    const closeAll = (except) => hots.forEach((h) => { if (h !== except) h.setAttribute('aria-expanded', 'false'); });
+
+    // Each note opens on the side of its dot that has room: right or left, below or above.
+    const place = (h) => {
+      const tip = h.nextElementSibling;
+      const cv = h.closest('.shots__canvas');
+      if (!tip || !cv) return;
+      if (h.dataset.pref === undefined) h.dataset.pref = h.className;
+      const W = cv.clientWidth, H = cv.clientHeight;
+      const x = h.offsetLeft + h.offsetWidth / 2, y = h.offsetTop + h.offsetHeight / 2;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      const fitsR = x + 26 + tw <= W, fitsL = x - 26 - tw >= 0;
+      const fitsD = y - 18 + th <= H, fitsU = y + 18 - th >= 0;
+      const left = h.dataset.pref.includes('hot--l') ? (fitsL || !fitsR) : (!fitsR && fitsL);
+      const up = h.dataset.pref.includes('hot--u') ? (fitsU || !fitsD) : (!fitsD && fitsU);
+      h.classList.toggle('hot--l', left);
+      h.classList.toggle('hot--u', up);
+    };
+
+    // On narrow screens the canvas pans sideways: bring the dot and its note into view.
+    const reveal = (h) => {
+      const pane = h.closest('.shots__panel--pan');
+      const tip = h.nextElementSibling;
+      if (!pane || !tip || pane.scrollWidth <= pane.clientWidth + 1) return;
+      const x = h.offsetLeft + h.offsetWidth / 2;
+      const tipL = h.classList.contains('hot--l') ? x - 26 - tip.offsetWidth : x + 26;
+      const a = Math.min(x - 22, tipL - 12), b = Math.max(x + 22, tipL + tip.offsetWidth + 12);
+      const target = a - Math.max(0, pane.clientWidth - (b - a)) / 2;
+      pane.scrollTo({ left: Math.max(0, Math.min(target, pane.scrollWidth - pane.clientWidth)), behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    hots.forEach((h) => {
+      h.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !isOpen(h);
+        closeAll(h);
+        if (open) place(h);
+        h.setAttribute('aria-expanded', String(open));
+        const block = h.closest('.shots');
+        if (block) block.classList.add('is-explored');
+        if (open) reveal(h);
+      });
+      h.addEventListener('mouseenter', () => place(h));
+      h.addEventListener('focus', () => place(h));
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.hot__tip')) closeAll(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = hots.find(isOpen);
+      if (open) { closeAll(); open.focus(); }
+    });
+
+    // Dmeets screens are centred on the dialog; start the pan there.
+    const centre = () => $$('.shots__panel--pan[data-pan="center"]').forEach((pane) => {
+      if (!pane.hidden && pane.scrollLeft === 0) pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+    });
+    centre();
+    window.addEventListener('resize', centre);
+    $$('.shots[data-tabs]').forEach((box) => box.addEventListener('tabchange', () => { closeAll(); requestAnimationFrame(centre); }));
+  }
+
+  /* ------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------ */
   function boot() {
@@ -915,6 +985,7 @@
     initInView();
     initCounts();
     initTabs();
+    initHotspots();
     initToday();
     initHold();
     initVotes();
