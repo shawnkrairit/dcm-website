@@ -15,14 +15,14 @@
 
     /* Both recreations are drawn at a fixed design size and scaled to their frames here.
        (The stylesheet's tan(atan2()) value is only a no-script fallback: Safari gets it wrong.)
-       On a phone the dashboard frame shows the attendance card, where the action is. */
+       On a phone the dashboard has its own narrow layout, 360px wide. */
     const appCanvas = app.firstElementChild;
     const phoneCanvas = phone.firstElementChild;
     const fit = () => {
-      const view = small.matches ? { x: 440, w: 800 } : { x: 0, w: 1240 };
-      if (app.clientWidth) appCanvas.style.setProperty('--s', app.clientWidth / view.w);
-      appCanvas.style.setProperty('--x', view.x);
+      if (app.clientWidth) appCanvas.style.setProperty('--s', app.clientWidth / (small.matches ? 360 : 1240));
       if (phone.clientWidth) phoneCanvas.style.setProperty('--s', phone.clientWidth / 300);
+      // Only the phone layout pans.
+      if (!small.matches) appCanvas.style.setProperty('--y', 0);
     };
     fit();
     if ('ResizeObserver' in window) {
@@ -51,7 +51,23 @@
       att.classList.add('is-' + state);
     };
 
+    /* A phone's frame fits one card, so it pans down to the approvals for that step.
+       Measured in layout pixels (offsetTop), which the scaling transforms don't touch. */
+    const appr = req.closest('.dt-card');
+    const pan = (on) => {
+      let y = 0;
+      if (on && small.matches) {
+        for (let el = appr; el && el !== appCanvas; el = el.offsetParent) y += el.offsetTop;
+        const s = parseFloat(appCanvas.style.getPropertyValue('--s')) || 1;
+        const room = appCanvas.offsetHeight - app.clientHeight / s;
+        y = Math.max(0, Math.min(y - 14, room));
+      }
+      appCanvas.classList.toggle('is-pan', y > 0);
+      appCanvas.style.setProperty('--y', y);
+    };
+
     const reset = () => {
+      pan(false);
       setAtt('idle');
       req.classList.remove('is-approved', 'is-flash');
       dm.classList.remove('has-code', 'is-typing', 'is-meet', 'is-voted', 'is-minutes');
@@ -97,6 +113,10 @@
 
       // 10:30 As HR, she approves Pichai's two days of leave.
       if (!await pause(1700)) return;
+      if (small.matches) {
+        pan(true);
+        if (!await pause(900)) return;
+      }
       if (!await press(approve)) return;
       req.classList.add('is-approved', 'is-flash');
       light(1);

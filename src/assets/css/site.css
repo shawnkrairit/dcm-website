@@ -229,6 +229,18 @@ html[lang="th"] .lead { line-height: 1.8; }
   text-underline-offset: 3px;
 }
 
+/* Small controls keep their look but get a touch area at least 44px each way, centred on them */
+:is(.lang, .icon-btn, .link, .tour-btn, .to-top, .shots__url, .copy-btn, .reach__email, .channel > div > a, .dt-btn--sm, .dm-btn--sm) { position: relative; }
+:is(.lang, .icon-btn, .link, .tour-btn, .to-top, .shots__url, .copy-btn, .reach__email, .channel > div > a, .dt-btn--sm, .dm-btn--sm)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 /* --------------------------------------------------------------------------
    Header
    -------------------------------------------------------------------------- */
@@ -536,20 +548,19 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
 .hero__shot-in img { display: block; width: 100%; height: auto; }
 
 /* The dashboard and the phone are live recreations drawn at a fixed design size.
-   hero-scene.js scales them to their frames (--s) and, on small screens, moves the
-   dashboard view to the attendance card (--x). The tan(atan2(a, b)) values below are
-   a / b as a plain number: a fallback for when the script doesn't run. */
+   hero-scene.js scales them to their frames (--s) and, on phones, pans the dashboard
+   down to the approvals when that step comes (--y). The tan(atan2(a, b)) values below
+   are a / b as a plain number: a fallback for when the script doesn't run. */
 .hero-app { position: relative; aspect-ratio: 1240 / 600; overflow: hidden; background: #f4f6f9; container-type: inline-size; }
 .hero-app__canvas {
   --s: tan(atan2(100cqw, 1240px));
-  --x: 0;
   position: absolute;
   left: 0;
   top: 0;
   width: 1240px;
   height: 600px;
   transform-origin: 0 0;
-  transform: translateX(calc(var(--x, 0) * -1px * var(--s, 1))) scale(var(--s, 1));
+  transform: translateY(calc(var(--y, 0) * -1px * var(--s, 1))) scale(var(--s, 1));
   font-size: .875rem;
   line-height: 1.45;
   pointer-events: none;
@@ -713,10 +724,25 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   .hero__ctas, .hero__proof { justify-content: flex-start; }
   .hero__base { height: 260px; }
   .hero__stage { display: grid; padding-bottom: 0; }
-  /* Show the readable left part of the dashboard */
-  .hero-app { aspect-ratio: 4 / 3; }
-  .hero-app__canvas { --s: tan(atan2(100cqw, 800px)); --x: 440; }
-  .hero__today { position: relative; left: auto; bottom: auto; width: auto; margin: -72px 12px 0; }
+  /* Phones get the dashboard's own narrow layout, drawn 360px wide so its text stays readable:
+     the attendance card, with the approvals below it. */
+  .hero-app { aspect-ratio: 360 / 400; }
+  .hero-app__canvas { --s: tan(atan2(100cqw, 360px)); width: 360px; height: auto; }
+  .hero-app__canvas.is-pan { transition: transform .8s var(--ease-in-out); }
+  .hero-app .dt { display: block; height: auto; }
+  .hero-app :is(.dt__side, .dt__top, .dt__head, .dt-off) { display: none; }
+  /* The extra room at the bottom lets the approvals pan clear of the Today panel's overlap. */
+  .hero-app .dt__panel { padding: 14px 14px 56px; }
+  .hero-app .dt-dash { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hero-app .dt-card { padding: 16px; }
+  .hero-app .dt-att__out { flex: 1 1 100%; flex-direction: row; justify-content: space-between; align-items: baseline; padding: 10px 0 0; border-top: 1px solid var(--dt-line); border-left: 0; }
+  .hero-app .dt-att__btn { width: 100%; }
+  .hero-app .dt-map { height: 104px; }
+  /* One line per request: Approve fades out as "Approved" rises in its place */
+  .hero-app .dt-req { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hero-app :is(.dt-req__st, .dt-req__act) { grid-area: 1 / 3; justify-self: end; min-width: 0; }
+  .hero-app .dt-req :is(.dt-status--pending, .dt-btn--quiet) { display: none; }
+  .hero__today { position: relative; left: auto; bottom: auto; width: auto; margin: -40px 12px 0; }
   .hero__phone { display: none; }
 }
 
@@ -746,7 +772,7 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   font-weight: 600;
   color: var(--navy);
 }
-.today__date { font-weight: 400; color: var(--slate); }
+.today__date { font-weight: 400; color: var(--slate); white-space: nowrap; }
 .clock-pill {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
@@ -878,6 +904,16 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   color: var(--blue);
   opacity: .8;
 }
+@media (max-width: 480px) {
+  .today { padding: 16px 16px 18px; }
+  .today__title { gap: 8px; }
+  /* The app name drops to its own line, so the detail gets the card's full width */
+  .rail__row { flex-wrap: wrap; }
+  .rail__row > span:not(.pin, .rail__app) { flex: 1 1 0; min-width: 0; }
+  .rail__row > .rail__app { flex-basis: 100%; text-align: right; }
+}
+/* Narrower than the smallest current iPhone: the clock stays, the date goes */
+@media (max-width: 374px) { .today__date { display: none; } }
 
 .avatar {
   display: inline-grid;
@@ -889,7 +925,7 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   background: var(--blue-100);
   color: var(--blue-700);
   font-family: var(--font-display);
-  font-size: .625rem;
+  font-size: .6875rem;
   font-weight: 700;
   font-style: normal;
   letter-spacing: .02em;
@@ -1823,7 +1859,7 @@ html[lang="th"] .statement { line-height: 1.65; max-width: 40ch; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232062a4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
-@media (max-width: 960px) { .benefits { grid-template-columns: 1fr; max-width: 560px; } }
+@media (max-width: 960px) { .benefits { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
 
 /* --------------------------------------------------------------------------
    Security band
@@ -1906,6 +1942,12 @@ html[lang="th"] .statement { line-height: 1.65; max-width: 40ch; }
 .footer__col ul { list-style: none; display: grid; gap: 10px; font-size: .9375rem; }
 .footer__col a { text-decoration: none; transition: color .2s; }
 @media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: #fff; } }
+@media (max-width: 700px) {
+  /* On phones each footer link is a full-width row, 44px tall */
+  .footer__contact, .footer__col ul { gap: 0; }
+  .footer__contact a, .footer__col a { display: block; padding-block: 10px; }
+  .footer__contact .i { margin-top: 14px; }
+}
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -3196,7 +3238,7 @@ button.dm-btn:active { transform: scale(.97); }
 .dm-meet__meta { color: var(--slate); font-size: .75rem; font-variant-numeric: tabular-nums; }
 .dm-meet__code { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--dm-line); }
 .dm-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.dm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--mist); color: var(--slate); font-size: .6875rem; font-weight: 600; }
+.dm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--mist); color: var(--slate); font-size: .75rem; font-weight: 600; }
 .dm-tag .i { width: 11px; height: 11px; }
 .dm-meet__act { display: flex; gap: 6px; }
 
