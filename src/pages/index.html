@@ -22,7 +22,105 @@
       <figure class="hero__shot" data-anim="5">
         <div class="hero__shot-in">
           <div class="shots__bar" aria-hidden="true"><i></i><i></i><i></i><span class="shots__url"><svg class="i"><use href="#i-lock"/></svg>dtimeadmin.dcm.co.th</span></div>
-          <img src="assets/img/shots/dtime-dashboard.webp" width="2000" height="820" alt="The DTime dashboard: vacation balance, a pending leave request, today&#39;s attendance on a map with a Check in button, and time-off approvals" data-th-alt="แดชบอร์ด DTime: วันลาพักร้อนคงเหลือ คำขอลารออนุมัติ การลงเวลาวันนี้บนแผนที่พร้อมปุ่มเช็คอิน และรายการอนุมัติการลา" fetchpriority="high" decoding="async">
+          <!-- A live recreation of the DTime dashboard (sample data). hero-scene.js plays the day; the Today panel follows it. -->
+          <div class="hero-app" role="img" aria-label="The DTime dashboard replaying a working day: Nattaya checks in, GPS confirms she is at work, and she approves a leave request" data-th-al="แดชบอร์ด DTime กำลังเล่นหนึ่งวันทำงาน: ณัฐยาเช็คอิน GPS ยืนยันว่าอยู่ที่ทำงาน และอนุมัติคำขอลา">
+            <div class="hero-app__canvas" aria-hidden="true">
+              <div class="app dt">
+                <div class="dt__side">
+                  <span class="dt__logo">D</span>
+                  <span class="dt__nav" aria-current="page"><svg class="i"><use href="#i-grid"/></svg></span>
+                  <span class="dt__nav"><svg class="i"><use href="#i-calendar"/></svg></span>
+                  <span class="dt__nav"><svg class="i"><use href="#i-clock"/></svg></span>
+                  <span class="dt__nav"><svg class="i"><use href="#i-users"/></svg></span>
+                  <span class="dt__nav"><svg class="i"><use href="#i-chart"/></svg></span>
+                  <span class="dt__nav"><svg class="i"><use href="#i-file"/></svg></span>
+                </div>
+                <div class="dt__main">
+                  <div class="dt__top">
+                    <span class="dt__now"><span data-th="เวลาปัจจุบัน">Current time</span> <b data-clock="hm">--:--</b></span>
+                    <span class="dt__me"><i class="avatar avatar--lg">NS</i><span><b data-th="ณัฐยา ส.">Nattaya S.</b><small data-th="ฝ่ายบุคคล">Human Resources</small></span></span>
+                  </div>
+                  <div class="dt__panel">
+                    <div class="dt__head">
+                      <div>
+                        <p class="dt__h"><span data-greet>Hello</span>, <span class="dt__accent" data-th="ณัฐยา">Nattaya</span></p>
+                        <p class="dt__sub" data-date="long"></p>
+                      </div>
+                    </div>
+                    <div class="dt-dash">
+                      <div class="dt-card dt-off">
+                        <div class="dt-off__top">
+                          <span class="dt-ico"><svg class="i"><use href="#i-palm"/></svg></span>
+                          <div>
+                            <p class="dt-card__h" data-th="วันลาของฉัน">My time off</p>
+                            <span class="dt-muted" data-th="วันลาพักร้อนคงเหลือ">Vacation balance</span>
+                            <p class="dt-big"><b>14</b> <span data-th="วัน">Days</span> <b>0</b> <span data-th="ชั่วโมง">Hours</span></p>
+                            <span class="dt-muted" data-th="พร้อมใช้">Available to book</span>
+                          </div>
+                        </div>
+                        <div class="dt-pending">
+                          <svg class="i"><use href="#i-clock"/></svg>
+                          <div><p><b>1</b> <span data-th="คำขอรออนุมัติ">Pending request</span></p><small data-th="รอผู้อนุมัติตรวจสอบ">Awaiting approver review</small></div>
+                        </div>
+                        <span class="dt-btn dt-btn--primary dt-btn--block"><span data-th="ดูวันลาของฉัน">View my time off</span></span>
+                      </div>
+
+                      <div class="dt-card dt-att is-idle" data-scene-att>
+                        <p class="dt-card__h"><svg class="i"><use href="#i-pin"/></svg><span data-th="การลงเวลา">Time attendance</span> <span class="dt-muted" data-th="(วันนี้)">(Today)</span></p>
+                        <div class="dt-att__row">
+                          <span class="dt-ico dt-ico--state"><svg class="i"><use href="#i-person"/></svg></span>
+                          <div class="dt-att__state">
+                            <p class="dt-state"><i></i><span data-show="idle" data-th="ยังไม่เช็คอิน">Not checked in</span><span data-show="loc" data-th="กำลังยืนยันตำแหน่ง…">Checking location…</span><span data-show="in" data-th="เช็คอินแล้ว">Checked in</span></p>
+                            <span class="dt-muted"><span data-th="เวลาเช็คอิน:">Checked-in time:</span> <b><span data-show="idle loc">–</span><span data-show="in">08:57</span></b></span>
+                          </div>
+                          <div class="dt-att__out"><span class="dt-muted" data-th="เวลาเลิกงานโดยประมาณ">Expected check-out</span><b><span data-show="idle loc">–</span><span data-show="in">17:57</span></b></div>
+                          <span class="dt-btn dt-btn--primary dt-att__btn" data-scene-checkin><span data-show="idle" data-th="เช็คอิน">Check in</span><span class="dt-spin" data-show="loc"></span><span data-show="loc" data-th="กำลังเช็คอิน">Checking in</span><span data-show="in" data-th="เช็คเอาต์">Check out</span></span>
+                        </div>
+                        <div class="dt-map">
+                          <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice">
+                            <rect width="640" height="180" fill="#eef2f6"/>
+                            <path d="M-10 40 C 80 60, 120 20, 190 70 S 260 170, 330 150 S 420 120, 470 190" fill="none" stroke="#c4d9f2" stroke-width="22"/>
+                            <rect x="430" y="40" width="90" height="56" rx="10" fill="#d9ecdf"/>
+                            <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+                              <path d="M0 110 H640"/><path d="M90 0 L140 180"/><path d="M250 0 V180"/><path d="M360 0 L330 180"/><path d="M520 0 L600 180"/><path d="M0 30 L640 90"/>
+                            </g>
+                            <g fill="none" stroke="#fff" stroke-width="3" opacity=".9">
+                              <path d="M0 150 H640"/><path d="M170 0 V180"/><path d="M420 0 V180"/><path d="M560 0 V180"/><path d="M0 70 H640"/>
+                            </g>
+                            <path d="M0 125 L640 60" fill="none" stroke="#9cc0ec" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+                            <circle class="dt-map__fence" cx="392" cy="104" r="34"/>
+                            <g class="dt-map__pin"><circle class="dt-map__ping" cx="392" cy="104" r="9"/><circle cx="392" cy="104" r="9" class="dt-map__dot"/></g>
+                          </svg>
+                          <span class="dt-map__tag" data-show="in"><svg class="i"><use href="#i-check"/></svg><span data-th="อยู่ในพื้นที่ทำงาน ยืนยัน GPS แล้ว">Inside work zone, GPS verified</span></span>
+                        </div>
+                      </div>
+
+                      <div class="dt-card dt-appr">
+                        <div class="dt-appr__head">
+                          <p class="dt-card__h"><svg class="i"><use href="#i-file"/></svg><span data-th="อนุมัติการลา">Time-off approvals</span></p>
+                          <span class="dt-range" data-th="สัปดาห์นี้">This week</span>
+                        </div>
+                        <ul class="dt-appr__list">
+                          <li class="dt-req" data-scene-req>
+                            <i class="avatar avatar--b">PK</i>
+                            <span class="dt-req__who"><b data-th="พิชัย ก.">Pichai K.</b><span data-th="ลาพักร้อน 2 วัน">Annual leave, 2 days</span></span>
+                            <span class="dt-req__st"><span class="dt-status dt-status--pending" data-th="รออนุมัติ">Pending</span><span class="dt-status dt-status--approved" data-th="อนุมัติแล้ว">Approved</span></span>
+                            <span class="dt-req__act"><span class="dt-btn dt-btn--quiet dt-btn--sm" data-th="ปฏิเสธ">Reject</span><span class="dt-btn dt-btn--primary dt-btn--sm" data-scene-approve data-th="อนุมัติ">Approve</span></span>
+                          </li>
+                          <li class="dt-req is-approved">
+                            <i class="avatar avatar--c">AT</i>
+                            <span class="dt-req__who"><b data-th="อาทิตย์ ท.">Arthit T.</b><span data-th="ลาป่วย 1 วัน">Sick leave, 1 day</span></span>
+                            <span class="dt-req__st"><span class="dt-status dt-status--approved" data-th="อนุมัติแล้ว">Approved</span></span>
+                            <span class="dt-req__act"></span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </figure>
       <div class="hero__today" data-anim="6">
@@ -112,7 +210,48 @@
         </div>
       </div>
       <figure class="hero__phone" data-anim="7">
-        <img src="assets/img/shots/dmeets-mobile-join.webp" width="640" height="1340" alt="Dmeets on a phone: join a meeting with its meeting ID" data-th-alt="Dmeets บนมือถือ: เข้าร่วมประชุมด้วยรหัสการประชุม" decoding="async">
+        <!-- A live recreation of Dmeets on a phone (sample data) -->
+        <div class="hero-phone" role="img" aria-label="Dmeets on a phone: joining the board meeting with its meeting ID, the resolution passing 7 to 1, and the signed minutes arriving" data-th-al="Dmeets บนมือถือ: เข้าร่วมประชุมคณะกรรมการด้วยรหัสการประชุม มติผ่าน 7 ต่อ 1 และได้รับรายงานการประชุมที่ลงนามแล้ว">
+          <div class="hero-phone__canvas" aria-hidden="true" data-scene-dm>
+            <div class="hp-status"><span data-clock="hm">--:--</span><span class="hp-status__icons"><i></i><i></i><i></i><i></i><b></b></span></div>
+            <div class="hp-body">
+              <div class="hp-screen hp-join">
+                <p class="hp-title" data-th="เข้าร่วมประชุม">Join Meeting</p>
+                <p class="hp-sub" data-th="ใส่รหัสการประชุม หรือวางรหัสการประชุมเพื่อเข้าร่วม">Enter a Meeting ID or paste the Meeting ID to join.</p>
+                <span class="hp-label" data-th="รหัสการประชุม">Meeting ID</span>
+                <div class="hp-field">
+                  <span class="hp-input"><span class="hp-ph" data-th="DMT-XXXX-XXXX หรือวางลิงก์">DMT-XXXX-XXXX or paste link</span><span class="hp-val" data-scene-code></span><i class="hp-caret"></i></span>
+                  <span class="hp-paste" data-scene-paste><svg class="i"><use href="#i-clipboard"/></svg><span data-th="วาง">Paste</span></span>
+                </div>
+                <span class="hp-btn" data-scene-continue data-th="ดำเนินการต่อ">Continue</span>
+              </div>
+              <div class="hp-screen hp-meet">
+                <div class="hp-meet__bar"><span data-th="ประชุมคณะกรรมการ">Board meeting</span><span class="rec"><i></i>REC</span></div>
+                <div class="hp-tiles">
+                  <span class="is-speaking"><i class="avatar">NS</i></span>
+                  <span><i class="avatar avatar--b">PK</i></span>
+                  <span><i class="avatar avatar--c">AT</i></span>
+                  <span><i class="avatar avatar--d">WC</i></span>
+                </div>
+                <div class="hp-vote">
+                  <div class="hp-vote__top"><span data-th="มติที่ 3/2569">Resolution 3/2569</span><span class="chip chip--green hp-pass" data-th="ผ่านมติ">Passed</span></div>
+                  <div class="vbars">
+                    <div class="vbar"><span data-th="เห็นด้วย">For</span><span class="vbar__track"><span class="vbar__fill" style="--v:.778"></span></span><b>7</b></div>
+                    <div class="vbar vbar--b"><span data-th="ไม่เห็นด้วย">Against</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b>1</b></div>
+                    <div class="vbar vbar--c"><span data-th="งดออกเสียง">Abstain</span><span class="vbar__track"><span class="vbar__fill" style="--v:.111"></span></span><b>1</b></div>
+                  </div>
+                </div>
+                <div class="hp-ctl"><span><svg class="i"><use href="#i-mic"/></svg></span><span><svg class="i"><use href="#i-video"/></svg></span><span class="is-accent"><svg class="i"><use href="#i-vote"/></svg></span><span class="is-leave"><svg class="i"><use href="#i-x"/></svg></span></div>
+              </div>
+              <div class="hp-sheet">
+                <p class="hp-sheet__h"><svg class="i"><use href="#i-file"/></svg><span data-th="รายงานการประชุมอย่างเป็นทางการ">Official minutes ready</span></p>
+                <svg class="sig" viewBox="0 0 120 28"><path pathLength="1" d="M3 20c6-9 11-15 14-12s-4 14 2 12 7-14 12-13-2 13 4 12 6-10 10-9-1 9 3 9 5-6 8-5 2 5 6 4 8-2 14-3 14-1 20-1"/></svg>
+                <p class="hp-sheet__by" data-th="ลงนามโดยทนายความที่ปรึกษา">Signed by licensed legal advisor</p>
+              </div>
+            </div>
+            <div class="hp-tabs"><span><svg class="i"><use href="#i-calendar"/></svg><span data-th="การประชุมของฉัน">My Meetings</span></span><span class="is-on"><svg class="i"><use href="#i-video"/></svg><span data-th="เข้าร่วมประชุม">Join Meeting</span></span><span><svg class="i"><use href="#i-person"/></svg><span data-th="โปรไฟล์">Profile</span></span></div>
+          </div>
+        </div>
       </figure>
     </div>
   </div>
@@ -478,3 +617,4 @@
     </div>
   </div>
 </section>
+<script src="assets/js/hero-scene.js" defer></script>

@@ -329,9 +329,13 @@
       status && status.classList.remove('is-done');
       rail.style.setProperty('--p', 0);
       $$('[data-to]', el).forEach((n) => { n.textContent = '0'; });
+      // A page script can take over the timing (the home hero's scene) and light each step itself.
+      if (el.dataset.driven) { el.dispatchEvent(new CustomEvent('today:play')); return; }
       if (reduce) { items.forEach((_, i) => step(i)); return; }
       items.forEach((_, i) => timers.push(setTimeout(() => step(i), 700 + i * 1100)));
     };
+    el.todayStep = step;
+    el.todayPlay = play;
 
     const replay = $('[data-replay]', el);
     if (replay) replay.addEventListener('click', play);
