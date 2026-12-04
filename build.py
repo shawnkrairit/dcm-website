@@ -9,6 +9,8 @@ Each page starts with a JSON comment holding its metadata:
 Run:  python3 build.py             production build
       python3 build.py --preview   public preview: every page kept out of search engines
 """
+import functools
+import hashlib
 import json
 import pathlib
 import re
@@ -61,6 +63,12 @@ SHELL = """<!DOCTYPE html>
 """
 
 
+@functools.lru_cache(maxsize=None)
+def asset_version(path: str) -> str:
+    """Short content hash of src/<path>, used as a ?v= cache-buster."""
+    return hashlib.sha1((SRC / path).read_bytes()).hexdigest()[:10]
+
+
 def build(preview: bool = False) -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -98,6 +106,14 @@ def build(preview: bool = False) -> None:
 
         # Notes for editors stay in src; the published pages do not carry them.
         html = re.sub(r"[ \t]*<!--.*?-->[ \t]*\n?", "", html, flags=re.S)
+
+        # Stamp each stylesheet and script with a hash of its contents, so a browser
+        # holding an older copy fetches the new one instead of mixing old and new files.
+        html = re.sub(
+            r'(?<=")(assets/(?:css|js)/[\w.-]+\.(?:css|js))(?=")',
+            lambda m: m.group(1) + "?v=" + asset_version(m.group(1)),
+            html,
+        )
 
         (OUT / page.name).write_text(html, encoding="utf-8")
         print(f"built {page.name}")

@@ -536,9 +536,12 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
 .hero__shot-in img { display: block; width: 100%; height: auto; }
 
 /* The dashboard and the phone are live recreations drawn at a fixed design size,
-   then scaled to fit (hero-scene.js sets --s, and --x on small screens). */
-.hero-app { position: relative; aspect-ratio: 1240 / 600; overflow: hidden; background: #f4f6f9; }
+   then scaled to their frames in CSS: tan(atan2(a, b)) is a / b as a plain number.
+   On small screens the dashboard frame moves (--x) to the attendance card. */
+.hero-app { position: relative; aspect-ratio: 1240 / 600; overflow: hidden; background: #f4f6f9; container-type: inline-size; }
 .hero-app__canvas {
+  --s: tan(atan2(100cqw, 1240px));
+  --x: 0;
   position: absolute;
   left: 0;
   top: 0;
@@ -580,6 +583,7 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
 
 .hero-phone {
   position: relative;
+  container-type: inline-size;
   aspect-ratio: 300 / 628;
   overflow: hidden;
   border-radius: 13% / 6.2%;
@@ -587,6 +591,7 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   box-shadow: 0 0 0 6px var(--navy), 0 0 0 7px rgba(255, 255, 255, .14), var(--shadow-float);
 }
 .hero-phone__canvas {
+  --s: tan(atan2(100cqw, 300px));
   position: absolute;
   left: 0;
   top: 0;
@@ -709,6 +714,7 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
   .hero__stage { display: grid; padding-bottom: 0; }
   /* Show the readable left part of the dashboard */
   .hero-app { aspect-ratio: 4 / 3; }
+  .hero-app__canvas { --s: tan(atan2(100cqw, 800px)); --x: 440; }
   .hero__today { position: relative; left: auto; bottom: auto; width: auto; margin: -72px 12px 0; }
   .hero__phone { display: none; }
 }

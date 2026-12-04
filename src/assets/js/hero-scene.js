@@ -11,24 +11,20 @@
     const today = document.querySelector('[data-today]');
     const app = document.querySelector('.hero-app');
     const phone = document.querySelector('.hero-phone');
-    if (!today || !app || !phone || typeof today.todayPlay !== 'function') return;
+    if (!app || !phone) return;
 
-    /* Both recreations are drawn at a fixed design size and scaled to their frames.
-       On a phone the dashboard frame shows the attendance card, where the action is. */
+    /* Both recreations are drawn at a fixed design size; the stylesheet scales them to their
+       frames. Only a browser without container units or tan()/atan2() needs this fallback. */
     const appCanvas = app.firstElementChild;
     const phoneCanvas = phone.firstElementChild;
-    const fit = () => {
-      const view = small.matches ? { x: 440, w: 800 } : { x: 0, w: 1240 };
-      appCanvas.style.setProperty('--s', app.clientWidth / view.w);
-      appCanvas.style.setProperty('--x', view.x);
-      if (phone.clientWidth) phoneCanvas.style.setProperty('--s', phone.clientWidth / 300);
-    };
-    fit();
-    if ('ResizeObserver' in window) {
-      const ro = new ResizeObserver(fit);
-      ro.observe(app);
-      ro.observe(phone);
-    } else {
+    if (!(window.CSS && CSS.supports('scale', 'tan(atan2(1cqw, 2px))'))) {
+      const fit = () => {
+        const view = small.matches ? { x: 440, w: 800 } : { x: 0, w: 1240 };
+        appCanvas.style.setProperty('--s', app.clientWidth / view.w);
+        appCanvas.style.setProperty('--x', view.x);
+        if (phone.clientWidth) phoneCanvas.style.setProperty('--s', phone.clientWidth / 300);
+      };
+      fit();
       addEventListener('resize', fit);
     }
 
@@ -41,7 +37,9 @@
     const paste = dm.querySelector('[data-scene-paste]');
     const cont = dm.querySelector('[data-scene-continue]');
     const vote = dm.querySelector('.hp-vote');
-    const light = today.todayStep;
+    // The Today panel lights each step when site.js lets this script drive it.
+    const drivable = !!today && typeof today.todayPlay === 'function' && typeof today.todayStep === 'function';
+    const light = drivable ? today.todayStep : () => {};
 
     const setAtt = (state) => {
       att.classList.remove('is-idle', 'is-locating', 'is-in');
@@ -121,9 +119,14 @@
     };
 
     // Take over the Today panel's timing; its replay button now replays the whole scene.
-    today.dataset.driven = '1';
-    today.addEventListener('today:play', play);
-    today.todayPlay();
+    // Without that hook (an older site.js) the scene still plays and the panel keeps its own pace.
+    if (drivable) {
+      today.dataset.driven = '1';
+      today.addEventListener('today:play', play);
+      today.todayPlay();
+    } else {
+      play();
+    }
   }
 
   // This file sits before site.js in the page, so wait until every deferred script has run.
