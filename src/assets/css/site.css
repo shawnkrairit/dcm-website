@@ -535,9 +535,10 @@ html[lang="th"] .hero__copy .h-hero { max-width: 22ch; }
 }
 .hero__shot-in img { display: block; width: 100%; height: auto; }
 
-/* The dashboard and the phone are live recreations drawn at a fixed design size,
-   then scaled to their frames in CSS: tan(atan2(a, b)) is a / b as a plain number.
-   On small screens the dashboard frame moves (--x) to the attendance card. */
+/* The dashboard and the phone are live recreations drawn at a fixed design size.
+   hero-scene.js scales them to their frames (--s) and, on small screens, moves the
+   dashboard view to the attendance card (--x). The tan(atan2(a, b)) values below are
+   a / b as a plain number: a fallback for when the script doesn't run. */
 .hero-app { position: relative; aspect-ratio: 1240 / 600; overflow: hidden; background: #f4f6f9; container-type: inline-size; }
 .hero-app__canvas {
   --s: tan(atan2(100cqw, 1240px));

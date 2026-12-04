@@ -13,18 +13,23 @@
     const phone = document.querySelector('.hero-phone');
     if (!app || !phone) return;
 
-    /* Both recreations are drawn at a fixed design size; the stylesheet scales them to their
-       frames. Only a browser without container units or tan()/atan2() needs this fallback. */
+    /* Both recreations are drawn at a fixed design size and scaled to their frames here.
+       (The stylesheet's tan(atan2()) value is only a no-script fallback: Safari gets it wrong.)
+       On a phone the dashboard frame shows the attendance card, where the action is. */
     const appCanvas = app.firstElementChild;
     const phoneCanvas = phone.firstElementChild;
-    if (!(window.CSS && CSS.supports('scale', 'tan(atan2(1cqw, 2px))'))) {
-      const fit = () => {
-        const view = small.matches ? { x: 440, w: 800 } : { x: 0, w: 1240 };
-        appCanvas.style.setProperty('--s', app.clientWidth / view.w);
-        appCanvas.style.setProperty('--x', view.x);
-        if (phone.clientWidth) phoneCanvas.style.setProperty('--s', phone.clientWidth / 300);
-      };
-      fit();
+    const fit = () => {
+      const view = small.matches ? { x: 440, w: 800 } : { x: 0, w: 1240 };
+      if (app.clientWidth) appCanvas.style.setProperty('--s', app.clientWidth / view.w);
+      appCanvas.style.setProperty('--x', view.x);
+      if (phone.clientWidth) phoneCanvas.style.setProperty('--s', phone.clientWidth / 300);
+    };
+    fit();
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(fit);
+      ro.observe(app);
+      ro.observe(phone);
+    } else {
       addEventListener('resize', fit);
     }
 
