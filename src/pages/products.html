@@ -93,7 +93,7 @@
               <!-- View 1: check-in -->
               <div class="phone__view" data-view data-checkin>
                 <div class="checkin">
-                  <div class="app-top" style="width:100%"><div><span data-th="สวัสดีตอนเช้า">Good morning</span><strong>Nattaya</strong></div><span class="chip">DTime</span></div>
+                  <div class="app-top" style="width:100%"><div><span data-greet>Hello</span><strong>Nattaya</strong></div><span class="chip">DTime</span></div>
                   <div class="checkin__time" data-clock="hm">--:--</div>
                   <div class="checkin__date" data-date="long"></div>
                   <div class="geo">
@@ -184,13 +184,13 @@
     </div>
 
 
-    <!-- Real screens from the live app -->
+    <!-- Working demo of the live app (sample data); the mobile tab shows real screens -->
     <div class="shots" data-tabs="horizontal">
       <div class="shots__head">
         <div>
           <h3 data-th="ภายใน DTime">Inside DTime</h3>
-          <p data-th="หน้าจอจริงจากระบบผู้ดูแลที่ทีม HR ใช้งานทุกวัน">Real screens from the admin portal HR teams work in every day.</p>
-          <p class="shots__hint"><span class="shots__hint-wide" data-th="คลิกตัวเลขบนหน้าจอเพื่อดูว่าแต่ละส่วนทำอะไร">Click a number on the screen to see what each part does.</span><span class="shots__hint-narrow" data-th="แตะตัวเลขเพื่อดูคำอธิบาย และปัดเพื่อดูทั้งหน้าจอ">Tap a number to see what it does; swipe to see the whole screen.</span></p>
+          <p data-th="ระบบผู้ดูแลที่ทีม HR ใช้งานทุกวัน จำลองไว้ให้คุณลองใช้ที่นี่">The admin portal HR teams work in every day, rebuilt here for you to try.</p>
+          <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม ข้อมูลในเดโมเป็นตัวอย่าง">This is a working demo: click anything, or press “Watch the tour” and let the pointer show you around. The data is sample data.</p>
         </div>
         <div class="fx-tabs" role="tablist" aria-label="DTime screens" data-th-al="หน้าจอ DTime">
           <button class="fx-tab" role="tab" id="dts-t1" aria-controls="dts-p1" aria-selected="true" type="button" data-th="แดชบอร์ด">Dashboard</button>
@@ -198,30 +198,220 @@
           <button class="fx-tab" role="tab" id="dts-t3" aria-controls="dts-p3" aria-selected="false" tabindex="-1" type="button" data-th="วันลาของฉัน">My time off</button>
         </div>
       </div>
-      <div class="shots__frame">
-        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dtimeadmin.dcm.co.th/login" target="_blank" rel="noopener" aria-label="Open the DTime admin sign-in in a new tab" data-th-al="เปิดหน้าเข้าสู่ระบบผู้ดูแล DTime ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dtimeadmin.dcm.co.th</a></div>
-        <div class="shots__view">
-          <div class="shots__panel shots__panel--pan" role="tabpanel" id="dts-p1" aria-labelledby="dts-t1">
-          <div class="shots__canvas" style="--ar:2.4390"><img src="assets/img/shots/dtime-dashboard.webp" width="2000" height="820" alt="DTime dashboard: a 14-day vacation balance, one pending leave request, today&#39;s attendance on a map of central Bangkok with a Check in button, and time-off approvals" data-th-alt="แดชบอร์ด DTime: วันลาพักร้อนคงเหลือ 14 วัน คำขอลารออนุมัติ 1 รายการ การลงเวลาวันนี้บนแผนที่กรุงเทพฯ พร้อมปุ่มเช็คอิน และรายการอนุมัติการลา" decoding="async" fetchpriority="low">
-            <button class="hot" type="button" style="--x:9.4%;--y:21.1%" aria-expanded="false" aria-describedby="dts1-h1"><span aria-hidden="true">1</span><span class="visually-hidden" data-th="วันลาคงเหลือ">Leave balance</span></button><span class="hot__tip" style="--x:9.4%;--y:21.1%" id="dts1-h1" role="tooltip"><strong data-th="วันลาคงเหลือ">Leave balance</strong><span data-th="วันลาพักร้อนคงเหลือ แสดงเป็นวันและชั่วโมง">Your vacation balance, in days and hours.</span></span>
-            <button class="hot" type="button" style="--x:9.6%;--y:46%" aria-expanded="false" aria-describedby="dts1-h2"><span aria-hidden="true">2</span><span class="visually-hidden" data-th="คำขอรออนุมัติ">Pending requests</span></button><span class="hot__tip" style="--x:9.6%;--y:46%" id="dts1-h2" role="tooltip"><strong data-th="คำขอรออนุมัติ">Pending requests</strong><span data-th="คำขอที่รอผู้อนุมัติจะแสดงไว้ตรงนี้">Requests waiting for an approver show up here.</span></span>
-            <button class="hot hot--l" type="button" style="--x:86.2%;--y:27%" aria-expanded="false" aria-describedby="dts1-h3"><span aria-hidden="true">3</span><span class="visually-hidden" data-th="เช็คอิน">Check in</span></button><span class="hot__tip" style="--x:86.2%;--y:27%" id="dts1-h3" role="tooltip"><strong data-th="เช็คอิน">Check in</strong><span data-th="เช็คอินได้ในคลิกเดียว การลงเวลาวันนี้แสดงบนแผนที่">Check in with one click. Today&#x27;s attendance shows on the map.</span></span>
-            <button class="hot hot--l hot--u" type="button" style="--x:69.2%;--y:79.1%" aria-expanded="false" aria-describedby="dts1-h4"><span aria-hidden="true">4</span><span class="visually-hidden" data-th="อนุมัติการลา">Time-off approvals</span></button><span class="hot__tip" style="--x:69.2%;--y:79.1%" id="dts1-h4" role="tooltip"><strong data-th="อนุมัติการลา">Time-off approvals</strong><span data-th="ผู้อนุมัติดูคำขอลาทั้งหมดในช่วงวันที่ที่เลือก">Approvers see every request for the dates they choose.</span></span>
-          </div></div>
-          <div class="shots__panel shots__panel--pan" role="tabpanel" id="dts-p2" aria-labelledby="dts-t2" hidden>
-          <div class="shots__canvas" style="--ar:2.4390"><img src="assets/img/shots/dtime-calendar.webp" width="2000" height="820" alt="DTime calendar for January 2027, filtered by department, employee and event type, with colours for company events, out of office, holidays, case appointments and document deadlines" data-th-alt="ปฏิทิน DTime เดือนมกราคม 2570 กรองตามแผนก พนักงาน และประเภทกิจกรรม พร้อมสีแยกกิจกรรมบริษัท การไม่อยู่ที่สำนักงาน วันหยุด นัดหมายคดี และกำหนดส่งเอกสาร" decoding="async" fetchpriority="low">
-            <button class="hot" type="button" style="--x:29.3%;--y:36.8%" aria-expanded="false" aria-describedby="dts2-h1"><span aria-hidden="true">1</span><span class="visually-hidden" data-th="ตัวกรอง">Filters</span></button><span class="hot__tip" style="--x:29.3%;--y:36.8%" id="dts2-h1" role="tooltip"><strong data-th="ตัวกรอง">Filters</strong><span data-th="กรองปฏิทินตามแผนก พนักงาน หรือประเภทกิจกรรม">Narrow the calendar by department, employee or event type.</span></span>
-            <button class="hot hot--l" type="button" style="--x:84.1%;--y:53.4%" aria-expanded="false" aria-describedby="dts2-h2"><span aria-hidden="true">2</span><span class="visually-hidden" data-th="รายเดือนหรือรายการ">Month or agenda</span></button><span class="hot__tip" style="--x:84.1%;--y:53.4%" id="dts2-h2" role="tooltip"><strong data-th="รายเดือนหรือรายการ">Month or agenda</strong><span data-th="สลับระหว่างตารางรายเดือนและรายการกิจกรรม">Switch between a month grid and an agenda list.</span></span>
-            <button class="hot" type="button" style="--x:50%;--y:63.2%" aria-expanded="false" aria-describedby="dts2-h3"><span aria-hidden="true">3</span><span class="visually-hidden" data-th="แยกสีตามประเภท">Colour-coded</span></button><span class="hot__tip" style="--x:50%;--y:63.2%" id="dts2-h3" role="tooltip"><strong data-th="แยกสีตามประเภท">Colour-coded</strong><span data-th="กิจกรรมบริษัท การไม่อยู่ที่สำนักงาน วันหยุด นัดหมายคดี และกำหนดส่งเอกสาร แยกสีชัดเจน">Company events, out of office, holidays, case appointments and document deadlines each have a colour.</span></span>
-            <button class="hot hot--l" type="button" style="--x:74.2%;--y:63.2%" aria-expanded="false" aria-describedby="dts2-h4"><span aria-hidden="true">4</span><span class="visually-hidden" data-th="ข้อมูลส่วนตัว">Private by default</span></button><span class="hot__tip" style="--x:74.2%;--y:63.2%" id="dts2-h4" role="tooltip"><strong data-th="ข้อมูลส่วนตัว">Private by default</strong><span data-th="ประเภทการลาและบันทึกเป็นข้อมูลส่วนตัว">Leave types and notes are private.</span></span>
-          </div></div>
-          <div class="shots__panel shots__panel--pan" role="tabpanel" id="dts-p3" aria-labelledby="dts-t3" hidden>
-          <div class="shots__canvas" style="--ar:2.4390"><img src="assets/img/shots/dtime-time-off.webp" width="2000" height="820" alt="My time off in DTime: 14 days available, one request pending, 20 public holidays this year, and the history of leave requests with their status" data-th-alt="หน้าวันลาของฉันใน DTime: วันลาคงเหลือ 14 วัน คำขอรออนุมัติ 1 รายการ วันหยุดนักขัตฤกษ์ 20 วันในปีนี้ และประวัติคำขอลาพร้อมสถานะ" decoding="async" fetchpriority="low">
-            <button class="hot hot--l" type="button" style="--x:87.2%;--y:17.3%" aria-expanded="false" aria-describedby="dts3-h1"><span aria-hidden="true">1</span><span class="visually-hidden" data-th="ขอลา">Request time off</span></button><span class="hot__tip" style="--x:87.2%;--y:17.3%" id="dts3-h1" role="tooltip"><strong data-th="ขอลา">Request time off</strong><span data-th="เริ่มส่งคำขอลาได้จากปุ่มนี้">Start a leave request from here.</span></span>
-            <button class="hot" type="button" style="--x:32.7%;--y:35.5%" aria-expanded="false" aria-describedby="dts3-h2"><span aria-hidden="true">2</span><span class="visually-hidden" data-th="ภาพรวม">At a glance</span></button><span class="hot__tip" style="--x:32.7%;--y:35.5%" id="dts3-h2" role="tooltip"><strong data-th="ภาพรวม">At a glance</strong><span data-th="วันลาคงเหลือ คำขอรออนุมัติ วันลาที่จะถึง และวันหยุดนักขัตฤกษ์ ในแถวเดียว">Balance, pending requests, upcoming leave and public holidays, side by side.</span></span>
-            <button class="hot" type="button" style="--x:53%;--y:53%" aria-expanded="false" aria-describedby="dts3-h3"><span aria-hidden="true">3</span><span class="visually-hidden" data-th="ค้นหาประวัติ">Search your history</span></button><span class="hot__tip" style="--x:53%;--y:53%" id="dts3-h3" role="tooltip"><strong data-th="ค้นหาประวัติ">Search your history</strong><span data-th="ค้นหาคำขอเก่าตามประเภทการลา สถานะ หรือปี">Find past requests by leave type, status or year.</span></span>
-            <button class="hot hot--l hot--u" type="button" style="--x:53.9%;--y:79.8%" aria-expanded="false" aria-describedby="dts3-h4"><span aria-hidden="true">4</span><span class="visually-hidden" data-th="สถานะ">Status</span></button><span class="hot__tip" style="--x:53.9%;--y:79.8%" id="dts3-h4" role="tooltip"><strong data-th="สถานะ">Status</strong><span data-th="ทุกคำขอแสดงสถานะ: รออนุมัติ อนุมัติ หรือไม่อนุมัติ">Every request shows where it stands: pending, approved or rejected.</span></span>
-          </div></div>
+      <div class="shots__frame" data-tour-frame>
+        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dtimeadmin.dcm.co.th/login" target="_blank" rel="noopener" aria-label="Open the DTime admin sign-in in a new tab" data-th-al="เปิดหน้าเข้าสู่ระบบผู้ดูแล DTime ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dtimeadmin.dcm.co.th</a><button class="tour-btn" type="button" data-tour-play><svg class="i"><use href="#i-cursor"/></svg><span data-tour-label>Watch the tour</span></button></div>
+        <div class="shots__view shots__view--app">
+          <div class="app dt">
+            <nav class="dt__side" aria-label="DTime menu" data-th-al="เมนู DTime">
+              <span class="dt__logo" aria-hidden="true">D</span>
+              <button class="dt__nav" type="button" data-goto="dts-t1" aria-label="Dashboard" data-th-al="แดชบอร์ด"><svg class="i"><use href="#i-grid"/></svg></button>
+              <button class="dt__nav" type="button" data-goto="dts-t2" aria-label="Calendar" data-th-al="ปฏิทิน"><svg class="i"><use href="#i-calendar"/></svg></button>
+              <button class="dt__nav" type="button" data-goto="dts-t3" aria-label="My time off" data-th-al="วันลาของฉัน"><svg class="i"><use href="#i-clock"/></svg></button>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg></span>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-file"/></svg></span>
+            </nav>
+            <div class="dt__main">
+              <div class="dt__top">
+                <span class="dt__now"><span data-th="เวลาปัจจุบัน">Current time</span> <b data-clock="hm">--:--</b></span>
+                <span class="dt__me"><i class="avatar avatar--lg" aria-hidden="true">NS</i><span><b data-th="ณัฐยา ส.">Nattaya S.</b><small data-th="ฝ่ายบุคคล">Human Resources</small></span></span>
+              </div>
+
+              <!-- Dashboard -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="dts-p1" aria-labelledby="dts-t1">
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h"><span data-greet>Hello</span>, <span class="dt__accent" data-th="ณัฐยา">Nattaya</span></h4>
+                    <p class="dt__sub" data-date="long"></p>
+                  </div>
+                </div>
+                <div class="dt-dash">
+                  <section class="dt-card dt-off" aria-labelledby="dt-off-h">
+                    <div class="dt-off__top">
+                      <span class="dt-ico"><svg class="i"><use href="#i-palm"/></svg></span>
+                      <div>
+                        <h5 id="dt-off-h" data-th="วันลาของฉัน">My time off</h5>
+                        <span class="dt-muted" data-th="วันลาพักร้อนคงเหลือ">Vacation balance</span>
+                        <p class="dt-big"><b>14</b> <span data-th="วัน">Days</span> <b>0</b> <span data-th="ชั่วโมง">Hours</span></p>
+                        <span class="dt-muted" data-th="พร้อมใช้">Available to book</span>
+                      </div>
+                    </div>
+                    <div class="dt-pending">
+                      <svg class="i"><use href="#i-clock"/></svg>
+                      <div><p><b data-dt-pending>1</b> <span data-dt-pending-label>Pending request</span></p><small data-th="รอผู้อนุมัติตรวจสอบ">Awaiting approver review</small></div>
+                    </div>
+                    <button class="dt-btn dt-btn--primary dt-btn--block" type="button" data-goto="dts-t3"><span data-th="ดูวันลาของฉัน">View my time off</span><svg class="i dt-arrow"><use href="#i-chevron"/></svg></button>
+                  </section>
+
+                  <section class="dt-card dt-att" aria-labelledby="dt-att-h" data-att>
+                    <h5 id="dt-att-h"><svg class="i"><use href="#i-pin"/></svg><span data-th="การลงเวลา">Time attendance</span> <span class="dt-muted" data-th="(วันนี้)">(Today)</span></h5>
+                    <div class="dt-att__row">
+                      <span class="dt-ico dt-ico--state" aria-hidden="true"><svg class="i"><use href="#i-person"/></svg></span>
+                      <div class="dt-att__state">
+                        <p class="dt-state" aria-live="polite"><i aria-hidden="true"></i><span data-att-state></span></p>
+                        <span class="dt-muted"><span data-th="เวลาเช็คอิน:">Checked-in time:</span> <b data-att-in>–</b></span>
+                      </div>
+                      <div class="dt-att__out"><span class="dt-muted" data-th="เวลาเลิกงานโดยประมาณ">Expected check-out</span><b data-att-out>–</b></div>
+                      <button class="dt-btn dt-btn--primary dt-att__btn" type="button" data-att-btn></button>
+                    </div>
+                    <div class="dt-map" aria-hidden="true">
+                      <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice">
+                        <rect width="640" height="180" fill="#eef2f6"/>
+                        <path d="M-10 40 C 80 60, 120 20, 190 70 S 260 170, 330 150 S 420 120, 470 190" fill="none" stroke="#c4d9f2" stroke-width="22"/>
+                        <rect x="430" y="40" width="90" height="56" rx="10" fill="#d9ecdf"/>
+                        <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+                          <path d="M0 110 H640"/><path d="M90 0 L140 180"/><path d="M250 0 V180"/><path d="M360 0 L330 180"/><path d="M520 0 L600 180"/><path d="M0 30 L640 90"/>
+                        </g>
+                        <g fill="none" stroke="#fff" stroke-width="3" opacity=".9">
+                          <path d="M0 150 H640"/><path d="M170 0 V180"/><path d="M420 0 V180"/><path d="M560 0 V180"/><path d="M0 70 H640"/>
+                        </g>
+                        <path d="M0 125 L640 60" fill="none" stroke="#9cc0ec" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+                        <circle class="dt-map__fence" cx="392" cy="104" r="34"/>
+                        <g class="dt-map__pin"><circle class="dt-map__ping" cx="392" cy="104" r="9"/><circle cx="392" cy="104" r="9" class="dt-map__dot"/></g>
+                      </svg>
+                      <span class="dt-map__tag" data-att-tag hidden><svg class="i"><use href="#i-check"/></svg><span data-th="อยู่ในพื้นที่ทำงาน · ยืนยัน GPS แล้ว">Inside work zone · GPS verified</span></span>
+                    </div>
+                  </section>
+
+                  <section class="dt-card dt-appr" aria-labelledby="dt-appr-h">
+                    <div class="dt-appr__head">
+                      <h5 id="dt-appr-h"><svg class="i"><use href="#i-file"/></svg><span data-th="อนุมัติการลา">Time-off approvals</span></h5>
+                      <span class="dt-range" data-appr-range></span>
+                    </div>
+                    <ul class="dt-appr__list" data-appr-list></ul>
+                  </section>
+                </div>
+              </div>
+
+              <!-- Calendar -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="dts-p2" aria-labelledby="dts-t2" hidden>
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h" data-th="ปฏิทิน">Calendar</h4>
+                    <p class="dt__sub dt__sub--blue" data-th="ดูกิจกรรมบริษัท วันหยุด และการลาของพนักงาน">View company events, holidays, and employee leave</p>
+                  </div>
+                  <button class="dt-btn dt-btn--line" type="button" data-cal-today><svg class="i"><use href="#i-calendar"/></svg><span data-th="วันนี้">Today</span></button>
+                </div>
+                <div class="dt-card dt-filters">
+                  <label class="dt-field"><span data-th="แผนก">Department</span>
+                    <select class="dt-select" data-cal-dept>
+                      <option value="" data-th="ทุกแผนก">All departments</option>
+                      <option value="hr" data-th="ฝ่ายบุคคล">Human Resources</option>
+                      <option value="it" data-th="ฝ่ายไอที">IT</option>
+                      <option value="legal" data-th="ฝ่ายกฎหมาย">Legal</option>
+                      <option value="finance" data-th="ฝ่ายการเงิน">Finance</option>
+                    </select>
+                  </label>
+                  <label class="dt-field"><span data-th="พนักงาน">Employee</span>
+                    <select class="dt-select" data-cal-emp>
+                      <option value="" data-th="พนักงานทั้งหมด">All employees</option>
+                      <option value="nattaya" data-th="ณัฐยา ส.">Nattaya S.</option>
+                      <option value="somchai" data-th="สมชาย พ.">Somchai P.</option>
+                      <option value="pimchanok" data-th="พิมพ์ชนก ก.">Pimchanok K.</option>
+                    </select>
+                  </label>
+                  <label class="dt-field"><span data-th="ประเภทกิจกรรม">Event type</span>
+                    <select class="dt-select" data-cal-type>
+                      <option value="" data-th="ทุกประเภท">All types</option>
+                      <option value="company" data-th="กิจกรรมบริษัท">Company event</option>
+                      <option value="ooo" data-th="ไม่อยู่ที่สำนักงาน">Out of office</option>
+                      <option value="holiday" data-th="วันหยุด">Holiday</option>
+                      <option value="case" data-th="นัดหมายคดี">Case appointment</option>
+                      <option value="deadline" data-th="กำหนดส่งเอกสาร">Document deadline</option>
+                    </select>
+                  </label>
+                  <div class="dt-filters__btns">
+                    <button class="dt-btn dt-btn--primary" type="button" data-cal-apply><svg class="i"><use href="#i-search"/></svg><span data-th="ใช้ตัวกรอง">Apply filters</span></button>
+                    <button class="dt-btn dt-btn--line" type="button" data-cal-reset><svg class="i"><use href="#i-refresh"/></svg><span data-th="ล้างค่า">Reset</span></button>
+                  </div>
+                </div>
+                <div class="dt-card dt-cal">
+                  <div class="dt-cal__bar">
+                    <div class="dt-cal__nav">
+                      <button class="dt-iconbtn" type="button" data-cal-prev aria-label="Previous month" data-th-al="เดือนก่อนหน้า"><svg class="i dt-prev"><use href="#i-chevron"/></svg></button>
+                      <h5 data-cal-label aria-live="polite"></h5>
+                      <button class="dt-iconbtn" type="button" data-cal-next aria-label="Next month" data-th-al="เดือนถัดไป"><svg class="i dt-next"><use href="#i-chevron"/></svg></button>
+                    </div>
+                    <div class="dt-seg" role="group" aria-label="View" data-th-al="มุมมอง">
+                      <button type="button" aria-pressed="true" data-cal-view="month" data-th="เดือน">Month</button>
+                      <button type="button" aria-pressed="false" data-cal-view="agenda" data-th="รายการ">Agenda</button>
+                    </div>
+                  </div>
+                  <div class="dt-legend">
+                    <div class="dt-legend__keys" role="group" aria-label="Show or hide event types" data-th-al="แสดงหรือซ่อนประเภทกิจกรรม">
+                      <button class="dt-key" type="button" aria-pressed="true" data-key="company" data-th="กิจกรรมบริษัท">Company event</button>
+                      <button class="dt-key" type="button" aria-pressed="true" data-key="ooo" data-th="ไม่อยู่ที่สำนักงาน">Out of office</button>
+                      <button class="dt-key" type="button" aria-pressed="true" data-key="holiday" data-th="วันหยุด">Holiday</button>
+                      <button class="dt-key" type="button" aria-pressed="true" data-key="case" data-th="นัดหมายคดี">Case appointment</button>
+                      <button class="dt-key" type="button" aria-pressed="true" data-key="deadline" data-th="กำหนดส่งเอกสาร">Document deadline</button>
+                    </div>
+                    <span class="dt-private" data-cal-private><svg class="i"><use href="#i-lock"/></svg><span data-th="ประเภทการลาและบันทึกเป็นข้อมูลส่วนตัว">Leave types and notes are private.</span></span>
+                  </div>
+                  <div class="dt-cal__body" data-cal-body></div>
+                </div>
+              </div>
+
+              <!-- My time off -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="dts-p3" aria-labelledby="dts-t3" hidden>
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h" data-th="วันลาของฉัน">My time off</h4>
+                    <p class="dt__sub" data-th="ติดตามวันลาคงเหลือ วันลาที่จะถึง และประวัติคำขอ">Track your balance, upcoming leave, and request history</p>
+                  </div>
+                  <button class="dt-btn dt-btn--primary" type="button" data-toff-new><svg class="i"><use href="#i-plus"/></svg><span data-th="ขอลา">Request time off</span></button>
+                </div>
+                <div class="dt-card dt-stats">
+                  <div class="dt-stat"><span class="dt-ico"><svg class="i"><use href="#i-calendar"/></svg></span><div><span class="dt-muted" data-th="วันลาคงเหลือ">Available balance</span><p class="dt-stat__n"><b>14</b> <span data-th="วัน">days</span></p><span class="dt-muted" data-th="0 ชั่วโมง">0 hours</span></div></div>
+                  <div class="dt-stat"><span class="dt-ico dt-ico--amber"><svg class="i"><use href="#i-bell"/></svg></span><div><span class="dt-muted" data-th="คำขอรออนุมัติ">Pending requests</span><p class="dt-stat__n"><b data-toff-pending>1</b></p><span class="dt-muted" data-th="รอการอนุมัติ">Awaiting approval</span></div></div>
+                  <div class="dt-stat"><span class="dt-ico"><svg class="i"><use href="#i-clock"/></svg></span><div><span class="dt-muted" data-th="วันลาที่จะถึง">Upcoming</span><p class="dt-stat__n"><b>0</b> <span data-th="วัน">days</span></p><span class="dt-muted" data-th="ใน 90 วันข้างหน้า">Next 90 days</span></div></div>
+                  <div class="dt-stat"><span class="dt-ico"><svg class="i"><use href="#i-star"/></svg></span><div><span class="dt-muted" data-th="วันหยุดนักขัตฤกษ์">Public holidays</span><p class="dt-stat__n"><b>20</b></p><span class="dt-muted" data-th="ปีนี้">This year</span></div></div>
+                </div>
+                <div class="dt-hist__head">
+                  <div><h5 data-th="ประวัติการลา">Time off history</h5><span class="dt-muted" data-th="ดูและจัดการคำขอที่ส่งไปแล้ว">View and manage your submitted requests</span></div>
+                  <div class="dt-hist__filters">
+                    <label class="dt-search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Search requests" data-th-ph="ค้นหาคำขอ" aria-label="Search requests" data-th-al="ค้นหาคำขอ" data-toff-q></label>
+                    <select class="dt-select" aria-label="Leave type" data-th-al="ประเภทการลา" data-toff-type>
+                      <option value="" data-th="ทุกประเภทการลา">All leave types</option>
+                      <option value="vacation" data-th="พักร้อน">Vacation</option>
+                      <option value="sick" data-th="ลาป่วย">Sick</option>
+                      <option value="personal" data-th="ลากิจ">Personal</option>
+                    </select>
+                    <select class="dt-select" aria-label="Status" data-th-al="สถานะ" data-toff-status>
+                      <option value="" data-th="ทุกสถานะ">All statuses</option>
+                      <option value="pending" data-th="รออนุมัติ">Pending</option>
+                      <option value="approved" data-th="อนุมัติแล้ว">Approved</option>
+                      <option value="rejected" data-th="ไม่อนุมัติ">Rejected</option>
+                      <option value="cancelled" data-th="ยกเลิกแล้ว">Cancelled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dt-card dt-table" data-toff-table></div>
+
+                <div class="dt-modal" data-toff-modal hidden>
+                  <form class="dt-dialog" role="dialog" aria-modal="true" aria-labelledby="dt-req-h" novalidate data-toff-form>
+                    <h5 id="dt-req-h" data-th="ขอลา">Request time off</h5>
+                    <div class="dt-field"><span data-th="ประเภทการลา">Leave type</span>
+                      <div class="dt-picks" role="radiogroup" aria-label="Leave type" data-th-al="ประเภทการลา">
+                        <button type="button" role="radio" aria-checked="true" data-pick="vacation"><svg class="i"><use href="#i-palm"/></svg><span data-th="พักร้อน">Vacation</span></button>
+                        <button type="button" role="radio" aria-checked="false" data-pick="sick"><svg class="i"><use href="#i-thermo"/></svg><span data-th="ลาป่วย">Sick</span></button>
+                        <button type="button" role="radio" aria-checked="false" data-pick="personal"><svg class="i"><use href="#i-briefcase"/></svg><span data-th="ลากิจ">Personal</span></button>
+                      </div>
+                    </div>
+                    <div class="dt-dates">
+                      <label class="dt-field"><span data-th="ตั้งแต่">From</span><input class="dt-select" type="date" required data-toff-from></label>
+                      <label class="dt-field"><span data-th="ถึง">To</span><input class="dt-select" type="date" required data-toff-to></label>
+                    </div>
+                    <p class="dt-err" data-toff-err hidden data-th="วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น">The end date can't be before the start date.</p>
+                    <div class="dt-dialog__foot">
+                      <button class="dt-btn dt-btn--line" type="button" data-toff-cancel data-th="ยกเลิก">Cancel</button>
+                      <button class="dt-btn dt-btn--primary" type="submit" data-toff-submit><svg class="i"><use href="#i-send"/></svg><span data-th="ส่งคำขอ">Submit request</span></button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="app-toast" role="status" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -388,13 +578,13 @@
     </div>
 
 
-    <!-- Real screens from the live app -->
+    <!-- Working demo of the live app (sample data); the mobile tab shows real screens -->
     <div class="shots shots--dmeets" data-tabs="horizontal">
       <div class="shots__head">
         <div>
           <h3 data-th="ภายใน Dmeets">Inside Dmeets</h3>
-          <p data-th="หน้าจอจริงจากเว็บแอปและแอปมือถือ">Real screens from the web app and the mobile app.</p>
-          <p class="shots__hint"><span class="shots__hint-wide" data-th="คลิกตัวเลขบนหน้าจอเพื่อดูว่าแต่ละส่วนทำอะไร">Click a number on the screen to see what each part does.</span><span class="shots__hint-narrow" data-th="แตะตัวเลขเพื่อดูคำอธิบาย และปัดเพื่อดูทั้งหน้าจอ">Tap a number to see what it does; swipe to see the whole screen.</span></p>
+          <p data-th="นัดประชุมและเข้าร่วมผ่านเว็บแอป ลองใช้ได้ที่นี่ พร้อมหน้าจอจริงจากแอปมือถือ">Schedule and join meetings in the web app, right here, and see real screens from the mobile app.</p>
+          <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม ข้อมูลในเดโมเป็นตัวอย่าง">This is a working demo: click anything, or press “Watch the tour” and let the pointer show you around. The data is sample data.</p>
         </div>
         <div class="fx-tabs" role="tablist" aria-label="Dmeets screens" data-th-al="หน้าจอ Dmeets">
           <button class="fx-tab" role="tab" id="dms-t1" aria-controls="dms-p1" aria-selected="true" type="button" data-th="สร้างการประชุม">Schedule a meeting</button>
@@ -402,23 +592,155 @@
           <button class="fx-tab" role="tab" id="dms-t3" aria-controls="dms-p3" aria-selected="false" tabindex="-1" type="button" data-th="แอปมือถือ">Mobile app</button>
         </div>
       </div>
-      <div class="shots__frame">
-        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dmeets.dcm.co.th" target="_blank" rel="noopener" aria-label="Open Dmeets in a new tab" data-th-al="เปิด Dmeets ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dmeets.dcm.co.th</a></div>
-        <div class="shots__view">
-          <div class="shots__panel shots__panel--pan" data-pan="center" role="tabpanel" id="dms-p1" aria-labelledby="dms-t1">
-          <div class="shots__canvas" style="--ar:1.8232"><img src="assets/img/shots/dmeets-new-meeting.webp" width="2000" height="1097" alt="Dmeets New meeting form: meeting name, date and time in Bangkok time, and switches for a passcode, sign-in required to join, and record on start" data-th-alt="แบบฟอร์มสร้างการประชุมใหม่ของ Dmeets: ชื่อการประชุม วันและเวลาตามเวลากรุงเทพฯ และสวิตช์สำหรับรหัสผ่าน การบังคับเข้าสู่ระบบก่อนเข้าร่วม และการบันทึกเมื่อเริ่มประชุม" decoding="async" fetchpriority="low">
-            <button class="hot" type="button" style="--x:29.2%;--y:39.3%" aria-expanded="false" aria-describedby="dms1-h1"><span aria-hidden="true">1</span><span class="visually-hidden" data-th="เวลากรุงเทพฯ">Bangkok time</span></button><span class="hot__tip" style="--x:29.2%;--y:39.3%" id="dms1-h1" role="tooltip"><strong data-th="เวลากรุงเทพฯ">Bangkok time</strong><span data-th="นัดประชุมตามเวลากรุงเทพฯ (GMT+7)">Meetings are scheduled in Bangkok time (GMT+7).</span></span>
-            <button class="hot" type="button" style="--x:64.5%;--y:53.1%" aria-expanded="false" aria-describedby="dms1-h2"><span aria-hidden="true">2</span><span class="visually-hidden" data-th="รหัสผ่าน">Passcode</span></button><span class="hot__tip" style="--x:64.5%;--y:53.1%" id="dms1-h2" role="tooltip"><strong data-th="รหัสผ่าน">Passcode</strong><span data-th="ตั้งรหัสผ่าน ให้เข้าร่วมได้เฉพาะผู้ที่มีรหัส">Add a passcode so only people who have it can join.</span></span>
-            <button class="hot" type="button" style="--x:64.5%;--y:63%" aria-expanded="false" aria-describedby="dms1-h3"><span aria-hidden="true">3</span><span class="visually-hidden" data-th="ต้องเข้าสู่ระบบ">Sign-in required</span></button><span class="hot__tip" style="--x:64.5%;--y:63%" id="dms1-h3" role="tooltip"><strong data-th="ต้องเข้าสู่ระบบ">Sign-in required</strong><span data-th="หรือให้เข้าร่วมได้เฉพาะผู้ที่เข้าสู่ระบบ Dmeets">Or let in only people signed in to Dmeets.</span></span>
-            <button class="hot hot--u" type="button" style="--x:64.5%;--y:79.8%" aria-expanded="false" aria-describedby="dms1-h4"><span aria-hidden="true">4</span><span class="visually-hidden" data-th="บันทึกเมื่อเริ่ม">Record on start</span></button><span class="hot__tip" style="--x:64.5%;--y:79.8%" id="dms1-h4" role="tooltip"><strong data-th="บันทึกเมื่อเริ่ม">Record on start</strong><span data-th="เริ่มบันทึกทันทีที่การประชุมเริ่ม">Recording begins as soon as the meeting starts.</span></span>
-          </div></div>
-          <div class="shots__panel shots__panel--pan" data-pan="center" role="tabpanel" id="dms-p2" aria-labelledby="dms-t2" hidden>
-          <div class="shots__canvas" style="--ar:1.8248"><img src="assets/img/shots/dmeets-join.webp" width="2000" height="1096" alt="Dmeets join page: enter a meeting code or paste the link to join from the browser, with a note that all meeting infrastructure runs in Thailand" data-th-alt="หน้าเข้าร่วมประชุมของ Dmeets: กรอกรหัสหรือวางลิงก์เพื่อเข้าร่วมผ่านเบราว์เซอร์ พร้อมข้อความว่าระบบประชุมทั้งหมดทำงานในประเทศไทย" decoding="async" fetchpriority="low">
-            <button class="hot hot--l" type="button" style="--x:75.3%;--y:46.5%" aria-expanded="false" aria-describedby="dms2-h1"><span aria-hidden="true">1</span><span class="visually-hidden" data-th="รหัสหรือลิงก์">Code or link</span></button><span class="hot__tip" style="--x:75.3%;--y:46.5%" id="dms2-h1" role="tooltip"><strong data-th="รหัสหรือลิงก์">Code or link</strong><span data-th="พิมพ์รหัสหรือวางลิงก์ แล้วเข้าร่วมผ่านเบราว์เซอร์ได้ทันที">Type the meeting code or paste the link, then join from the browser.</span></span>
-            <button class="hot" type="button" style="--x:18.75%;--y:67.2%" aria-expanded="false" aria-describedby="dms2-h2"><span aria-hidden="true">2</span><span class="visually-hidden" data-th="PDPA">PDPA</span></button><span class="hot__tip" style="--x:18.75%;--y:67.2%" id="dms2-h2" role="tooltip"><strong data-th="PDPA">PDPA</strong><span data-th="จัดการข้อมูลการประชุมโดยคำนึงถึง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล">Meeting data is handled with Thailand&#x27;s PDPA in mind.</span></span>
-            <button class="hot hot--u" type="button" style="--x:54.2%;--y:76.4%" aria-expanded="false" aria-describedby="dms2-h3"><span aria-hidden="true">3</span><span class="visually-hidden" data-th="ระบบอยู่ในประเทศไทย">Hosted in Thailand</span></button><span class="hot__tip" style="--x:54.2%;--y:76.4%" id="dms2-h3" role="tooltip"><strong data-th="ระบบอยู่ในประเทศไทย">Hosted in Thailand</strong><span data-th="โครงสร้างระบบประชุมทั้งหมดดำเนินการในประเทศไทย">All meeting infrastructure is operated within Thailand.</span></span>
-          </div></div>
+      <div class="shots__frame" data-tour-frame>
+        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dmeets.dcm.co.th" target="_blank" rel="noopener" aria-label="Open Dmeets in a new tab" data-th-al="เปิด Dmeets ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dmeets.dcm.co.th</a><button class="tour-btn" type="button" data-tour-play><svg class="i"><use href="#i-cursor"/></svg><span data-tour-label>Watch the tour</span></button></div>
+        <div class="shots__view shots__view--app">
+
+          <!-- Schedule a meeting -->
+          <div class="shots__panel dm" role="tabpanel" id="dms-p1" aria-labelledby="dms-t1">
+            <div class="dm__nav">
+              <span class="dm__logo"><b aria-hidden="true">D</b>Dmeets</span>
+              <span class="dm__links" aria-hidden="true"><span class="is-on" data-th="การประชุมของฉัน">My meetings</span><span data-th="บันทึกการประชุม">Recordings</span><span data-th="ตั้งค่า">Settings</span></span>
+              <i class="avatar avatar--lg" aria-hidden="true">NS</i>
+            </div>
+            <div class="dm__page">
+              <div class="dm__head">
+                <div>
+                  <h4 data-th="การประชุมของฉัน">My meetings</h4>
+                  <p data-th="การประชุมที่จะถึง ซึ่งคุณเป็นเจ้าภาพหรือได้รับเชิญ">Upcoming meetings you host or were invited to</p>
+                </div>
+                <button class="dm-btn dm-btn--primary" type="button" data-dm-open><svg class="i"><use href="#i-plus"/></svg><span data-th="สร้างการประชุม">New meeting</span></button>
+              </div>
+              <ul class="dm-list" data-dm-list></ul>
+            </div>
+
+            <div class="dm-modal" data-dm-modal hidden>
+              <form class="dm-dialog" role="dialog" aria-modal="true" aria-labelledby="dm-new-h" novalidate data-dm-form>
+                <div class="dm-dialog__head">
+                  <div>
+                    <h5 id="dm-new-h" data-th="การประชุมใหม่">New meeting</h5>
+                    <p data-th="นัดประชุมและกำหนดสิทธิ์การเข้าร่วม">Schedule a meeting and configure participant access.</p>
+                  </div>
+                  <button class="dm-x" type="button" data-dm-close aria-label="Close" data-th-al="ปิด"><svg class="i"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="dm-dialog__body">
+                  <p class="dm-sect" data-th="ข้อมูลการประชุม">Meeting information</p>
+                  <label class="dm-field"><span><span data-th="ชื่อการประชุม">Meeting name</span> <em aria-hidden="true">*</em></span>
+                    <input class="dm-input" type="text" placeholder="Enter meeting name" data-th-ph="กรอกชื่อการประชุม" autocomplete="off" required data-dm-name>
+                    <small class="dm-err" data-dm-err hidden data-th="กรุณากรอกชื่อการประชุม">Enter a meeting name.</small>
+                  </label>
+                  <label class="dm-field"><span data-th="วันและเวลาประชุม (UTC/GMT+7)">Meeting date and time (UTC/GMT+7)</span>
+                    <input class="dm-input" type="datetime-local" data-dm-when>
+                  </label>
+                  <p class="dm-tz" data-dm-tz><svg class="i"><use href="#i-globe"/></svg><span data-th="GMT+7 · กรุงเทพฯ">GMT+7 · Bangkok</span></p>
+
+                  <p class="dm-sect" data-th="การเข้าร่วม">Meeting access</p>
+                  <div class="dm-opt">
+                    <svg class="i"><use href="#i-lock"/></svg>
+                    <div><b id="dm-o1" data-th="รหัสผ่าน">Passcode</b><span data-th="เข้าร่วมได้เฉพาะผู้ที่มีรหัสผ่าน">Only people who have the passcode can join.</span>
+                      <span class="dm-pass" data-dm-pass hidden><span data-th="รหัสผ่าน:">Passcode:</span> <b data-dm-pass-code></b></span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="dm-o1" data-dm-sw="pass"></button>
+                  </div>
+                  <div class="dm-opt">
+                    <svg class="i"><use href="#i-key"/></svg>
+                    <div><b id="dm-o2" data-th="ต้องเข้าสู่ระบบก่อนเข้าร่วม">Require sign-in to join</b><span data-th="เข้าร่วมได้เฉพาะผู้ใช้ที่เข้าสู่ระบบ Dmeets">Only signed-in Dmeets users can join.</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="dm-o2" data-dm-sw="auth"></button>
+                  </div>
+
+                  <p class="dm-sect" data-th="ตัวเลือกการประชุม">Meeting options</p>
+                  <div class="dm-opt">
+                    <span class="dm-rec" aria-hidden="true"></span>
+                    <div><b id="dm-o3" data-th="บันทึกเมื่อเริ่มประชุม">Record on start</b><span data-th="เริ่มบันทึกทันทีที่การประชุมเริ่ม">Recording begins as soon as the meeting starts.</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="dm-o3" data-dm-sw="rec"></button>
+                  </div>
+                  <div class="dm-opt">
+                    <svg class="i"><use href="#i-door"/></svg>
+                    <div><b id="dm-o4" data-th="ห้องรอ">Waiting room</b><span data-th="เจ้าภาพเป็นผู้อนุญาตให้แต่ละคนเข้าร่วม">The host lets each person in.</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="dm-o4" data-dm-sw="wait"></button>
+                  </div>
+                </div>
+                <div class="dm-dialog__foot">
+                  <button class="dm-btn dm-btn--line" type="button" data-dm-close data-th="ยกเลิก">Cancel</button>
+                  <button class="dm-btn dm-btn--primary" type="submit" data-dm-create data-th="สร้างการประชุม">Create meeting</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Join in the browser -->
+          <div class="shots__panel dm dm--site" role="tabpanel" id="dms-p2" aria-labelledby="dms-t2" hidden>
+            <div class="dm__nav">
+              <span class="dm__logo"><b aria-hidden="true">D</b>Dmeets</span>
+              <span class="dm__links" aria-hidden="true"><span data-th="หน้าแรก">Home</span><span data-th="เกี่ยวกับ">About</span><span data-th="ฟีเจอร์">Features</span><span data-th="ติดต่อ">Contact</span></span>
+              <span class="dm__cta" aria-hidden="true"><span class="dm-btn dm-btn--line dm-btn--sm" data-th="เข้าร่วมประชุม">Join meeting</span><span class="dm__signin" data-th="เข้าสู่ระบบ">Sign in</span></span>
+            </div>
+            <div class="dm-join">
+              <div class="dm-join__copy">
+                <span class="dm-pill"><svg class="i"><use href="#i-video"/></svg><span data-th="ประชุมวิดีโออย่างปลอดภัย">Secure video meetings</span></span>
+                <h4 data-th="เข้าร่วมประชุม <span>ได้ในไม่กี่วินาที</span>">Join your meeting <span>in seconds</span></h4>
+                <p data-th="กรอกรหัสหรือวางลิงก์ที่เจ้าภาพส่งให้ เพื่อเข้าร่วมได้ทันที">Enter a meeting code or paste the meeting link sent by your host to join instantly.</p>
+                <ul>
+                  <li><span class="dm-ico"><svg class="i"><use href="#i-shield"/></svg></span><span data-th="การเข้าร่วมประชุมที่ปลอดภัย">Secure meeting access</span></li>
+                  <li><span class="dm-ico"><svg class="i"><use href="#i-check-circle"/></svg></span><span data-th="ตั้งค่าก่อนเข้าร่วมได้ในเบราว์เซอร์">Browser-based pre-join setup</span></li>
+                  <li><span class="dm-ico"><svg class="i"><use href="#i-lock"/></svg></span><span data-th="จัดการข้อมูลโดยคำนึงถึง PDPA">PDPA-conscious data handling</span></li>
+                </ul>
+              </div>
+              <div class="dm-join__side">
+                <form class="dm-card" data-join-step="code" novalidate data-join-form>
+                  <div class="dm-card__head">
+                    <span class="dm-ico dm-ico--lg"><svg class="i"><use href="#i-video"/></svg></span>
+                    <div><h5 data-th="เข้าร่วมการประชุม">Join a meeting</h5><p data-th="กรอกรหัสการประชุม หรือวางลิงก์ที่เจ้าภาพส่งให้">Enter your meeting code or paste the meeting link provided by the host.</p></div>
+                  </div>
+                  <label class="dm-field" for="dm-code"><span data-th="รหัสหรือลิงก์การประชุม">Meeting code or link</span></label>
+                  <div class="dm-codein">
+                    <svg class="i"><use href="#i-video"/></svg>
+                    <input id="dm-code" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter meeting code" data-th-ph="กรอกรหัสการประชุม" aria-describedby="dm-code-hint" data-join-code>
+                    <button class="dm-paste" type="button" data-join-paste><svg class="i"><use href="#i-clipboard"/></svg><span data-th="วาง">Paste</span></button>
+                  </div>
+                  <small class="dm-hint" id="dm-code-hint" data-th="ตัวอย่าง: 922 517">Example: 922 517</small>
+                  <small class="dm-err" data-join-err hidden data-th="กรุณากรอกรหัส 6 หลัก เช่น 922 517">Enter the 6-digit meeting code, like 922 517.</small>
+                  <button class="dm-btn dm-btn--primary dm-btn--block" type="submit" data-join-go><span data-th="ต่อไป">Continue</span><svg class="i dt-arrow"><use href="#i-chevron"/></svg></button>
+                  <p class="dm-or"><span data-th="หรือ">or</span></p>
+                  <p class="dm-alt"><span data-th="มีบัญชี Dmeets แล้ว?">Already have a Dmeets account?</span> <b data-th="เข้าสู่ระบบเพื่อดำเนินการต่อ">Sign in to continue</b></p>
+                </form>
+
+                <div class="dm-card dm-pre" data-join-step="pre" hidden>
+                  <div class="dm-pre__video" data-join-video>
+                    <i class="dm-pre__face" aria-hidden="true">NS</i>
+                    <span class="dm-pre__cam-off" aria-hidden="true"><svg class="i"><use href="#i-video"/></svg></span>
+                    <div class="dm-pre__ctl">
+                      <button class="dm-round" type="button" aria-pressed="true" data-join-mic aria-label="Microphone" data-th-al="ไมโครโฟน"><svg class="i"><use href="#i-mic"/></svg></button>
+                      <button class="dm-round" type="button" aria-pressed="true" data-join-cam aria-label="Camera" data-th-al="กล้อง"><svg class="i"><use href="#i-video"/></svg></button>
+                    </div>
+                  </div>
+                  <h5 data-th="พร้อมเข้าร่วมหรือยัง">Ready to join?</h5>
+                  <p class="dm-muted"><span data-th="การประชุม">Meeting</span> <b data-join-show></b></p>
+                  <label class="dm-field"><span data-th="ชื่อของคุณ">Your name</span><input class="dm-input" type="text" value="Nattaya S." data-join-name autocomplete="off"></label>
+                  <div class="dm-row">
+                    <button class="dm-btn dm-btn--line" type="button" data-join-back data-th="ย้อนกลับ">Back</button>
+                    <button class="dm-btn dm-btn--primary" type="button" data-join-now data-th="เข้าร่วมเลย">Join now</button>
+                  </div>
+                </div>
+
+                <div class="dm-card dm-wait" data-join-step="wait" hidden>
+                  <span class="dm-wait__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <h5 data-th="กำลังรอเจ้าภาพ">Waiting for the host</h5>
+                  <p class="dm-muted" data-th="คุณอยู่ในห้องรอ เจ้าภาพจะอนุญาตให้คุณเข้าร่วม">You're in the waiting room. The host will let you in.</p>
+                  <button class="dm-btn dm-btn--line" type="button" data-join-leave><svg class="i"><use href="#i-logout"/></svg><span data-th="ออก">Leave</span></button>
+                </div>
+
+                <div class="dm-secure">
+                  <svg class="i"><use href="#i-shield"/></svg>
+                  <div><b data-th="การเชื่อมต่อการประชุมของคุณปลอดภัย">Your meeting connection is secure</b><span data-th="Dmeets ดูแลข้อมูลการประชุมอย่างรับผิดชอบ โครงสร้างระบบประชุมทั้งหมดดำเนินการในประเทศไทย">Dmeets handles your meeting data responsibly. All meeting infrastructure is operated within Thailand.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile app: real screens -->
           <div class="shots__panel" role="tabpanel" id="dms-p3" aria-labelledby="dms-t3" hidden><div class="shots__phones"><img src="assets/img/shots/dmeets-mobile-sign-in.webp" width="640" height="1340" alt="Dmeets mobile app: sign in, or join as a guest" data-th-alt="แอปมือถือ Dmeets: เข้าสู่ระบบ หรือเข้าร่วมในฐานะผู้เยี่ยมชม" decoding="async" fetchpriority="low"><img src="assets/img/shots/dmeets-mobile-join.webp" width="640" height="1340" alt="Dmeets mobile app: join a meeting with its meeting ID" data-th-alt="แอปมือถือ Dmeets: เข้าร่วมประชุมด้วยรหัสการประชุม" decoding="async" fetchpriority="low"><img src="assets/img/shots/dmeets-mobile-create.webp" width="640" height="1340" alt="Dmeets mobile app: create a meeting with passcode, authentication, recording and waiting room settings" data-th-alt="แอปมือถือ Dmeets: สร้างการประชุมพร้อมตั้งค่ารหัสผ่าน การยืนยันตัวตน การบันทึก และห้องรอ" decoding="async" fetchpriority="low"></div></div>
+
+          <div class="app-toast" role="status" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -457,3 +779,5 @@
     </div>
   </div>
 </section>
+
+<script src="assets/js/app-demos.js" defer></script>
