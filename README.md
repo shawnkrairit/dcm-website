@@ -35,7 +35,9 @@ Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--previ
 
 - `src/assets/css/site.css`: design tokens (brand blue `#2062a4`, navy, mist), components and motion. Interface motion stays under 300 ms. Hover effects apply only to mouse pointers. The site respects the reduce-motion, reduce-transparency and increase-contrast settings.
 - `src/assets/js/site.js`: the language switch (saved in `localStorage` as `dcm-lang`), the product demos, tabs, form checks and the contact hand-off.
-- `src/assets/img/`: the DCM, DTime and Dmeets logos, the office photo and five drawn Solutions illustrations (SVG).
+- `src/assets/img/`: the DCM, DTime and Dmeets logos, the office photo, the leader photo and five drawn Solutions illustrations (SVG).
+- `src/assets/img/shots/`: real screens from DTime and Dmeets, shown on the Products page. Before they were added, the DTime dashboard was cut above the "Out of office today" row, the list behind the Dmeets "New meeting" dialog was blurred, and a developer note was painted out of the mobile Create screen. Invoices, receipts, the meeting room and account screens were left out because they show client or personal data.
+- Live apps: Dmeets at https://dmeets.dcm.co.th and the DTime admin sign-in at https://dtimeadmin.dcm.co.th/login. Both are linked from the homepage, the Products page and the footer.
 - Thai text sits next to the English in the markup: `data-th` for text, `data-th-ph` for placeholders, `data-th-al` for aria-labels and `data-th-alt` for alt text.
 - Fonts: Anuphan for headings and IBM Plex Sans Thai Looped for body text, both from Google Fonts.
 
