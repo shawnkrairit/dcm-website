@@ -2560,7 +2560,7 @@ select.input {
   background: linear-gradient(180deg, var(--blue-50), var(--mist));
 }
 .shots__phones img { width: auto; height: 100%; border-radius: 9% / 4.3%; box-shadow: 0 0 0 5px var(--navy), var(--shadow-float); }
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
   .shots__view, .shots--dmeets .shots__view { aspect-ratio: 4 / 3; }
   .shots__phones { gap: 10px; padding: 0 12px; }
   .shots__phones img { width: calc((100% - 20px) / 3); height: auto; box-shadow: 0 0 0 3px var(--navy), var(--shadow-soft); }
@@ -3376,7 +3376,7 @@ button.dm-btn:active { transform: scale(.97); }
 }
 .tour__note.is-on { opacity: 1; }
 
-@media (max-width: 960px) {
+@media screen and (max-width: 960px) {
   .shots__view--app .dt-dash { grid-template-columns: 1fr; }
   .shots__view--app .dt-filters { grid-template-columns: 1fr 1fr; }
   .shots__view--app .dt-filters .dt-field:first-child, .shots__view--app .dt-filters__btns { grid-column: 1 / -1; }
@@ -3385,7 +3385,7 @@ button.dm-btn:active { transform: scale(.97); }
   .shots__view--app .dt-stat:nth-child(n + 3) { border-top: 1px solid var(--dt-line); }
   .dm-join { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 28px; }
 }
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
   .shots__view--app { height: auto; min-height: 600px; }
   .shots__view--app .dt { grid-template-columns: minmax(0, 1fr); }
   .shots__view--app .dt__side { display: none; }
@@ -3532,8 +3532,8 @@ html.is-presenting { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .uc-share__close:hover { background: var(--mist); } }
 @media (prefers-reduced-motion: reduce) { .uc-share[open] { animation: none; } }
 
-/* The handout block only exists on paper */
-.uc-print { display: none; }
+/* The handout's QR block, header and footer only exist on paper */
+.uc-print, .uc-ph, .uc-pf { display: none; }
 .uc__head { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 32px 72px; margin-bottom: 40px; }
 .uc__app { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--navy); font-family: var(--font-display); font-weight: 700; }
 .uc__app img { width: 28px; height: 28px; border-radius: 8px; }
@@ -3765,14 +3765,14 @@ button.mr-ctl:active { transform: scale(.95); }
 .dt-dialog.is-shake { animation: shake .28s var(--ease-out); }
 .dt-select[aria-invalid="true"] { border-color: var(--red); }
 
-@media (max-width: 960px) {
+@media screen and (max-width: 960px) {
   .uc-picks { grid-template-columns: 1fr; max-width: 520px; }
   .uc__head { grid-template-columns: minmax(0, 1fr); }
   .mr-side { width: 260px; }
   .mr-ctl { min-width: 54px; }
   .uc-cafe { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
   .uc-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .dm-ready { margin-left: 0; }
 
@@ -3829,7 +3829,7 @@ button.mr-ctl:active { transform: scale(.95); }
   .uc-tbl--rc td:nth-child(7) { grid-area: acts; text-align: right; }
   .uc-doc small { max-width: none; }
 }
-@media (max-width: 480px) {
+@media screen and (max-width: 480px) {
   .uc-demo .dt-stat .dt-ico { display: none; }
   /* Room for the address and the Start over, Share and tour buttons */
   .uc-demo .shots__bar > i { display: none; }
@@ -3841,24 +3841,55 @@ button.mr-ctl:active { transform: scale(.95); }
 }
 
 /* --------------------------------------------------------------------------
-   Print: Use cases. One A4 page per setting: its steps on the left, the demo
-   as it is on screen on the right, and under it a QR code that opens that screen.
+   Print: Use cases. One A4 landscape page per setting: a DCM header, the
+   setting's steps on the left, the demo as it is on screen on the right with
+   a QR code under it that opens that screen, and a footer (no copyright line).
    A setting's "Print a one-page handout" button prints only that page.
+   The page has no margin of its own, so the browser has no room to add its
+   date, title, address and page number; each setting draws its own margins.
+   Only this page changes when printed: every rule starts at body[data-page="usecases"].
    -------------------------------------------------------------------------- */
+@page handout { size: A4 landscape; margin: 0; }
 @media print {
-  @page { size: A4 landscape; margin: 12mm; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #fff; }
-  .site-header, .site-footer, .page-hero, .cta-band, .uc-tourbar, .uc-stage, .uc-share, .skip-link, .to-top, .progress, .toast,
-  .uc-acts, .shots__hint, .tour, .uc-demo .app-toast, .uc-demo :is([data-tour-play], [data-demo-reset], [data-demo-share]) { display: none !important; }
+  [data-page="usecases"] { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-page="usecases"] :is(.site-header, .site-footer, .page-hero, .cta-band, .uc-tourbar, .uc-stage, .uc-share, .skip-link, .to-top, .progress, .toast,
+  .uc-acts, .shots__hint, .tour, .uc-demo .app-toast, .uc-demo :is([data-tour-play], [data-demo-reset], [data-demo-share])) { display: none !important; }
   html[data-print="class"] .uc:not(#class),
   html[data-print="council"] .uc:not(#council),
   html[data-print="cafe"] .uc:not(#cafe) { display: none; }
-  .section.uc { padding: 0; background: none; break-inside: avoid; }
+  /* Soft shadows and blurs print as grey blocks */
+  .uc { --shadow-float: none; --shadow-soft: none; }
+  .uc *, .uc *::before, .uc *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; text-shadow: none !important; }
+
+  /* The layout below asks how wide the page really is (a container query). A media query can't
+     tell: while printing, Chrome matches them against the paper chosen in its dialog, not this page size. */
+  .section.uc { page: handout; container: handout / inline-size; padding: 9mm 12mm 8mm; background: none; break-inside: avoid; }
   .uc ~ .uc { break-before: page; }
   html[data-print] .uc { break-before: auto; }
-  .uc > .container { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 24px; width: 100%; margin: 0; }
-  .uc__head { display: block; grid-column: 1; grid-row: 1 / 3; margin: 0; }
+  /* 205mm with the padding above: 5mm short of the page, so nothing spills onto a second one.
+     Clipped: Chrome counts the hidden part of a list that scrolls inside a demo when it decides how many pages to print. */
+  .uc > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "ph ph" "intro demo" "intro qr" "pf pf";
+    column-gap: 28px;
+    width: 100%;
+    height: 188mm;
+    margin: 0;
+    overflow: hidden;
+    contain: paint;
+  }
+  .uc .shots__frame { contain: paint; }
+
+  .uc-ph { grid-area: ph; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6mm; padding-bottom: 3.5mm; border-bottom: 2px solid var(--navy); }
+  .uc-ph__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font: 700 12.5px/1.15 var(--font-display); }
+  .uc-ph__brand img { width: 30px; height: auto; }
+  .uc-ph__page { color: var(--slate); font-size: 11px; }
+  .uc-pf { grid-area: pf; display: flex; justify-content: space-between; gap: 16px; padding-top: 3mm; border-top: 1px solid var(--line); color: var(--slate); font-size: 9.5px; line-height: 1.4; }
+  .uc-pf__co { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; }
+
+  .uc__head { grid-area: intro; display: block; margin: 0; }
   .uc__app { margin-bottom: 6px; font-size: 13px; }
   .uc__app img { width: 22px; height: 22px; border-radius: 6px; }
   .uc .h-2 { font-size: 23px; }
@@ -3868,12 +3899,22 @@ button.mr-ctl:active { transform: scale(.95); }
   .uc-steps li::before { font-size: 10px; }
   .uc-steps b { font-size: 12.5px; }
   .uc-steps span { font-size: 11px; line-height: 1.45; }
-  .uc-print { display: grid; grid-column: 2; grid-row: 2; align-self: start; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--slate); font-size: 10.5px; line-height: 1.45; }
-  .uc-print__qr svg { display: block; width: 96px; height: 96px; }
+
+  .uc-demo { grid-area: demo; align-self: start; width: 1120px; margin: 0; zoom: .6; }
+  .uc-print { grid-area: qr; align-self: start; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--slate); font-size: 10.5px; line-height: 1.45; }
+  .uc-print__qr svg { display: block; width: 88px; height: 88px; }
   .uc-print__text { display: grid; align-content: start; gap: 3px; }
   .uc-print__try { color: var(--navy); font-family: var(--font-display); font-size: 13px; font-weight: 700; }
   .uc-print__url { color: var(--blue); overflow-wrap: anywhere; }
   .uc-print__note:empty { display: none; }
-  .uc-print__by { margin-top: 6px; font-size: 9.5px; }
-  .uc-demo { grid-column: 2; grid-row: 1; align-self: start; width: 1120px; margin: 0; zoom: .64; }
+
+  /* Narrower than a landscape page (a browser that prints portrait anyway): stack the parts. */
+  @container handout (max-width: 900px) {
+    .uc > .container { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "ph" "intro" "demo" "qr" "pf"; height: auto; overflow: visible; contain: none; }
+    .uc-ph { margin-top: 2mm; }
+    .uc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+    .uc-demo { justify-self: center; margin-top: 5mm; zoom: .52; }
+    .uc-print { margin-top: 5mm; }
+    .uc-pf { margin-top: 5mm; }
+  }
 }
