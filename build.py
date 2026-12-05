@@ -35,9 +35,21 @@ SHELL = """<!DOCTYPE html>
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
+    // A shared link can carry ?lang=th or ?lang=en: it wins over the saved choice, is saved,
+    // and leaves the address so a later switch of language is not undone on reload.
+    var q = /[?&]lang=(th|en)(?:&|$)/.exec(location.search);
+    var want = q ? q[1] : null;
     try {
-      if (localStorage.getItem('dcm-lang') === 'th') { d.lang = 'th'; d.dataset.lang = 'th'; }
+      if (want) localStorage.setItem('dcm-lang', want);
+      else want = localStorage.getItem('dcm-lang');
     } catch (e) {}
+    if (want === 'th') { d.lang = 'th'; d.dataset.lang = 'th'; }
+    if (q) {
+      try {
+        var rest = location.search.replace(/([?&])lang=(?:th|en)(&|$)/, function (m, a, c) { return c ? a : ''; });
+        history.replaceState(history.state, '', location.pathname + (rest === '?' ? '' : rest) + location.hash);
+      } catch (e) {}
+    }
     // A view transition can be skipped (fast clicks, back/forward cache); swallow the expected rejection.
     function quiet(e) { var v = e.viewTransition, no = function () {}; if (v) { v.ready.catch(no); v.finished.catch(no); if (v.updateCallbackDone) v.updateCallbackDone.catch(no); } }
     addEventListener('pagereveal', quiet);

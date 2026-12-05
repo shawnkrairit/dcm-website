@@ -1,0 +1,573 @@
+<!--{"key": "usecases", "title_en": "Use cases: a university and a café | DCM", "title_th": "ตัวอย่างการใช้งาน: มหาวิทยาลัยและร้านกาแฟ | DCM", "desc": "Try DTime and Dmeets with sample data: teaching a university class, running a university council meeting, and looking after a café's staff and invoices."}-->
+<!-- Linked from the main menu and the footer. Every demo runs on use-cases.js with sample data; nothing is sent anywhere.
+     Links to one screen look like use-cases.html?lang=th#council-vote (the part after the dash is the tab's data-slug). -->
+<section class="page-hero">
+  <div class="timegrid" aria-hidden="true"></div>
+  <div class="container">
+    <ol class="crumbs" data-anim="1">
+      <li><a href="index.html" data-th="หน้าแรก">Home</a></li>
+      <li aria-current="page" data-th="ตัวอย่างการใช้งาน">Use cases</li>
+    </ol>
+    <h1 class="h-1" data-anim="1" data-th="ลองใช้งานจริง ใน 3 สถานการณ์">Try them in three real settings</h1>
+    <p class="lead" data-anim="2" data-th="สอนวิชาในมหาวิทยาลัยและประชุมสภามหาวิทยาลัยผ่าน Dmeets แล้วดูแลพนักงานและใบแจ้งหนี้ของร้านกาแฟด้วย DTime ทุกเดโมในหน้านี้ลองใช้ได้จริง ชื่อและตัวเลขทั้งหมดเป็นข้อมูลตัวอย่าง">Teach a university class and run a university council meeting on Dmeets, then look after a café's staff and invoices on DTime. Every demo on this page works. The names and numbers are sample data.</p>
+    <div class="uc-full" data-anim="3">
+      <div class="uc-full__btns">
+        <button class="btn btn--primary btn--lg" type="button" data-full-tour aria-pressed="false"><svg class="i"><use href="#i-cursor"/></svg><span data-th="ดูการสาธิตทั้งหมด">Watch the full tour</span></button>
+        <button class="btn btn--ghost btn--lg uc-present-only" type="button" data-present="all"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอทีละขั้น">Present step by step</span></button>
+      </div>
+      <p class="uc-full__note"><span data-th="“ดูการสาธิตทั้งหมด” เล่นทั้ง 3 เดโมต่อเนื่องกัน ประมาณ 2 นาทีครึ่ง">“Watch the full tour” plays all three demos in a row, about 2½ minutes.</span> <span class="uc-present-only" data-th="“นำเสนอทีละขั้น” ขยายเดโมเต็มจอ และไปทีละขั้นทุกครั้งที่คุณกด → หรือกดรีโมตพรีเซนต์">“Present step by step” fills the screen and moves on one step each time you press → or your clicker.</span></p>
+    </div>
+    <div class="prod-picks uc-picks" data-anim="4">
+      <a class="prod-pick" href="#class">
+        <span class="uc-pick__ico"><svg class="i"><use href="#i-cap"/></svg></span>
+        <div><strong data-th="การสอนในชั้นเรียน">Teaching a class</strong><span>Dmeets</span></div>
+        <svg class="i"><use href="#i-chevron"/></svg>
+      </a>
+      <a class="prod-pick" href="#council">
+        <span class="uc-pick__ico"><svg class="i"><use href="#i-landmark"/></svg></span>
+        <div><strong data-th="การประชุมสภามหาวิทยาลัย">University council</strong><span>Dmeets</span></div>
+        <svg class="i"><use href="#i-chevron"/></svg>
+      </a>
+      <a class="prod-pick" href="#cafe">
+        <span class="uc-pick__ico"><svg class="i"><use href="#i-coffee"/></svg></span>
+        <div><strong data-th="การบริหารร้านกาแฟ">Running a café</strong><span>DTime</span></div>
+        <svg class="i"><use href="#i-chevron"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TEACHING A CLASS ============================ -->
+<section class="section uc" id="class">
+  <div class="container">
+    <div class="uc__head">
+      <div class="uc__intro">
+        <p class="uc__app"><img src="assets/img/dmeets-logo.png" alt="" width="28" height="28">Dmeets</p>
+        <h2 class="h-2" data-th="การสอนในชั้นเรียน">Teaching a class</h2>
+        <p class="lead" data-th="อาจารย์สอนคลาสประจำสัปดาห์แบบออนไลน์ นักศึกษาเข้าสู่ระบบก่อนเข้าห้อง สไลด์ขึ้นจอ ใช้โพลเช็กความเข้าใจระหว่างสอน และมีวิดีโอบันทึกไว้ให้คนที่พลาดคลาส">A lecturer teaches the week's class online. Students sign in to join, the slides go on screen, a quick poll checks understanding, and the recording is there for anyone who missed it.</p>
+        <div class="uc-acts">
+          <button class="uc-act uc-present-only" type="button" data-present="class"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
+          <button class="uc-act" type="button" data-print="class"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+        </div>
+      </div>
+      <ol class="uc-steps">
+        <li><b data-th="ตั้งคลาสครั้งเดียว">Set up each class once</b><span data-th="เปิด “ต้องเข้าสู่ระบบ” และ “บันทึกเมื่อเริ่มประชุม” ทุกคลาสจะถูกบันทึกตั้งแต่นาทีแรก">Turn on Require sign-in and Record on start, so every class is recorded from the first minute.</span></li>
+        <li><b data-th="แชร์ลิงก์">Share the link</b><span data-th="คัดลอกลิงก์การประชุมไปไว้ในหน้ารายวิชาหรือกลุ่มแชตของคลาส">Copy the meeting link to the course page or the class chat.</span></li>
+        <li><b data-th="สอนบนหน้าจอ">Teach on screen</b><span data-th="แชร์สไลด์ นักศึกษาถามในแชตหรือยกมือ">Share your slides. Students ask in the chat or raise a hand.</span></li>
+        <li><b data-th="เช็กความเข้าใจ">Check understanding</b><span data-th="ส่งโพลถามทั้งห้อง แล้วดูคำตอบเข้ามาแบบสด">Send the class a poll and watch the answers come in.</span></li>
+      </ol>
+    </div>
+
+    <div class="shots shots--dmeets uc-demo" data-tabs="horizontal" data-uc="class">
+      <div class="shots__head">
+        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม รายวิชา นักศึกษา และข้อความเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The course, students and messages are sample data.</p>
+        <div class="fx-tabs" role="tablist" aria-label="Class screens" data-th-al="หน้าจอการสอน">
+          <button class="fx-tab" role="tab" id="ucc-t1" data-slug="list" aria-controls="ucc-p1" aria-selected="true" type="button" data-th="คลาสของฉัน">My classes</button>
+          <button class="fx-tab" role="tab" id="ucc-t2" data-slug="live" aria-controls="ucc-p2" aria-selected="false" tabindex="-1" type="button" data-th="ระหว่างสอน">In class</button>
+        </div>
+      </div>
+      <div class="shots__frame" data-tour-frame>
+        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dmeets.dcm.co.th" target="_blank" rel="noopener" aria-label="Open Dmeets in a new tab" data-th-al="เปิด Dmeets ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dmeets.dcm.co.th</a><button class="tour-btn" type="button" data-demo-reset><svg class="i"><use href="#i-refresh"/></svg><span class="tour-btn__t" data-th="เริ่มต้นใหม่">Start over</span></button><button class="tour-btn" type="button" data-demo-share><svg class="i"><use href="#i-link"/></svg><span class="tour-btn__t" data-th="แชร์ลิงก์">Share link</span></button><button class="tour-btn" type="button" data-tour-play><svg class="i"><use href="#i-cursor"/></svg><span data-tour-label>Watch the tour</span></button></div>
+        <div class="shots__view shots__view--app">
+
+          <!-- My classes -->
+          <div class="shots__panel dm" role="tabpanel" id="ucc-p1" aria-labelledby="ucc-t1">
+            <div class="dm__nav">
+              <span class="dm__logo"><b aria-hidden="true">D</b>Dmeets</span>
+              <span class="dm__links" aria-hidden="true"><span class="is-on" data-th="การประชุมของฉัน">My meetings</span></span>
+              <i class="avatar avatar--lg" aria-hidden="true">KP</i>
+            </div>
+            <div class="dm__page">
+              <div class="dm__head">
+                <div>
+                  <h4 data-th="การประชุมของฉัน">My meetings</h4>
+                  <p data-th="รายวิชา BUS101 หลักการจัดการ ภาคเรียนที่ 2/2569">BUS101 Principles of Management, semester 2/2569</p>
+                </div>
+              </div>
+              <ul class="dm-list" data-class-list></ul>
+            </div>
+          </div>
+
+          <!-- In class -->
+          <div class="shots__panel mr" role="tabpanel" id="ucc-p2" aria-labelledby="ucc-t2" hidden data-room="class">
+            <div class="mr__top">
+              <span class="mr__rec"><i aria-hidden="true"></i><span data-th="กำลังบันทึก">Recording</span></span>
+              <b class="mr__title" data-th="BUS101 หลักการจัดการ สัปดาห์ที่ 6">BUS101 Principles of Management, week 6</b>
+              <span class="mr__meta"><span><svg class="i"><use href="#i-users"/></svg><b data-room-count>118</b><span class="visually-hidden" data-th="คนในห้อง">people in the class</span></span><span><svg class="i"><use href="#i-clock"/></svg><b data-room-timer>12:04</b></span></span>
+            </div>
+            <div class="mr__body">
+              <div class="mr__stage is-sharing" data-room-stage>
+                <div class="mr-share">
+                  <div class="mr-slide" data-slide>
+                    <p class="mr-slide__k">BUS101 <span data-th="สัปดาห์ที่ 6">week 6</span></p>
+                    <h6 data-th="แรงจูงใจ: ลำดับขั้นความต้องการของมาสโลว์">Motivation: Maslow's hierarchy of needs</h6>
+                    <ol class="mr-pyr" aria-label="Maslow's hierarchy, from the top" data-th-al="ลำดับขั้นความต้องการของมาสโลว์ จากบนลงล่าง">
+                      <li data-th="การบรรลุศักยภาพแห่งตน">Self-actualisation</li>
+                      <li data-th="การได้รับการยกย่อง">Esteem</li>
+                      <li data-th="ความรักและการเป็นส่วนหนึ่ง">Love and belonging</li>
+                      <li data-th="ความปลอดภัย">Safety</li>
+                      <li class="mr-pyr__base"><span class="mr-pyr__q">?</span><span class="mr-pyr__a" data-th="ความต้องการทางกายภาพ">Physiological needs</span></li>
+                    </ol>
+                  </div>
+                  <p class="mr-share__by"><svg class="i"><use href="#i-share"/></svg><span data-th="คุณกำลังแชร์หน้าจอ">You're sharing your screen</span></p>
+                </div>
+                <ul class="mr-tiles" aria-label="Video" data-th-al="วิดีโอ">
+                  <li class="is-you"><i class="avatar">KP</i><span data-th="ผศ.ดร.กัญญา (คุณ)">Dr. Kanya (you)</span></li>
+                  <li class="is-talk"><i class="avatar avatar--b">KT</i><span data-th="กฤต ท.">Krit T.</span></li>
+                  <li><i class="avatar avatar--c">PW</i><span data-th="พลอย ว.">Ploy W.</span></li>
+                  <li><i class="avatar avatar--d">FS</i><span data-th="ฟ้า ส.">Fah S.</span></li>
+                  <li><i class="avatar">MJ</i><span data-th="มิ้นต์ จ.">Mint J.</span></li>
+                  <li><i class="avatar avatar--b">NR</i><span data-th="นที ร.">Natee R.</span></li>
+                  <li class="mr-tiles__more"><b>+112</b></li>
+                </ul>
+              </div>
+              <aside class="mr-side" data-room-side hidden aria-labelledby="ucc-side-h">
+                <div class="mr-side__head"><h5 id="ucc-side-h" data-side-title></h5><button class="mr-x" type="button" data-side-close aria-label="Close the panel" data-th-al="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></button></div>
+
+                <div class="mr-side__body" data-side-panel="polls" hidden>
+                  <div class="mr-poll" data-poll>
+                    <p class="mr-poll__state" data-poll-state></p>
+                    <p class="mr-poll__q" data-th="มาสโลว์จัดความต้องการใดไว้เป็นฐานของพีระมิด">Which need sits at the base of Maslow's pyramid?</p>
+                    <ul class="mr-poll__opts" data-poll-opts></ul>
+                    <button class="dm-btn dm-btn--primary dm-btn--block" type="button" data-poll-go></button>
+                  </div>
+                </div>
+
+                <div class="mr-side__body mr-chat" data-side-panel="chat" hidden>
+                  <ul class="mr-chat__list" data-chat-list aria-live="polite"></ul>
+                  <form class="mr-chat__form" data-chat-form>
+                    <input class="dm-input" type="text" autocomplete="off" placeholder="Message everyone" data-th-ph="ส่งข้อความถึงทุกคน" aria-label="Message everyone" data-th-al="ส่งข้อความถึงทุกคน" data-chat-input>
+                    <button class="dm-btn dm-btn--primary" type="submit" data-chat-send aria-label="Send" data-th-al="ส่ง"><svg class="i"><use href="#i-send"/></svg></button>
+                  </form>
+                </div>
+
+                <div class="mr-side__body" data-side-panel="people" hidden>
+                  <p class="mr-group" data-th="ยกมือ">Raised hands</p>
+                  <ul class="mr-people" data-people-hands></ul>
+                  <p class="mr-group" data-th="ในห้องเรียน">In the class</p>
+                  <ul class="mr-people" data-people-list></ul>
+                </div>
+              </aside>
+            </div>
+            <div class="mr__bar">
+              <div class="mr__group">
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg><span data-th="เต็มจอ">Full screen</span></span>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-gear"/></svg><span data-th="ตั้งค่า">Settings</span></span>
+                <button class="mr-ctl" type="button" aria-pressed="true" data-room-share><svg class="i"><use href="#i-share"/></svg><span data-th="แชร์หน้าจอ">Share screen</span></button>
+              </div>
+              <div class="mr__group">
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-mic aria-label="Microphone" data-th-al="ไมโครโฟน"><svg class="i"><use href="#i-mic"/></svg><span data-th="ไมค์">Mic</span></button>
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-cam aria-label="Camera" data-th-al="กล้อง"><svg class="i"><use href="#i-video"/></svg><span data-th="วิดีโอ">Video</span></button>
+                <button class="mr-ctl mr-ctl--leave" type="button" data-room-leave><svg class="i"><use href="#i-hangup"/></svg><span data-th="ออก">Leave</span></button>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-dots"/></svg><span data-th="เพิ่มเติม">More</span></span>
+              </div>
+              <div class="mr__group">
+                <button class="mr-ctl" type="button" aria-pressed="false" data-side-open="chat"><svg class="i"><use href="#i-chat"/></svg><span data-th="แชต">Chat</span><i class="mr-badge" data-chat-badge>3</i></button>
+                <button class="mr-ctl" type="button" aria-pressed="false" data-side-open="polls"><svg class="i"><use href="#i-chart"/></svg><span data-th="โพล">Polls</span></button>
+                <button class="mr-ctl" type="button" aria-pressed="false" data-side-open="people"><svg class="i"><use href="#i-users"/></svg><span data-th="ผู้เข้าร่วม">Participants</span><i class="mr-badge mr-badge--hand" data-hand-badge>2</i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="uc-print" data-print-box>
+      <div class="uc-print__qr" data-print-qr></div>
+      <div class="uc-print__text">
+        <p class="uc-print__try" data-th="ลองใช้เอง">Try it yourself</p>
+        <p data-th="สแกนโค้ดด้วยกล้องมือถือ หรือเปิดลิงก์นี้">Scan the code with a phone camera, or open this link:</p>
+        <p class="uc-print__url" data-print-url></p>
+        <p class="uc-print__note" data-print-note></p>
+        <p class="uc-print__by"><span data-th="ชื่อและตัวเลขในเดโมเป็นข้อมูลตัวอย่าง">The names and numbers in the demo are sample data.</span><br><span data-th="บริษัท ดิจิทัล คอร์ปอเรท เมเนจเมนท์ จำกัด">Digital Corporate Management Co., Ltd.</span> · contact@dcm.co.th</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ UNIVERSITY COUNCIL ============================ -->
+<section class="section section--mist uc" id="council">
+  <div class="container">
+    <div class="uc__head">
+      <div class="uc__intro">
+        <p class="uc__app"><img src="assets/img/dmeets-logo.png" alt="" width="28" height="28">Dmeets</p>
+        <h2 class="h-2" data-th="การประชุมสภามหาวิทยาลัย">University council meeting</h2>
+        <p class="lead" data-th="เลขานุการสภาจัดประชุมแบบไฮบริด กรรมการเข้าร่วมด้วยรหัสผ่านและบัญชีของตนเอง เลขานุการอนุญาตให้แต่ละคนเข้าจากห้องรอ และทุกระเบียบวาระที่ต้องลงมติจะมีผลการลงคะแนนเก็บไว้เป็นหลักฐาน">The council secretary runs a hybrid meeting. Members join with a passcode and their own account, the secretary admits each one from the waiting room, and every resolution is voted on with its result on record.</p>
+        <div class="uc-acts">
+          <button class="uc-act uc-present-only" type="button" data-present="council"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
+          <button class="uc-act" type="button" data-print="council"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+        </div>
+      </div>
+      <ol class="uc-steps">
+        <li><b data-th="ล็อกการประชุม">Lock the meeting</b><span data-th="รหัสผ่าน ต้องเข้าสู่ระบบ และห้องรอ เข้าได้เฉพาะกรรมการสภา">A passcode, required sign-in and a waiting room, so only council members get in.</span></li>
+        <li><b data-th="อนุญาตให้กรรมการเข้าห้อง">Admit the members</b><span data-th="เลขานุการอนุญาตทีละคน และเห็นว่าใครเข้าร่วมแล้ว เพื่อตรวจองค์ประชุม">The secretary lets each member in and sees who is present, to confirm the quorum.</span></li>
+        <li><b data-th="ลงมติทีละวาระ">Vote on each item</b><span data-th="เปิดลงคะแนน กรรมการเลือก เห็นชอบ ไม่เห็นชอบ หรืองดออกเสียง">Open the vote. Members choose For, Against or Abstain.</span></li>
+        <li><b data-th="เก็บเป็นหลักฐาน">Keep the record</b><span data-th="รายงานผลการลงคะแนนและวิดีโอบันทึกช่วยในการจัดทำรายงานการประชุม และเลือกให้ที่ปรึกษากฎหมายจัดทำและลงนามรายงานการประชุมได้">The vote report and the recording support the minutes. Minutes prepared and signed by licensed legal advisors are optional.</span></li>
+      </ol>
+    </div>
+
+    <div class="shots shots--dmeets uc-demo" data-tabs="horizontal" data-uc="council">
+      <div class="shots__head">
+        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม รายชื่อกรรมการและระเบียบวาระเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The members and the agenda are sample data.</p>
+        <div class="fx-tabs" role="tablist" aria-label="Council meeting screens" data-th-al="หน้าจอการประชุมสภา">
+          <button class="fx-tab" role="tab" id="ucu-t1" data-slug="lobby" aria-controls="ucu-p1" aria-selected="true" type="button" data-th="ห้องรอ">Waiting room</button>
+          <button class="fx-tab" role="tab" id="ucu-t2" data-slug="vote" aria-controls="ucu-p2" aria-selected="false" tabindex="-1" type="button" data-th="ลงมติ">Vote</button>
+        </div>
+      </div>
+      <div class="shots__frame" data-tour-frame>
+        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dmeets.dcm.co.th" target="_blank" rel="noopener" aria-label="Open Dmeets in a new tab" data-th-al="เปิด Dmeets ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dmeets.dcm.co.th</a><button class="tour-btn" type="button" data-demo-reset><svg class="i"><use href="#i-refresh"/></svg><span class="tour-btn__t" data-th="เริ่มต้นใหม่">Start over</span></button><button class="tour-btn" type="button" data-demo-share><svg class="i"><use href="#i-link"/></svg><span class="tour-btn__t" data-th="แชร์ลิงก์">Share link</span></button><button class="tour-btn" type="button" data-tour-play><svg class="i"><use href="#i-cursor"/></svg><span data-tour-label>Watch the tour</span></button></div>
+        <div class="shots__view shots__view--app">
+
+          <!-- Waiting room -->
+          <div class="shots__panel mr" role="tabpanel" id="ucu-p1" aria-labelledby="ucu-t1" data-room="lobby">
+            <div class="mr__top">
+              <span class="mr__rec"><i aria-hidden="true"></i><span data-th="กำลังบันทึก">Recording</span></span>
+              <b class="mr__title" data-th="การประชุมสภามหาวิทยาลัย ครั้งที่ 12/2569">University Council Meeting 12/2569</b>
+              <span class="mr__meta"><span><svg class="i"><use href="#i-users"/></svg><b data-room-count>16</b><span class="visually-hidden" data-th="คนในห้องประชุม">people in the meeting</span></span><span><svg class="i"><use href="#i-clock"/></svg><b data-room-timer>03:12</b></span></span>
+            </div>
+            <div class="mr__body">
+              <div class="mr__stage" data-room-stage>
+                <ul class="mr-tiles" aria-label="Video" data-th-al="วิดีโอ" data-lobby-tiles></ul>
+              </div>
+              <aside class="mr-side" data-room-side aria-labelledby="ucu-side-h1">
+                <div class="mr-side__head"><h5 id="ucu-side-h1" data-side-title></h5><button class="mr-x" type="button" data-side-close aria-label="Close the panel" data-th-al="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></button></div>
+                <div class="mr-side__body" data-side-panel="people">
+                  <div class="mr-wait" data-lobby-wait-box>
+                    <div class="mr-wait__head"><p class="mr-group"><span data-th="ห้องรอ">Waiting room</span> (<span data-lobby-wait-n>4</span>)</p><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-lobby-all data-th="อนุญาตทั้งหมด">Admit all</button></div>
+                    <ul class="mr-people" data-lobby-wait></ul>
+                  </div>
+                  <p class="mr-group" data-lobby-in-head><span data-th="ในห้องประชุม">In the meeting</span> (<span data-lobby-in-n>16</span>)</p>
+                  <ul class="mr-people" data-lobby-in></ul>
+                </div>
+              </aside>
+            </div>
+            <div class="mr__bar">
+              <div class="mr__group">
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg><span data-th="เต็มจอ">Full screen</span></span>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-gear"/></svg><span data-th="ตั้งค่า">Settings</span></span>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-share"/></svg><span data-th="แชร์หน้าจอ">Share screen</span></span>
+              </div>
+              <div class="mr__group">
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-mic aria-label="Microphone" data-th-al="ไมโครโฟน"><svg class="i"><use href="#i-mic"/></svg><span data-th="ไมค์">Mic</span></button>
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-cam aria-label="Camera" data-th-al="กล้อง"><svg class="i"><use href="#i-video"/></svg><span data-th="วิดีโอ">Video</span></button>
+                <button class="mr-ctl mr-ctl--leave" type="button" data-room-leave><svg class="i"><use href="#i-hangup"/></svg><span data-th="ออก">Leave</span></button>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-dots"/></svg><span data-th="เพิ่มเติม">More</span></span>
+              </div>
+              <div class="mr__group">
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg><span data-th="แชต">Chat</span></span>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg><span data-th="โพล">Polls</span></span>
+                <button class="mr-ctl" type="button" aria-pressed="true" data-side-open="people"><svg class="i"><use href="#i-users"/></svg><span data-th="ผู้เข้าร่วม">Participants</span><i class="mr-badge" data-wait-badge>4</i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vote -->
+          <div class="shots__panel mr" role="tabpanel" id="ucu-p2" aria-labelledby="ucu-t2" hidden data-room="vote">
+            <div class="mr__top">
+              <span class="mr__rec"><i aria-hidden="true"></i><span data-th="กำลังบันทึก">Recording</span></span>
+              <b class="mr__title" data-th="การประชุมสภามหาวิทยาลัย ครั้งที่ 12/2569">University Council Meeting 12/2569</b>
+              <span class="mr__meta"><span><svg class="i"><use href="#i-users"/></svg><b data-room-count>20</b><span class="visually-hidden" data-th="คนในห้องประชุม">people in the meeting</span></span><span><svg class="i"><use href="#i-clock"/></svg><b data-room-timer>47:30</b></span></span>
+            </div>
+            <div class="mr__body">
+              <div class="mr__stage is-sharing" data-room-stage>
+                <div class="mr-share">
+                  <div class="mr-doc" data-vote-doc>
+                    <p class="mr-doc__k" data-th="ระเบียบวาระที่ 4 เรื่องเสนอเพื่อพิจารณา">Agenda item 4: for consideration</p>
+                    <h6 data-th="4.2 การพิจารณาอนุมัติหลักสูตรวิศวกรรมศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2570)">4.2 Approval of the revised Bachelor of Engineering curriculum (2570)</h6>
+                    <dl>
+                      <div><dt data-th="เสนอโดย">Proposed by</dt><dd data-th="คณะวิศวกรรมศาสตร์">Faculty of Engineering</dd></div>
+                      <div><dt data-th="ผ่านการพิจารณาจาก">Reviewed by</dt><dd data-th="คณะกรรมการวิชาการ">Academic Affairs Committee</dd></div>
+                      <div><dt data-th="ขอให้ที่ประชุม">The council is asked to</dt><dd data-th="พิจารณาอนุมัติหลักสูตร เพื่อเปิดสอนในปีการศึกษา 2570">approve the curriculum, to be taught from academic year 2570</dd></div>
+                    </dl>
+                    <p class="mr-doc__stamp" data-vote-stamp hidden><svg class="i"><use href="#i-check"/></svg><span data-th="ที่ประชุมมีมติอนุมัติ">Approved by the council</span></p>
+                  </div>
+                  <p class="mr-share__by"><svg class="i"><use href="#i-share"/></svg><span data-th="คุณกำลังแชร์หน้าจอ">You're sharing your screen</span></p>
+                </div>
+                <ul class="mr-tiles" aria-label="Video" data-th-al="วิดีโอ">
+                  <li class="is-you"><i class="avatar">AS</i><span data-th="ดร.อรุณี (คุณ)">Dr. Arunee (you)</span></li>
+                  <li class="is-talk"><i class="avatar avatar--b">SW</i><span data-th="ศ.ดร.สมศักดิ์ ว.">Prof. Dr. Somsak W.</span></li>
+                  <li><i class="avatar avatar--c">PK</i><span data-th="รศ.ดร.ปราณี ก.">Assoc. Prof. Dr. Pranee K.</span></li>
+                  <li class="mr-tiles__more"><b>+17</b></li>
+                </ul>
+              </div>
+              <aside class="mr-side" data-room-side aria-labelledby="ucu-side-h2">
+                <div class="mr-side__head"><h5 id="ucu-side-h2" data-side-title></h5><button class="mr-x" type="button" data-side-close aria-label="Close the panel" data-th-al="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></button></div>
+                <div class="mr-side__body" data-side-panel="polls">
+                  <div class="mr-poll" data-ballot>
+                    <p class="mr-poll__state" data-vote-state></p>
+                    <p class="mr-poll__q" data-th="วาระ 4.2: อนุมัติหลักสูตรวิศวกรรมศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2570) หรือไม่">Item 4.2: approve the revised Bachelor of Engineering curriculum (2570)?</p>
+                    <ul class="mr-poll__opts" data-vote-opts></ul>
+                    <button class="dm-btn dm-btn--primary dm-btn--block" type="button" data-vote-go></button>
+                    <div class="mr-report" data-vote-report hidden>
+                      <p class="mr-report__h"><svg class="i"><use href="#i-file"/></svg><span data-th="รายงานผลการลงคะแนน">Vote report</span></p>
+                      <dl data-vote-report-body></dl>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+            <div class="mr__bar">
+              <div class="mr__group">
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg><span data-th="เต็มจอ">Full screen</span></span>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-gear"/></svg><span data-th="ตั้งค่า">Settings</span></span>
+                <button class="mr-ctl" type="button" aria-pressed="true" data-room-share><svg class="i"><use href="#i-share"/></svg><span data-th="แชร์หน้าจอ">Share screen</span></button>
+              </div>
+              <div class="mr__group">
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-mic aria-label="Microphone" data-th-al="ไมโครโฟน"><svg class="i"><use href="#i-mic"/></svg><span data-th="ไมค์">Mic</span></button>
+                <button class="mr-ctl mr-ctl--av" type="button" aria-pressed="true" data-room-cam aria-label="Camera" data-th-al="กล้อง"><svg class="i"><use href="#i-video"/></svg><span data-th="วิดีโอ">Video</span></button>
+                <button class="mr-ctl mr-ctl--leave" type="button" data-room-leave><svg class="i"><use href="#i-hangup"/></svg><span data-th="ออก">Leave</span></button>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-dots"/></svg><span data-th="เพิ่มเติม">More</span></span>
+              </div>
+              <div class="mr__group">
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg><span data-th="แชต">Chat</span></span>
+                <button class="mr-ctl" type="button" aria-pressed="true" data-side-open="polls"><svg class="i"><use href="#i-chart"/></svg><span data-th="โพล">Polls</span></button>
+                <span class="mr-ctl is-static" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg><span data-th="ผู้เข้าร่วม">Participants</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="uc-print" data-print-box>
+      <div class="uc-print__qr" data-print-qr></div>
+      <div class="uc-print__text">
+        <p class="uc-print__try" data-th="ลองใช้เอง">Try it yourself</p>
+        <p data-th="สแกนโค้ดด้วยกล้องมือถือ หรือเปิดลิงก์นี้">Scan the code with a phone camera, or open this link:</p>
+        <p class="uc-print__url" data-print-url></p>
+        <p class="uc-print__note" data-print-note></p>
+        <p class="uc-print__by"><span data-th="ชื่อและตัวเลขในเดโมเป็นข้อมูลตัวอย่าง">The names and numbers in the demo are sample data.</span><br><span data-th="บริษัท ดิจิทัล คอร์ปอเรท เมเนจเมนท์ จำกัด">Digital Corporate Management Co., Ltd.</span> · contact@dcm.co.th</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CAFÉ ============================ -->
+<section class="section uc" id="cafe">
+  <div class="container">
+    <div class="uc__head">
+      <div class="uc__intro">
+        <p class="uc__app"><img src="assets/img/dtime-logo.png" alt="" width="28" height="28">DTime</p>
+        <h2 class="h-2" data-th="การบริหารร้านกาแฟ">Running a café</h2>
+        <p class="lead" data-th="เจ้าของร้านกาแฟเล็กๆ ดูว่าใครเข้ากะเช้าแล้วบ้าง อนุมัติวันหยุด และออกใบแจ้งหนี้ให้ลูกค้าธุรกิจของร้าน ทั้งบริการกาแฟสำนักงาน เมล็ดกาแฟส่ง และงานจัดเลี้ยง">The owner of a small café sees who has checked in for the morning shift, approves a day off, and bills the café's business customers: an office coffee service, wholesale beans and catering.</p>
+        <div class="uc-acts">
+          <button class="uc-act uc-present-only" type="button" data-present="cafe"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
+          <button class="uc-act" type="button" data-print="cafe"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+        </div>
+      </div>
+      <ol class="uc-steps">
+        <li><b data-th="พนักงานเช็คอินด้วยมือถือ">Staff check in by phone</b><span data-th="GPS ยืนยันว่าอยู่ที่ร้าน ระบบนับการมาสายและชั่วโมงทำงานล่วงเวลาให้">GPS confirms they're at the café. Late arrivals and overtime are counted for you.</span></li>
+        <li><b data-th="อนุมัติวันลา">Approve time off</b><span data-th="คำขอลาส่งถึงเจ้าของร้าน อนุมัติได้ในคลิกเดียว">Requests come to the owner, who approves them in one click.</span></li>
+        <li><b data-th="ออกใบแจ้งหนี้">Invoice business customers</b><span data-th="งานจัดเลี้ยง เมล็ดกาแฟส่ง และกาแฟสำนักงานรายเดือน แต่ละใบมีวันครบกำหนดชำระ">Catering, wholesale beans and monthly office coffee, each with its due date.</span></li>
+        <li><b data-th="บันทึกการรับชำระ">Record payments</b><span data-th="เมื่อรับชำระ ระบบออกใบเสร็จและปิดใบแจ้งหนี้ให้">A payment creates a receipt and closes the invoice.</span></li>
+      </ol>
+    </div>
+
+    <div class="shots uc-demo" data-tabs="horizontal" data-uc="cafe">
+      <div class="shots__head">
+        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม ร้าน พนักงาน ลูกค้า และยอดเงินเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The café, staff, customers and amounts are sample data.</p>
+        <div class="fx-tabs" role="tablist" aria-label="Café screens" data-th-al="หน้าจอร้านกาแฟ">
+          <button class="fx-tab" role="tab" id="ucf-t1" data-slug="today" aria-controls="ucf-p1" aria-selected="true" type="button" data-th="วันนี้">Today</button>
+          <button class="fx-tab" role="tab" id="ucf-t2" data-slug="invoices" aria-controls="ucf-p2" aria-selected="false" tabindex="-1" type="button" data-th="ใบแจ้งหนี้">Invoices</button>
+          <button class="fx-tab" role="tab" id="ucf-t3" data-slug="receipts" aria-controls="ucf-p3" aria-selected="false" tabindex="-1" type="button" data-th="ใบเสร็จรับเงิน">Receipts</button>
+        </div>
+      </div>
+      <div class="shots__frame" data-tour-frame>
+        <div class="shots__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="shots__url" href="https://dtimeadmin.dcm.co.th/login" target="_blank" rel="noopener" aria-label="Open the DTime admin sign-in in a new tab" data-th-al="เปิดหน้าเข้าสู่ระบบผู้ดูแล DTime ในแท็บใหม่"><svg class="i"><use href="#i-lock"/></svg>dtimeadmin.dcm.co.th</a><button class="tour-btn" type="button" data-demo-reset><svg class="i"><use href="#i-refresh"/></svg><span class="tour-btn__t" data-th="เริ่มต้นใหม่">Start over</span></button><button class="tour-btn" type="button" data-demo-share><svg class="i"><use href="#i-link"/></svg><span class="tour-btn__t" data-th="แชร์ลิงก์">Share link</span></button><button class="tour-btn" type="button" data-tour-play><svg class="i"><use href="#i-cursor"/></svg><span data-tour-label>Watch the tour</span></button></div>
+        <div class="shots__view shots__view--app">
+          <div class="app dt">
+            <nav class="dt__side" aria-label="DTime menu" data-th-al="เมนู DTime">
+              <span class="dt__logo" aria-hidden="true">D</span>
+              <button class="dt__nav" type="button" data-goto="ucf-t1" aria-label="Today" data-th-al="วันนี้"><svg class="i"><use href="#i-grid"/></svg></button>
+              <button class="dt__nav" type="button" data-goto="ucf-t2" aria-label="Invoices" data-th-al="ใบแจ้งหนี้"><svg class="i"><use href="#i-file"/></svg></button>
+              <button class="dt__nav" type="button" data-goto="ucf-t3" aria-label="Receipts" data-th-al="ใบเสร็จรับเงิน"><svg class="i"><use href="#i-receipt"/></svg></button>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-calendar"/></svg></span>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>
+              <span class="dt__nav is-off" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg></span>
+            </nav>
+            <div class="dt__main">
+              <div class="dt__top">
+                <span class="dt__now"><span data-th="เวลาปัจจุบัน">Current time</span> <b data-clock="hm">--:--</b></span>
+                <span class="dt__me"><i class="avatar avatar--lg" aria-hidden="true">MR</i><span><b data-th="มะลิ ร.">Mali R.</b><small data-th="เจ้าของร้าน ลม คาเฟ่">Owner, Lom Café</small></span></span>
+              </div>
+
+              <!-- Today -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="ucf-p1" aria-labelledby="ucf-t1">
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h"><span data-greet>Hello</span>, <span class="dt__accent" data-th="มะลิ">Mali</span></h4>
+                    <p class="dt__sub" data-date="long"></p>
+                  </div>
+                </div>
+                <div class="dt-card dt-stats" data-cafe-stats></div>
+                <div class="uc-cafe">
+                  <section class="dt-card" aria-labelledby="ucf-shift-h">
+                    <div class="dt-appr__head">
+                      <h5 id="ucf-shift-h"><svg class="i"><use href="#i-pin"/></svg><span data-th="กะวันนี้">On shift today</span></h5>
+                      <span class="dt-range" data-th="ลงเวลาด้วย GPS">GPS check-in</span>
+                    </div>
+                    <ul class="uc-staff" data-cafe-staff></ul>
+                  </section>
+                  <div class="uc-cafe__side">
+                    <section class="dt-card" aria-labelledby="ucf-req-h">
+                      <div class="dt-appr__head"><h5 id="ucf-req-h"><svg class="i"><use href="#i-calendar"/></svg><span data-th="คำขอลา">Time-off requests</span></h5></div>
+                      <ul class="dt-appr__list" data-cafe-reqs></ul>
+                    </section>
+                    <section class="dt-card" aria-labelledby="ucf-dept-h">
+                      <div class="dt-appr__head"><h5 id="ucf-dept-h"><svg class="i"><use href="#i-users"/></svg><span data-th="แผนก">Departments</span></h5></div>
+                      <ul class="uc-depts">
+                        <li><b data-th="หน้าร้าน">Front counter</b><span data-th="บาริสต้า 3 คน แคชเชียร์ 1 คน">3 baristas, 1 cashier</span></li>
+                        <li><b data-th="ครัวเบเกอรี่">Bakery kitchen</b><span data-th="เบเกอร์ 2 คน">2 bakers</span></li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Invoices -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="ucf-p2" aria-labelledby="ucf-t2" hidden>
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h" data-th="ใบแจ้งหนี้">Invoices</h4>
+                    <p class="dt__sub" data-th="จัดการใบแจ้งหนี้ สถานะการชำระ และยอดค้างชำระ">Manage invoices, payment status, and balances due.</p>
+                  </div>
+                  <button class="dt-btn dt-btn--primary" type="button" data-inv-new><svg class="i"><use href="#i-plus"/></svg><span data-th="เพิ่มใบแจ้งหนี้">Add invoice</span></button>
+                </div>
+                <div class="uc-filter" role="group" aria-label="Payment status" data-th-al="สถานะการชำระ" data-inv-filters></div>
+                <div class="dt-card dt-table" data-inv-table></div>
+
+                <div class="dt-modal" data-pay-modal hidden>
+                  <form class="dt-dialog" role="dialog" aria-modal="true" aria-labelledby="ucf-pay-h" novalidate data-pay-form>
+                    <div>
+                      <h5 id="ucf-pay-h" data-th="บันทึกการรับชำระ">Record payment</h5>
+                      <p class="dt-muted" data-pay-for></p>
+                    </div>
+                    <label class="dt-field"><span data-th="จำนวนเงินที่ได้รับ (บาท)">Amount received (THB)</span><input class="dt-select" type="number" min="0.01" step="0.01" inputmode="decimal" required data-pay-amount></label>
+                    <div class="dt-dates">
+                      <label class="dt-field"><span data-th="วิธีชำระเงิน">Payment method</span>
+                        <select class="dt-select" data-pay-method>
+                          <option value="transfer" data-th="โอนเงินผ่านธนาคาร">Bank transfer</option>
+                          <option value="promptpay" data-th="พร้อมเพย์">PromptPay</option>
+                          <option value="cash" data-th="เงินสด">Cash</option>
+                          <option value="cheque" data-th="เช็ค">Cheque</option>
+                        </select>
+                      </label>
+                      <label class="dt-field"><span data-th="วันที่รับเงิน">Receipt date</span><input class="dt-select" type="date" required data-pay-date></label>
+                    </div>
+                    <p class="dt-err" data-pay-err hidden></p>
+                    <div class="dt-dialog__foot">
+                      <button class="dt-btn dt-btn--line" type="button" data-pay-cancel data-th="ยกเลิก">Cancel</button>
+                      <button class="dt-btn dt-btn--primary" type="submit" data-pay-save><svg class="i"><use href="#i-receipt"/></svg><span data-th="ออกใบเสร็จ">Create receipt</span></button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="dt-modal" data-new-modal hidden>
+                  <form class="dt-dialog" role="dialog" aria-modal="true" aria-labelledby="ucf-new-h" novalidate data-new-form>
+                    <h5 id="ucf-new-h" data-th="เพิ่มใบแจ้งหนี้">Add invoice</h5>
+                    <label class="dt-field"><span data-th="ลูกค้า">Customer</span><select class="dt-select" data-new-cust></select></label>
+                    <label class="dt-field"><span data-th="รายการ">Item</span><input class="dt-select" type="text" autocomplete="off" required placeholder="What you're billing for" data-th-ph="รายการที่เรียกเก็บ" data-new-item></label>
+                    <div class="dt-dates">
+                      <label class="dt-field"><span data-th="จำนวน">Quantity</span><input class="dt-select" type="number" min="1" step="1" inputmode="numeric" required value="1" data-new-qty></label>
+                      <label class="dt-field"><span data-th="ราคาต่อหน่วย (บาท)">Unit price (THB)</span><input class="dt-select" type="number" min="1" step="0.01" inputmode="decimal" required data-new-price></label>
+                    </div>
+                    <label class="dt-field"><span data-th="ครบกำหนดชำระ">Payment due</span>
+                      <select class="dt-select" data-new-due>
+                        <option value="7" data-th="ภายใน 7 วัน">In 7 days</option>
+                        <option value="15" selected data-th="ภายใน 15 วัน">In 15 days</option>
+                        <option value="30" data-th="ภายใน 30 วัน">In 30 days</option>
+                      </select>
+                    </label>
+                    <dl class="uc-total" data-new-total></dl>
+                    <p class="dt-err" data-new-err hidden data-th="กรอกรายการ จำนวน และราคาต่อหน่วย">Enter the item, the quantity and the unit price.</p>
+                    <div class="dt-dialog__foot">
+                      <button class="dt-btn dt-btn--line" type="button" data-new-cancel data-th="ยกเลิก">Cancel</button>
+                      <button class="dt-btn dt-btn--primary" type="submit" data-new-save data-th="สร้างใบแจ้งหนี้">Create invoice</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Receipts -->
+              <div class="shots__panel dt__panel" role="tabpanel" id="ucf-p3" aria-labelledby="ucf-t3" hidden>
+                <div class="dt__head">
+                  <div>
+                    <h4 class="dt__h" data-th="ใบเสร็จรับเงิน">Receipts</h4>
+                    <p class="dt__sub" data-th="จัดการใบเสร็จและการรับชำระตามใบแจ้งหนี้">Manage receipts and payments applied to invoices.</p>
+                  </div>
+                </div>
+                <div class="uc-filter" role="group" aria-label="Document status" data-th-al="สถานะเอกสาร" data-rc-filters></div>
+                <div class="dt-card dt-table" data-rc-table></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="uc-print" data-print-box>
+      <div class="uc-print__qr" data-print-qr></div>
+      <div class="uc-print__text">
+        <p class="uc-print__try" data-th="ลองใช้เอง">Try it yourself</p>
+        <p data-th="สแกนโค้ดด้วยกล้องมือถือ หรือเปิดลิงก์นี้">Scan the code with a phone camera, or open this link:</p>
+        <p class="uc-print__url" data-print-url></p>
+        <p class="uc-print__note" data-print-note></p>
+        <p class="uc-print__by"><span data-th="ชื่อและตัวเลขในเดโมเป็นข้อมูลตัวอย่าง">The names and numbers in the demo are sample data.</span><br><span data-th="บริษัท ดิจิทัล คอร์ปอเรท เมเนจเมนท์ จำกัด">Digital Corporate Management Co., Ltd.</span> · contact@dcm.co.th</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="timegrid" aria-hidden="true"></div>
+  <div class="container cta-band__inner">
+    <div>
+      <h2 class="h-2" data-th="อยากลองกับทีมของคุณเอง?">Want to try this with your own team?</h2>
+      <p data-th="นัดเดโมกับเรา แล้วเราจะตั้งค่าให้เหมาะกับคลาสเรียน การประชุม หรือร้านของคุณ">Book a demo and we'll set it up around your classes, your meetings or your shop.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--light btn--lg" href="contact.html?subject=demo" data-th="นัดหมายเดโม">Schedule a demo</a>
+    </div>
+  </div>
+</section>
+
+<div class="uc-tourbar" data-full-bar hidden>
+  <i class="uc-tourbar__progress" aria-hidden="true"></i>
+  <span class="uc-tourbar__step" data-full-step></span>
+  <div class="uc-tourbar__text">
+    <b class="uc-tourbar__now" data-full-now aria-live="polite"></b>
+    <span class="uc-tourbar__hint" data-full-hint></span>
+  </div>
+  <div class="uc-tourbar__btns">
+    <button class="uc-tourbar__b" type="button" data-full-back><svg class="i"><use href="#i-chev-l"/></svg><span data-full-label="back"></span></button>
+    <button class="uc-tourbar__b" type="button" data-full-next><span data-full-label="next"></span><svg class="i"><use href="#i-chev-r"/></svg></button>
+    <button class="uc-tourbar__b uc-tourbar__auto" type="button" data-full-auto aria-pressed="false"><i aria-hidden="true"></i><span data-full-label="auto"></span></button>
+    <button class="uc-tourbar__stop" type="button" data-full-stop><svg class="i"><use href="#i-x"/></svg><span data-full-label="stop"></span></button>
+  </div>
+</div>
+<div class="uc-stage" data-stage hidden></div>
+
+<dialog class="uc-share" data-share aria-labelledby="uc-share-h">
+  <form method="dialog" class="uc-share__in">
+    <h2 class="uc-share__h" id="uc-share-h" data-th="แชร์หน้าจอนี้">Share this screen</h2>
+    <p class="uc-share__what" data-share-what></p>
+    <div class="uc-share__qr" data-share-qr></div>
+    <p class="uc-share__scan" data-th="สแกนด้วยกล้องมือถือเพื่อเปิด">Scan with a phone camera to open it.</p>
+    <div class="uc-share__row">
+      <label class="visually-hidden" for="uc-share-url" data-th="ลิงก์">Link</label>
+      <input class="uc-share__url" id="uc-share-url" type="text" readonly data-share-url>
+      <button class="btn btn--primary btn--sm" type="button" data-share-copy><svg class="i"><use href="#i-link"/></svg><span data-share-copy-t></span></button>
+    </div>
+    <p class="uc-share__local" data-share-local hidden data-th="นี่คือหน้าตัวอย่างในเครื่องนี้ อุปกรณ์อื่นจึงยังเปิดลิงก์ไม่ได้ ลิงก์และคิวอาร์โค้ดจะใช้ได้เมื่อหน้านี้ออนไลน์แล้ว">This is a local preview, so other devices can't open the link yet. The link and the QR code work once the page is online.</p>
+    <div class="uc-share__foot">
+      <button class="btn btn--ghost btn--sm" type="button" data-share-save><svg class="i"><use href="#i-download"/></svg><span data-th="บันทึกคิวอาร์โค้ด (PNG)">Save the QR code (PNG)</span></button>
+      <button class="btn btn--sm uc-share__close" value="close" data-th="ปิด">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/js/qr.js" defer></script>
+<script src="assets/js/app-demos.js" defer></script>
+<script src="assets/js/use-cases.js" defer></script>

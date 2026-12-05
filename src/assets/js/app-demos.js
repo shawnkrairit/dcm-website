@@ -681,12 +681,16 @@
     ],
   };
   const POINTER = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 2v18.6l4.9-4.7 3.3 7.5 3.5-1.5-3.3-7.3h6.8z" fill="#fff" stroke="#0e1a30" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  const SCROLLERS = '.dt__main, .dm__page, .dm-join, .dm-dialog__body';
+  // Areas that scroll inside a demo window; the tour scrolls them to bring a control into view.
+  const SCROLLERS = ['.dt__main', '.dm__page', '.dm-join', '.dm-dialog__body'];
+  // While a page-wide tour is driving the demos, no demo starts its own tour.
+  // While a demo is presented full screen, it is fixed in place: the page does not scroll.
+  const hold = { on: false, present: false };
 
   function initTour(box, reset) {
     const frame = $('[data-tour-frame]', box);
     const btn = $('[data-tour-play]', frame);
-    if (!frame || !btn) return;
+    if (!frame || !btn) return null;
     const label = $('[data-tour-label]', btn);
     const tabs = $$('[role="tab"]', box);
     const layer = document.createElement('div');
@@ -716,28 +720,58 @@
     };
 
     const wait = async (ms, r) => { await sleep(ms); if (r.stop) throw STOP; };
+    // How much the window is scaled on screen (a presented demo is scaled to fit), so the ring,
+    // note and pointer, which live inside the window, are placed in its own unscaled pixels.
+    const scale = () => (frame.offsetWidth ? frame.getBoundingClientRect().width / frame.offsetWidth : 1) || 1;
     const rel = (el) => {
-      const f = frame.getBoundingClientRect(), b = el.getBoundingClientRect();
-      return { x: b.left - f.left - frame.clientLeft, y: b.top - f.top - frame.clientTop, w: b.width, h: b.height };
+      const k = scale(), f = frame.getBoundingClientRect(), b = el.getBoundingClientRect();
+      return { x: (b.left - f.left) / k - frame.clientLeft, y: (b.top - f.top) / k - frame.clientTop, w: b.width / k, h: b.height / k };
     };
     const seen = (el) => el && el.getClientRects().length > 0 && !el.closest('[hidden]');
     const jump = (el, fn) => { el.style.transition = 'none'; fn(); void el.offsetWidth; el.style.transition = ''; };
 
+    // Wait for a smooth scroll to arrive. Waiting for it to look still is not enough on a slow
+    // machine, where it can sit between frames before it starts. Gives up after about 1.6 s.
+    async function settle(sc, r, to) {
+      for (let i = 0; i < 40 && Math.abs(sc.scrollTop - to) >= 2; i += 1) await wait(40, r);
+    }
+
+    // A dialog or panel that has just opened may still be sliding in; let it land so the ring does too.
+    // On a slow machine its animation can lag, so wait 600 ms at most.
+    async function still(el, r) {
+      if (!document.getAnimations) return;
+      const moving = document.getAnimations().filter((a) => {
+        const t = a.effect && a.effect.target;
+        return a.playState === 'running' && t instanceof Element && t.contains(el) && a.effect.getTiming().iterations !== Infinity;
+      });
+      if (moving.length) await Promise.race([Promise.all(moving.map((a) => a.finished.catch(() => {}))), sleep(600)]);
+      if (r.stop) throw STOP;
+    }
+
     async function reveal(el, r) {
-      const sc = el.closest(SCROLLERS);
+      const sc = el.closest(SCROLLERS.join(', '));
       if (sc && sc.scrollHeight > sc.clientHeight + 2 && getComputedStyle(sc).overflowY !== 'visible') {
         const top = sc.classList.contains('dt__main') ? 66 : 12;
-        const sb = sc.getBoundingClientRect(), b = el.getBoundingClientRect();
+        // In the scroller's own pixels, measured from the top of its visible area.
+        const k = scale(), sb = sc.getBoundingClientRect(), b = el.getBoundingClientRect();
+        const bt = (b.top - sb.top) / k, bb = (b.bottom - sb.top) / k, h = sb.height / k;
         let dy = 0;
-        if (b.top < sb.top + top) dy = b.top - sb.top - top;
-        else if (b.bottom > sb.bottom - 16) dy = Math.min(b.bottom - sb.bottom + 16 + 60, b.top - sb.top - top);
-        if (Math.abs(dy) > 1) { sc.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' }); await wait(reduce ? 60 : 420, r); }
+        if (bt < top) dy = bt - top;
+        else if (bb > h - 16) dy = Math.min(bb - h + 16 + 60, bt - top);
+        if (Math.abs(dy) > 1) {
+          const to = Math.max(0, Math.min(sc.scrollTop + dy, sc.scrollHeight - sc.clientHeight));
+          sc.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
+          await settle(sc, r, to);
+        }
       }
-      if (r.manual) {
+      if (r.manual && !hold.present) {
         const b = el.getBoundingClientRect();
         if (b.top < 80 || b.bottom > innerHeight - 40) {
-          el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-          await wait(reduce ? 60 : 520, r);
+          // Centre it in the page (only the page scrolls here), then wait for the scroll to arrive.
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const to = Math.max(0, Math.min(max, scrollY + b.top + b.height / 2 - innerHeight / 2));
+          scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
+          for (let i = 0; i < 40 && Math.abs(scrollY - to) >= 2; i += 1) await wait(40, r);
         }
       }
     }
@@ -778,7 +812,7 @@
       cursor.style.transitionDuration = `${ms}ms, .3s`;
       cursor.style.transform = `translate(${x - 3}px, ${y - 2}px)`;
       pos = { x, y };
-      await wait(ms + 60, r);
+      await wait(r.hurry ? 0 : ms + 60, r);
     }
 
     async function press(el, r) {
@@ -801,6 +835,8 @@
       el.focus({ preventScroll: true });
       el.value = '';
       for (const ch of reduce ? [text] : Array.from(text)) {
+        // Asked to move on: finish the line at once.
+        if (r.hurry) { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); break; }
         el.value += ch;
         el.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(reduce ? 0 : 55, r);
@@ -815,43 +851,83 @@
     function stop(byUser) {
       if (byUser) handsOn = true;
       if (!run) return;
-      run.stop = true;
+      const r = run;
+      r.stop = true;
+      r.by = byUser ? 'user' : 'system';
       run = null;
       hide();
       setBtn();
+      if (r.gate) r.gate();
     }
 
-    async function play(manual) {
+    /* A pause the presenter can cut short with next(). A paced tour (step by step) waits here
+       until next() is called; otherwise it moves on after ms. A next() that comes while the
+       pointer is still moving hurries it to the next pause instead. */
+    function gate(ms, r, paced) {
+      r.hurry = false;
+      r.held = paced;
+      return new Promise((resolve, reject) => {
+        const t = paced ? 0 : setTimeout(done, ms);
+        function done() {
+          clearTimeout(t);
+          if (r.gate === done) { r.gate = null; r.held = false; }
+          if (r.stop) reject(STOP); else resolve();
+        }
+        r.gate = done;
+        if (r.stop) done();
+      });
+    }
+    function next() {
+      if (!run) return;
+      if (run.gate) run.gate(); else run.hurry = true;
+    }
+    // Switched from step by step to playing by itself: leave a pause that is waiting for next().
+    function resume() {
+      if (run && run.gate && run.held) run.gate();
+    }
+
+    async function play(manual, opts = {}) {
       const id = current();
       const steps = TOURS[id];
-      if (!steps) return;
+      if (!steps) return 'none';
       stop(false);
       if (reset[id]) reset[id]();
-      const r = { stop: false, manual };
+      // k: the step on screen now (steps.length once the last one is done).
+      // paced may be a function, so the presenter can switch between step by step and playing by itself.
+      const paced = typeof opts.paced === 'function' ? opts.paced : () => !!opts.paced;
+      const r = { stop: false, manual, paced, k: -1, gate: null, held: false, hurry: false };
       run = r;
       setBtn();
       try {
         await wait(reduce ? 50 : 350, r);
-        for (const step of steps) {
+        for (const [k, step] of steps.entries()) {
+          r.k = k;
           const q = () => $$(step.sel, frame).find(seen);
           let el = q();
-          for (let i = 0; !el && i < 20; i += 1) { await wait(60, r); el = q(); }
+          for (let i = 0; !el && i < 20; i += 1) { await sleep(60); if (r.stop) throw STOP; el = q(); }
           if (!el) continue;
+          await still(el, r);
           await reveal(el, r);
           const b = rel(el);
           note.classList.remove('is-on');
           frameRing(b);
           await glide(b.x + Math.min(b.w * 0.55, b.w - 8), b.y + b.h * 0.62, r);
           say(L(step.say), b);
-          await wait(Math.max(900, L(step.say).length * (lang() === 'th' ? 38 : 30)), r);
+          // Time to read the note; a paced tour waits for the presenter.
+          await gate(Math.max(900, L(step.say).length * (lang() === 'th' ? 38 : 30)), r, r.paced());
           if (step.act === 'click') await press(el, r);
           else if (step.act === 'type') await type(el, L(step.text), r);
-          await wait(step.after || 700, r);
+          // Time to see what the action did.
+          await gate(step.after || 700, r, false);
         }
-        await wait(1400, r);
+        r.k = steps.length;
+        await gate(1400, r, r.paced());
         if (run === r) { run = null; hide(); setBtn(); }
+        return 'done';
       } catch (e) {
         if (e !== STOP) throw e;
+        // 'user' when the visitor took over; 'system' when a tab change or language switch ended it.
+        return r.by || 'system';
       }
     }
 
@@ -866,7 +942,7 @@
     /* Autoplay: once when the window first comes into full view, then on the first visit to each screen,
        unless the visitor has already taken over. Never with reduced motion or on narrow screens. */
     const played = new Set();
-    const canAuto = () => !reduce && !narrow.matches && !handsOn;
+    const canAuto = () => !reduce && !narrow.matches && !handsOn && !hold.on;
     let inView = false;
     const auto = () => {
       const id = current();
@@ -889,7 +965,26 @@
       }, { threshold: 0.85 }).observe(frame);
     }
     setBtn();
+    /* For a page-wide tour: play({ paced }) resolves to 'done', 'user' (the visitor took over) or
+       'system'. stop() is the visitor stopping it, halt() the page; next() moves on, resume()
+       leaves a step-by-step pause; at() is the step. */
+    return {
+      play: (opts) => play(true, opts),
+      stop: () => stop(true),
+      halt: () => stop(false),
+      next,
+      resume,
+      at: () => (run ? run.k : -1),
+      frame,
+    };
   }
+
+  // The Use cases page builds its own demos on the same tour, toast and dialog helpers.
+  window.DCMDemos = {
+    initTour, tours: TOURS, scrollers: SCROLLERS, toaster, modal,
+    hold: (on) => { hold.on = !!on; },
+    presenting: (on) => { hold.present = !!on; },
+  };
 
   function boot() {
     const dt = $('#dts-p1') && $('#dts-p1').closest('[data-tabs]');

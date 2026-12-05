@@ -198,7 +198,7 @@
     };
     burger.addEventListener('click', () => (menu.hidden ? open() : close()));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); burger.focus(); } });
-    addEventListener('resize', () => { if (innerWidth > 920 && !menu.hidden) close(); });
+    addEventListener('resize', () => { if (innerWidth > 960 && !menu.hidden) close(); });
     $$('a', menu).forEach((a) => a.addEventListener('click', close));
     document.addEventListener('langchange', setLabel);
     setLabel();
