@@ -36,7 +36,7 @@ Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--previ
 
 ## How it is put together
 
-- `src/assets/css/site.css`: design tokens (brand blue `#2062a4`, navy, mist), components and motion. Interface motion stays under 300 ms. Hover effects apply only to mouse pointers. The site respects the reduce-motion, reduce-transparency and increase-contrast settings.
+- `src/assets/css/site.css`: design tokens (brand blue `#2062a4`, navy, mist), components and motion. Interface motion stays under 300 ms; the few moves across the screen (see Motion below) take 0.4–0.5 s. Hover effects apply only to mouse pointers. The site respects the reduce-motion, reduce-transparency and increase-contrast settings.
 - `src/assets/js/site.js`: the language switch (saved in `localStorage` as `dcm-lang`), the product demos, tabs, form checks and the contact hand-off.
 - `src/assets/img/`: the DCM, DTime and Dmeets logos, the office photo, the leader photo and five drawn Solutions illustrations (SVG).
 - `src/assets/img/shots/`: real screens from DTime and Dmeets. The Products page shows the three Dmeets mobile screens; `dtime-dashboard.webp` is kept for reference but no page uses it now. Before they were added, the DTime dashboard was cut above the "Out of office today" row, the list behind the Dmeets "New meeting" dialog was blurred, and a developer note was painted out of the mobile Create screen. Invoices, receipts, the meeting room and account screens were left out because they show client or personal data.
@@ -56,6 +56,15 @@ Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--previ
 - Live apps: Dmeets at https://dmeets.dcm.co.th and the DTime admin sign-in at https://dtimeadmin.dcm.co.th/login. Both are linked from the homepage, the Products page and the footer.
 - Thai text sits next to the English in the markup: `data-th` for text, `data-th-ph` for placeholders, `data-th-al` for aria-labels and `data-th-alt` for alt text.
 - Fonts: Anuphan for headings and IBM Plex Sans Thai Looped for body text, both from Google Fonts.
+
+## Motion
+
+Motion answers something the visitor did; nothing moves on its own beyond the homepage hero and the demo tours. With reduced motion every one of these is off (the change happens at once), and a browser without view transitions changes at once as before.
+
+- **Between pages**: the page fades and rises into the next one (`@view-transition` in `site.css`). The leader photos travel between About and each bio page, and a product's logo, name and tagline travel from its home page card to its section on the Products page (`products.html#dtime`, `#dmeets`) and back. Off screen when the link is clicked, they leave with the page instead of flying in from far away (`initPageMoves` in `site.js`). A link to a part of a page opens right there instead of scrolling smoothly down from the top, which matters most for the QR links to the Use cases demos; in Chrome it also holds the first paint until that part has loaded, so the top doesn't flash first (the head script in `build.py`). The header is `position: fixed`, not sticky: Safari draws a sticky header blank during a transition on a scrolled page.
+- **EN/TH switch**: the page cross-fades in place: what is the same in both languages stays still, only the words change, and the switch's thumb slides on top (`switchLang` in `site.js`, `html.vt-lang` in `site.css`). Thai and English wrap to different lengths, so the switch keeps the reader's place: the line of text under the header stays where it was, again once the Thai font has loaded the first time. Browsers without view transitions get the old quick fade.
+- **Present** (Use cases): the demo grows out of its place in the page onto the stage, and Exit shrinks it back as the stage fades. If its place is out of sight by then (Present step by step ending further down), it fades where it is. Out of full screen, it waits for the window to be its own size again so it lands in the right spot. Moving on to the next demo cross-fades. The tour starts once the zoom has landed (`glide` in `use-cases.js`).
+- **Contact form**: the send button turns into the round mark of the panel that follows. A message really sent then gets DTime's check-in ping; the email hand-off doesn't, because nothing has been sent yet.
 
 ## Contact form
 

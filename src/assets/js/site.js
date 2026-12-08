@@ -120,6 +120,67 @@
     document.dispatchEvent(new CustomEvent('langchange', { detail: next }));
   }
 
+  /* Thai and English wrap to different lengths, so a switch moves everything below the first
+     change. Keep the reader's place: whatever sits just under the header stays there. Returns
+     the step to run once the new language is in. */
+  function holdPlace() {
+    const main = $('main');
+    if (scrollY < 4 || !main) return () => {};
+    const head = $('.site-header');
+    const y = (head ? head.getBoundingClientRect().bottom : 0) + 16;
+    // The line of text being read: the smallest translated element across the reading line,
+    // else the first one below it. A [data-th] element stays in the page on a switch (only its
+    // words change), unlike text a script draws, which may be drawn again.
+    let across = null, below = null;
+    $$('[data-th]', main).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom <= y - 2000 || r.top >= innerHeight) return;
+      if (r.top <= y && r.bottom > y) { if (!across || r.height < across.r.height) across = { el, r }; }
+      else if (r.top > y && (!below || r.top < below.r.top)) below = { el, r };
+    });
+    const pick = across || below;
+    if (!pick) return () => {};
+    const { el, r } = pick;
+    const f = pick === across ? (y - r.top) / r.height : 0; // how far through it the reader is
+    root.style.overflowAnchor = 'none'; // the browser's own scroll anchoring would fight this
+    const fix = () => {
+      if (!el.isConnected) return;
+      const n = el.getBoundingClientRect();
+      const dy = n.top + f * n.height - (r.top + f * r.height);
+      if (n.height && Math.abs(dy) >= 1) scrollTo({ top: scrollY + dy, behavior: 'instant' });
+    };
+    const release = () => requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
+    return () => {
+      fix();
+      // The first time, the Thai font may still be on its way and move the words again when
+      // it lands: hold the place once more then, unless the reader has scrolled since.
+      if (!document.fonts || document.fonts.status !== 'loading') { release(); return; }
+      const at = scrollY;
+      document.fonts.ready.then(() => { if (Math.abs(scrollY - at) < 2) fix(); release(); });
+    };
+  }
+
+  let langMove = null; // the language switch's view transition, while it runs
+  function switchLang(next) {
+    const keep = holdPlace();
+    const swap = () => { applyLang(next); keep(); };
+    if (reduce) { swap(); return; }
+    if (document.startViewTransition) {
+      // The page cross-fades: what is the same in both languages stays still and only the words change.
+      root.classList.add('vt-lang');
+      const vt = document.startViewTransition(swap);
+      langMove = vt;
+      vt.finished.finally(() => { if (langMove === vt) { langMove = null; root.classList.remove('vt-lang'); } });
+      return;
+    }
+    const fading = $$('main, .site-footer');
+    fading.forEach((el) => { el.style.transition = 'opacity .14s'; el.style.opacity = '0'; });
+    setTimeout(() => {
+      swap();
+      fading.forEach((el) => { el.style.transition = 'opacity .24s cubic-bezier(.22,1,.36,1)'; el.style.opacity = ''; });
+    }, 140);
+  }
+
   function initLang() {
     if (lang === 'th') applyLang('th');
     root.classList.add('lang-ready');
@@ -128,13 +189,7 @@
       btn.addEventListener('click', () => {
         const next = lang === 'th' ? 'en' : 'th';
         try { localStorage.setItem('dcm-lang', next); } catch (e) { /* private mode */ }
-        if (reduce) { applyLang(next); return; }
-        const fading = $$('main, .site-footer');
-        fading.forEach((el) => { el.style.transition = 'opacity .14s'; el.style.opacity = '0'; });
-        setTimeout(() => {
-          applyLang(next);
-          fading.forEach((el) => { el.style.transition = 'opacity .24s cubic-bezier(.22,1,.36,1)'; el.style.opacity = ''; });
-        }, 140);
+        switchLang(next);
       });
     });
   }
@@ -830,11 +885,39 @@
       a.click();
       a.remove();
     };
+    // The send button turns into the panel's round mark; once a message is really sent,
+    // the mark gives DTime's check-in ping.
     const show = (panel) => {
-      form.hidden = true;
-      $('[data-form-intro]').hidden = true;
-      panel.hidden = false;
-      $('h2', panel).focus();
+      const tick = $('.tick', panel);
+      const swap = (still) => {
+        form.hidden = true;
+        $('[data-form-intro]').hidden = true;
+        panel.hidden = false;
+        if (!still) { $('h2', panel).focus(); return; }
+        // In the morph the page settles at once (a smooth scroll would move the mark's landing spot).
+        $('h2', panel).focus({ preventScroll: true });
+        panel.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      };
+      const ping = () => {
+        if (panel !== sent || reduce || !tick) return;
+        tick.classList.remove('is-ping');
+        void tick.offsetWidth;
+        tick.classList.add('is-ping');
+      };
+      if (reduce || !document.startViewTransition || !tick) { swap(); ping(); return; }
+      submit.style.viewTransitionName = 'form-mark';
+      // The mark arrives by the morph, so its own pop-in stays off (until Start over).
+      panel.classList.add('is-morph');
+      const vt = document.startViewTransition(() => {
+        submit.style.removeProperty('view-transition-name');
+        swap(true);
+        tick.style.viewTransitionName = 'form-mark';
+      });
+      vt.finished.finally(() => {
+        tick.style.removeProperty('view-transition-name');
+        submit.style.removeProperty('view-transition-name');
+        ping(); // as the mark lands
+      });
     };
 
     form.addEventListener('submit', async (e) => {
@@ -901,10 +984,38 @@
       count();
       sent.hidden = true;
       if (handoff) handoff.hidden = true;
+      $$('.sent', card).forEach((p) => p.classList.remove('is-morph'));
       $('[data-form-intro]').hidden = false;
       form.hidden = false;
       form.elements.name.focus();
     }));
+  }
+
+  /* ------------------------------------------------------------------
+     Page to page: a product's logo, name and tagline travel to the Products page
+     (site.css) only from where the visitor can see them. Scrolled out of
+     sight, they leave with the rest of the page instead of flying in
+     from far away.
+     ------------------------------------------------------------------ */
+  function initPageMoves() {
+    let held = [];
+    window.addEventListener('pageswap', (e) => {
+      if (!e.viewTransition) return;
+      // Logo, name and tagline go together or not at all.
+      $$('.product__id').forEach((id) => {
+        const r = id.getBoundingClientRect();
+        if (!r.height || (r.bottom > 0 && r.top < innerHeight)) return;
+        $$('img, :is(h2, h3), :is(h2, h3) + span', id).forEach((el) => {
+          el.style.viewTransitionName = 'none';
+          held.push(el);
+        });
+      });
+    });
+    // Back to this page from the history: let them travel again.
+    window.addEventListener('pageshow', () => {
+      held.forEach((el) => el.style.removeProperty('view-transition-name'));
+      held = [];
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -942,6 +1053,7 @@
     initOpenState();
     initCopy();
     initForm();
+    initPageMoves();
     initToTop();
     requestAnimationFrame(() => root.classList.add('is-loaded'));
   }

@@ -1087,35 +1087,118 @@
       bAuto.setAttribute('aria-pressed', String(me.auto));
     }
 
+    /* ---------- The zoom: Present grows the demo out of its place in the page onto the
+       stage, and Exit shrinks it back. Each move glides from where the demo is drawn now
+       to where it sits after the change. ---------- */
+    const moves = !reduce && typeof Element.prototype.animate === 'function';
+    const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    let flight = null; // the demo's zoom, while it runs
+    let barH = 0; // the bar's height, while it was last shown
+    let veil = null; // the stage fading in or out
+    function glide(box, change, ms) {
+      const r0 = box.getBoundingClientRect();
+      if (flight) { flight.cancel(); flight = null; }
+      change();
+      if (!moves || !r0.width) return null;
+      const w = box.offsetWidth, r1 = box.getBoundingClientRect();
+      if (!w || !r1.width) return null;
+      const dx = r0.left - r1.left, dy = r0.top - r1.top, s0 = r0.width / w, s1 = r1.width / w;
+      if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(s0 - s1) < 0.002) return null;
+      // Its new place is out of sight (Present step by step ends on a demo further down the
+      // page): rather than fly off the screen, it fades where it is.
+      const away = r1.bottom < 0 || r1.top > innerHeight;
+      const a = box.animate(away ? [
+        { transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${s0})`, opacity: 1 },
+        { transformOrigin: '0 0', transform: `translate(${dx + r0.width * 0.02}px, ${dy + r0.height * 0.02}px) scale(${s0 * 0.96})`, opacity: 0 },
+      ] : [
+        { transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${s0})` },
+        { transformOrigin: '0 0', transform: `translate(0px, 0px) scale(${s1})` },
+      ], { duration: ms, easing: EASE });
+      flight = a;
+      a.finished.then(() => { if (flight === a) flight = null; }, () => {});
+      return a;
+    }
+    function fadeStage(on, ms) {
+      if (veil) { veil.cancel(); veil = null; }
+      stage.classList.toggle('is-leaving', !on);
+      if (!moves) return null;
+      veil = stage.animate({ opacity: on ? [0, 1] : [1, 0] }, { duration: ms, easing: 'ease-out', fill: 'forwards' });
+      return veil;
+    }
+
     /* ---------- The stage: one demo, fixed in place and scaled to fit ---------- */
     function fit() {
       if (!shown) return;
-      const top = bar.offsetHeight + 16;
-      const room = innerHeight - top - 16;
-      const w = shown.offsetWidth, h = shown.offsetHeight;
-      const k = Math.min((innerWidth - 48) / w, room / h, 1.75);
-      shown.style.setProperty('--present-s', k.toFixed(4));
-      shown.style.setProperty('--present-top', `${Math.round(top + Math.max(0, (room - h * k) / 2))}px`);
+      const box = shown;
+      const set = () => {
+        // The bar hides as soon as Exit is pressed; keep its room until the demo leaves the stage.
+        barH = bar.offsetHeight || barH;
+        const top = barH + 16;
+        const room = innerHeight - top - 16;
+        const vw = root.clientWidth;
+        const w = box.offsetWidth, h = box.offsetHeight;
+        const k = Math.min((vw - 48) / w, room / h, 1.75);
+        box.style.setProperty('--present-s', k.toFixed(4));
+        box.style.setProperty('--present-left', `${Math.round((vw - w * k) / 2)}px`);
+        box.style.setProperty('--present-top', `${Math.round(top + Math.max(0, (room - h * k) / 2))}px`);
+      };
+      // Mid-zoom (a tab switch or full screen changed the room): glide on to the new place.
+      if (flight) glide(box, set, 320); else set();
     }
     function stageOff() {
       if (!shown) return null;
       const box = shown;
       shown = null;
       box.classList.remove('is-presented');
-      ['--present-w', '--present-s', '--present-top'].forEach((v) => box.style.removeProperty(v));
+      ['--present-w', '--present-s', '--present-left', '--present-top'].forEach((v) => box.style.removeProperty(v));
       return box;
     }
     function stageOn(box) {
       if (shown === box) return;
+      const swap = !!shown;
       stageOff();
-      // Keep the width it has in the page, so the demo lays out exactly as it does there.
-      box.style.setProperty('--present-w', `${box.offsetWidth}px`);
-      box.classList.add('is-presented');
-      shown = box;
-      stage.hidden = false;
-      root.classList.add('is-presenting');
-      api.presenting(true);
-      fit();
+      const put = () => {
+        // Keep the width it has in the page, so the demo lays out exactly as it does there.
+        box.style.setProperty('--present-w', `${box.offsetWidth}px`);
+        box.classList.remove('is-landing');
+        box.classList.add('is-presented');
+        shown = box;
+        stage.hidden = false;
+        root.classList.add('is-presenting');
+        api.presenting(true);
+        fit();
+      };
+      if (swap) {
+        // The next part of Present step by step: the stage stays, the next demo fades in.
+        if (flight) { flight.cancel(); flight = null; }
+        put();
+        if (moves) box.animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-out' });
+        return;
+      }
+      glide(box, put, 520);
+      fadeStage(true, 320);
+    }
+    // Exit: the demo shrinks back into its place in the page as the stage fades away.
+    function leave(m) {
+      const box = shown;
+      api.presenting(false);
+      if (!box) { stage.hidden = true; root.classList.remove('is-presenting'); return; }
+      const a = glide(box, () => {
+        stageOff();
+        root.classList.remove('is-presenting');
+        box.classList.add('is-landing');
+        // Back to where the presentation started.
+        scrollTo({ top: m.y, behavior: 'instant' });
+      }, 440);
+      const out = a ? fadeStage(false, 440) : null;
+      const done = () => {
+        box.classList.remove('is-landing');
+        if (shown) return; // presenting again already
+        stage.hidden = true;
+        stage.classList.remove('is-leaving');
+        if (out && veil === out) { out.cancel(); veil = null; }
+      };
+      if (a) a.finished.then(done, done); else done();
     }
     window.addEventListener('resize', fit);
 
@@ -1128,9 +1211,28 @@
     }
     document.addEventListener('fullscreenchange', () => {
       // Leaving full screen (Esc in most browsers) ends the presentation.
-      if (!document.fullscreenElement && me && me.fs) { me.fs = false; stop(); }
+      if (!document.fullscreenElement && me && me.fs) { me.fs = false; me.fsOut = true; stop(); }
       requestAnimationFrame(fit);
     });
+    // Run fn once the window has stopped changing size (a Mac resizes it in steps on the way in
+    // and out of full screen): `first` ms with no change, then 180 ms after the last; 1.6 s at most.
+    function whenStill(fn, first) {
+      let gone = false, quiet = 0;
+      const go = () => {
+        if (gone) return;
+        gone = true;
+        clearTimeout(quiet);
+        document.removeEventListener('fullscreenchange', settle);
+        removeEventListener('resize', settle);
+        requestAnimationFrame(fn);
+      };
+      const settle = () => { clearTimeout(quiet); quiet = setTimeout(go, 180); };
+      document.addEventListener('fullscreenchange', settle);
+      addEventListener('resize', settle);
+      quiet = setTimeout(go, first);
+      setTimeout(go, 1600);
+      return go;
+    }
 
     /* ---------- Moving through it ---------- */
     function next() {
@@ -1163,13 +1265,15 @@
       bar.classList.remove('is-present');
       watchBtn.setAttribute('aria-pressed', 'false');
       if (m.present) {
-        stageOff();
-        stage.hidden = true;
-        root.classList.remove('is-presenting');
-        api.presenting(false);
-        if (m.fs && document.fullscreenElement) { m.fs = false; document.exitFullscreen().catch(() => {}); }
-        // Back to where the presentation started.
-        requestAnimationFrame(() => scrollTo({ top: m.y, behavior: 'instant' }));
+        // Out of full screen (Exit, or Esc), shrink back once the window is its own size again,
+        // so the demo lands where it really sits.
+        const land = () => { if (!me) leave(m); };
+        if (m.fs && document.fullscreenElement) {
+          m.fs = false;
+          const go = whenStill(land, 600);
+          document.exitFullscreen().catch(go);
+        } else if (m.fsOut) whenStill(land, 180);
+        else leave(m);
       }
       if ((m.present || hadFocus) && m.opener && m.opener.isConnected) m.opener.focus({ preventScroll: true });
     }
@@ -1188,8 +1292,11 @@
           const p = m.plan[m.i];
           m.intent = null;
           labels();
-          if (m.present) stageOn(p.d.box);
-          else await toFrame(p.d.tour.frame);
+          if (m.present) {
+            stageOn(p.d.box);
+            // Let the zoom land before the tour points at anything.
+            while (flight && !m.cancelled) await flight.finished.catch(() => {});
+          } else await toFrame(p.d.tour.frame);
           if (m.cancelled) break;
           if (p.tab.getAttribute('aria-selected') !== 'true') { p.tab.click(); await sleep(350); }
           if (m.cancelled) break;

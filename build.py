@@ -50,6 +50,30 @@ SHELL = """<!DOCTYPE html>
         history.replaceState(history.state, '', location.pathname + (rest === '?' ? '' : rest) + location.hash);
       } catch (e) {}
     }
+    // A link to a part of a page (products.html#dtime, a QR code's use-cases.html#cafe): hold the
+    // first paint until that part has loaded, so the page opens there rather than at its top,
+    // and a product's logo travels to its real place.
+    if (location.hash.length > 1) {
+      var x = document.createElement('link');
+      x.rel = 'expect';
+      x.href = location.hash;
+      x.setAttribute('blocking', 'render');
+      document.head.appendChild(x);
+      // Open at that part, not with a long smooth scroll down from the top; links within the
+      // page scroll smoothly again once it has loaded.
+      var de = document.documentElement;
+      de.style.scrollBehavior = 'auto';
+      addEventListener('load', function () { setTimeout(function () { de.style.removeProperty('scroll-behavior'); }, 600); });
+      // Arriving by a link with a page transition, go there before the first frame is drawn
+      // (the browser's own jump comes a frame late). Reload and Back keep their own place.
+      addEventListener('pagereveal', function (e) {
+        var a = window.navigation && navigation.activation;
+        if (!e.viewTransition || (a && a.navigationType !== 'push' && a.navigationType !== 'replace')) return;
+        var t = null;
+        try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) {}
+        if (t) t.scrollIntoView({ behavior: 'instant' });
+      });
+    }
     // A view transition can be skipped (fast clicks, back/forward cache); swallow the expected rejection.
     function quiet(e) { var v = e.viewTransition, no = function () {}; if (v) { v.ready.catch(no); v.finished.catch(no); if (v.updateCallbackDone) v.updateCallbackDone.catch(no); } }
     addEventListener('pagereveal', quiet);
