@@ -2672,9 +2672,16 @@ html.vt-lang .site-header .lang { view-transition-name: lang-toggle; }
 .timeline__year { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; color: var(--blue); font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 1.1875rem; line-height: 1.4; }
 .timeline p { margin-top: 6px; color: var(--slate); }
-.record__also { grid-column: 2; list-style: none; display: grid; gap: 14px; margin-top: 8px; padding-top: 32px; border-top: 1px solid var(--line); }
-.record__also li { display: flex; gap: 14px; align-items: flex-start; color: var(--navy); }
-.record__also .i { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--blue); }
+
+/* Positions, in the groups of his profile: two columns of groups, each post with its years under it */
+.posts { columns: 2; column-gap: clamp(32px, 6vw, 96px); }
+.posts__group { break-inside: avoid; margin-bottom: clamp(32px, 4vw, 48px); padding-top: 20px; border-top: 2px solid var(--blue); }
+.posts__group h3 { font-size: 1.1875rem; line-height: 1.4; }
+.posts__group ul { list-style: none; margin-top: 6px; }
+.posts__group li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--navy); }
+.posts__group li:last-child { padding-bottom: 0; border-bottom: 0; }
+.posts__years { font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--blue); font-variant-numeric: tabular-nums; }
+.posts__note { color: var(--slate); font-size: .875rem; }
 
 /* Books */
 .books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
@@ -2740,7 +2747,7 @@ html[lang="th"] .book__desc { display: none; }
   .person__portrait { order: -1; width: min(300px, 72%); }
   .record { grid-template-columns: 1fr; }
   .record__head { position: static; }
-  .record__also { grid-column: auto; }
+  .posts { columns: 1; }
   .books { grid-template-columns: 1fr; }
   .reach { grid-template-columns: 1fr; }
 }
