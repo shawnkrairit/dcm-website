@@ -1,7 +1,7 @@
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="index.html" aria-label="DCM home" data-th-al="หน้าแรก DCM">
-      <img src="assets/img/dcm-logo.png" alt="" width="44" height="45">
+      <img src="assets/img/dcm-logo.png" alt="" width="46" height="46">
       <span class="brand__name" data-th="ดิจิทัล คอร์ปอเรท<br>เมเนจเมนท์">Digital Corporate<br>Management</span>
     </a>
 
@@ -16,12 +16,12 @@
     </nav>
 
     <div class="site-header__actions">
-      <button class="lang" type="button" data-lang-toggle aria-label="Switch language: English or Thai" data-th-al="เปลี่ยนภาษา: อังกฤษหรือไทย">
+      <div class="lang" role="group" aria-label="Language" data-th-al="ภาษา" data-lang-toggle>
         <span class="lang__thumb" aria-hidden="true"></span>
-        <span class="lang__opt" data-l="en" lang="en">EN</span>
-        <span class="lang__opt" data-l="th" lang="th">ไทย</span>
-      </button>
-      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html?subject=demo" data-th="ขอทดลองใช้งาน">Request a demo</a>
+        <button class="lang__opt" type="button" data-l="en" lang="en" title="English" aria-pressed="true">EN</button>
+        <button class="lang__opt" type="button" data-l="th" lang="th" title="ภาษาไทย" aria-pressed="false">ไทย</button>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="contact.html?subject=demo" data-th="ขอนัดสาธิต">Request a demo</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-th-al="เปิดเมนู" data-burger>
         <span></span><span></span>
       </button>
@@ -39,8 +39,10 @@
     <a href="contact.html" data-key="contact" data-th="ติดต่อเรา">Contact</a>
   </nav>
   <div class="mobile-menu__foot">
-    <a class="btn btn--primary btn--lg btn--block" href="contact.html?subject=demo" data-th="ขอทดลองใช้งาน">Request a demo</a>
-    <a class="mobile-menu__line" href="mailto:contact@dcm.co.th"><svg class="i"><use href="#i-mail"/></svg>contact@dcm.co.th</a>
-    <a class="mobile-menu__line" href="tel:+6622330055"><svg class="i"><use href="#i-phone"/></svg>+66 2 233 0055</a>
+    <a class="btn btn--primary btn--lg btn--block" href="contact.html?subject=demo" data-th="ขอนัดสาธิต">Request a demo</a>
+    <a class="btn btn--ghost mobile-menu__half" href="tel:+6622330055" aria-label="Call us: +66 2 233 0055" data-th-al="โทรหาเรา +66 2 233 0055"><svg class="i"><use href="#i-phone"/></svg><span data-th="โทรหาเรา">Call us</span></a>
+    <a class="btn btn--ghost mobile-menu__half" href="mailto:contact@dcm.co.th" aria-label="Email us: contact@dcm.co.th" data-th-al="ส่งอีเมล contact@dcm.co.th"><svg class="i"><use href="#i-mail"/></svg><span data-th="ส่งอีเมล">Email us</span></a>
+    <a class="mobile-menu__app" href="https://dtimeadmin.dcm.co.th/login" target="_blank" rel="noopener"><span data-th="<span class='nowrap'>เข้าสู่ระบบ</span><wbr><span class='nowrap'>ผู้ดูแล DTime</span>">DTime admin sign-in</span><svg class="i"><use href="#i-arrow-up-right"/></svg></a>
+    <a class="mobile-menu__app" href="https://dmeets.dcm.co.th" target="_blank" rel="noopener"><span data-th="เปิด Dmeets">Open Dmeets</span><svg class="i"><use href="#i-arrow-up-right"/></svg></a>
   </div>
 </div>

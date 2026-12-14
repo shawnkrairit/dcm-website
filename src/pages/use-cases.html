@@ -1,39 +1,36 @@
 <!--{"key": "usecases", "title_en": "Use cases: a university and a café | DCM", "title_th": "ตัวอย่างการใช้งาน: มหาวิทยาลัยและร้านกาแฟ | DCM", "desc": "Try DTime and Dmeets with sample data: teaching a university class, running a university council meeting, and looking after a café's staff and invoices."}-->
 <!-- Linked from the main menu and the footer. Every demo runs on use-cases.js with sample data; nothing is sent anywhere.
      Links to one screen look like use-cases.html?lang=th#council-vote (the part after the dash is the tab's data-slug). -->
-<section class="page-hero">
-  <div class="timegrid" aria-hidden="true"></div>
+<section class="page-hero uc-hero">
   <div class="container">
     <ol class="crumbs" data-anim="1">
       <li><a href="index.html" data-th="หน้าแรก">Home</a></li>
       <li aria-current="page" data-th="ตัวอย่างการใช้งาน">Use cases</li>
     </ol>
-    <h1 class="h-1" data-anim="1" data-th="ลองใช้งานจริง ใน 3 สถานการณ์">Try them in three real settings</h1>
-    <p class="lead" data-anim="2" data-th="สอนวิชาในมหาวิทยาลัยและประชุมสภามหาวิทยาลัยผ่าน Dmeets แล้วดูแลพนักงานและใบแจ้งหนี้ของร้านกาแฟด้วย DTime ทุกเดโมในหน้านี้ลองใช้ได้จริง ชื่อและตัวเลขทั้งหมดเป็นข้อมูลตัวอย่าง">Teach a university class and run a university council meeting on Dmeets, then look after a café's staff and invoices on DTime. Every demo on this page works. The names and numbers are sample data.</p>
+    <h1 class="h-1" data-anim="1" data-th="<span class='nowrap'>สอนหนังสือ</span> <span class='nowrap'>ลงมติ</span> <span class='nowrap'>ดูแลร้านกาแฟ</span>">Teach a class, hold a vote, run a café</h1>
+    <p class="lead" data-anim="2" data-th="<span class='nowrap'>เดโม Dmeets และ DTime</span> <span class='nowrap'>ที่ใช้งานได้จริงสามชุด</span> <span class='nowrap'>แต่ละชุดมีสามอย่างให้ลองทำ</span> <span class='nowrap'>ข้อมูลทั้งหมด</span> <span class='nowrap'>เป็นข้อมูลตัวอย่าง</span>">Three working demos of Dmeets and DTime, with three things to try in each. Everything in them is sample data.</p>
     <div class="uc-full" data-anim="3">
-      <div class="uc-full__btns">
-        <button class="btn btn--primary btn--lg" type="button" data-full-tour aria-pressed="false"><svg class="i"><use href="#i-cursor"/></svg><span data-th="ดูการสาธิตทั้งหมด">Watch the full tour</span></button>
-        <button class="btn btn--ghost btn--lg uc-present-only" type="button" data-present="all"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอทีละขั้น">Present step by step</span></button>
-      </div>
-      <p class="uc-full__note"><span data-th="“ดูการสาธิตทั้งหมด” เล่นทั้ง 3 เดโมต่อเนื่องกัน ประมาณ 2 นาทีครึ่ง">“Watch the full tour” plays all three demos in a row, about 2½ minutes.</span> <span class="uc-present-only" data-th="“นำเสนอทีละขั้น” ขยายเดโมเต็มจอ และไปทีละขั้นทุกครั้งที่คุณกด → หรือกดรีโมตพรีเซนต์">“Present step by step” fills the screen and moves on one step each time you press → or your clicker.</span></p>
+      <button class="btn btn--primary btn--lg" type="button" data-full-tour aria-pressed="false"><svg class="i"><use href="#i-cursor"/></svg><span data-th="ดูการสาธิตทั้งหมด">Watch the full tour</span><small class="uc-full__len" data-th="2½ นาที">2½ min</small></button>
+      <button class="btn btn--ghost btn--lg uc-present-only" type="button" data-present="all"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอทีละขั้น">Present step by step</span></button>
     </div>
-    <div class="prod-picks uc-picks" data-anim="4">
-      <a class="prod-pick" href="#class">
-        <span class="uc-pick__ico"><svg class="i"><use href="#i-cap"/></svg></span>
-        <div><strong data-th="การสอนในชั้นเรียน">Teaching a class</strong><span>Dmeets</span></div>
-        <svg class="i"><use href="#i-chevron"/></svg>
+    <!-- The three demos, in page order. Each card's pips fill as its "Try it" list is done (use-cases.js, Try it). -->
+    <nav class="uc-scenes" data-anim="4" aria-label="The three demos" data-th-al="เดโมทั้งสามชุด">
+      <a class="uc-scene" href="#class" data-scene="class">
+        <span class="uc-scene__ico" aria-hidden="true"><svg class="i"><use href="#i-cap"/></svg></span>
+        <span class="uc-scene__t"><b data-th="สอนหนังสือ">Teach a class</b><small>Dmeets</small></span>
+        <span class="uc-scene__pips" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
-      <a class="prod-pick" href="#council">
-        <span class="uc-pick__ico"><svg class="i"><use href="#i-landmark"/></svg></span>
-        <div><strong data-th="การประชุมสภามหาวิทยาลัย">University council</strong><span>Dmeets</span></div>
-        <svg class="i"><use href="#i-chevron"/></svg>
+      <a class="uc-scene" href="#council" data-scene="council">
+        <span class="uc-scene__ico" aria-hidden="true"><svg class="i"><use href="#i-landmark"/></svg></span>
+        <span class="uc-scene__t"><b data-th="ประชุมสภาและลงมติ">Hold a council vote</b><small>Dmeets</small></span>
+        <span class="uc-scene__pips" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
-      <a class="prod-pick" href="#cafe">
-        <span class="uc-pick__ico"><svg class="i"><use href="#i-coffee"/></svg></span>
-        <div><strong data-th="การบริหารร้านกาแฟ">Running a café</strong><span>DTime</span></div>
-        <svg class="i"><use href="#i-chevron"/></svg>
+      <a class="uc-scene" href="#cafe" data-scene="cafe">
+        <span class="uc-scene__ico" aria-hidden="true"><svg class="i"><use href="#i-coffee"/></svg></span>
+        <span class="uc-scene__t"><b data-th="ดูแลร้านกาแฟ">Run a café</b><small>DTime</small></span>
+        <span class="uc-scene__pips" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
-    </div>
+    </nav>
   </div>
 </section>
 
@@ -47,24 +44,36 @@
     <div class="uc__head">
       <div class="uc__intro">
         <p class="uc__app"><img src="assets/img/dmeets-logo.png" alt="" width="28" height="28">Dmeets</p>
-        <h2 class="h-2" data-th="การสอนในชั้นเรียน">Teaching a class</h2>
-        <p class="lead" data-th="อาจารย์สอนคลาสประจำสัปดาห์แบบออนไลน์ นักศึกษาเข้าสู่ระบบก่อนเข้าห้อง สไลด์ขึ้นจอ ใช้โพลเช็กความเข้าใจระหว่างสอน และมีวิดีโอบันทึกไว้ให้คนที่พลาดคลาส">A lecturer teaches the week's class online. Students sign in to join, the slides go on screen, a quick poll checks understanding, and the recording is there for anyone who missed it.</p>
+        <h2 class="h-2" data-th="สอนหนังสือ">Teach a class</h2>
+        <p class="lead" data-th="<span class='nowrap'>อาจารย์สอนออนไลน์</span> <span class='nowrap'>นักศึกษาเข้าสู่ระบบ</span> <span class='nowrap'>ดูสไลด์และตอบโพล</span> <span class='nowrap'>ทุกคลาสบันทึกไว้ดูย้อนหลัง</span>">A lecturer teaches online. Students sign in, follow the slides and answer a poll, and every class is recorded.</p>
+        <p class="uc__note" data-th="ข้อมูลตัวอย่าง คลิกได้ทุกจุด">Sample data. Click anything.</p>
         <div class="uc-acts">
-          <button class="uc-act uc-present-only" type="button" data-present="class"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
-          <button class="uc-act" type="button" data-print="class"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+          <button class="uc-act uc-present-only" type="button" data-present="class"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอ">Present</span></button>
+          <button class="uc-act" type="button" data-print="class"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารแจก">Print handout</span></button>
         </div>
       </div>
       <ol class="uc-steps">
         <li><b data-th="ตั้งคลาสครั้งเดียว">Set up each class once</b><span data-th="เปิด “ต้องเข้าสู่ระบบ” และ “บันทึกเมื่อเริ่มประชุม” ทุกคลาสจะถูกบันทึกตั้งแต่นาทีแรก">Turn on Require sign-in and Record on start, so every class is recorded from the first minute.</span></li>
         <li><b data-th="แชร์ลิงก์">Share the link</b><span data-th="คัดลอกลิงก์การประชุมไปไว้ในหน้ารายวิชาหรือกลุ่มแชตของคลาส">Copy the meeting link to the course page or the class chat.</span></li>
         <li><b data-th="สอนบนหน้าจอ">Teach on screen</b><span data-th="แชร์สไลด์ นักศึกษาถามในแชตหรือยกมือ">Share your slides. Students ask in the chat or raise a hand.</span></li>
-        <li><b data-th="เช็กความเข้าใจ">Check understanding</b><span data-th="ส่งโพลถามทั้งห้อง แล้วดูคำตอบเข้ามาแบบสด">Send the class a poll and watch the answers come in.</span></li>
+        <li><b data-th="เช็คความเข้าใจ">Check understanding</b><span data-th="ส่งโพลถามทั้งห้อง แล้วดูคำตอบเข้ามาแบบสด">Send the class a poll and watch the answers come in.</span></li>
       </ol>
     </div>
 
     <div class="shots shots--dmeets uc-demo" data-tabs="horizontal" data-uc="class">
       <div class="shots__head">
-        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม รายวิชา นักศึกษา และข้อความเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The course, students and messages are sample data.</p>
+        <!-- Try it: three things to do in the demo below. Each ticks when the demo does it (by hand or in a tour);
+             pressing one switches to its screen and rings the control to press. use-cases.js, Try it. -->
+        <div class="uc-try" data-try="class">
+          <p class="uc-try__h"><span class="uc-try__lbl"><span data-try-lbl="todo" data-th="ลองทำดู">Try it</span><span data-try-lbl="done" hidden data-th="ครบแล้ว">All done</span></span><span class="uc-try__n" aria-hidden="true"><b data-try-n>0</b>/3</span></p>
+          <span class="visually-hidden" id="try-class-how" data-th="แสดงจุดที่ต้องคลิกในเดโม">Shows where to click in the demo</span>
+          <ul class="uc-try__list">
+            <li><button class="uc-try__i" type="button" data-mission="class-start" aria-describedby="try-class-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="เริ่มคลาส">Start the class</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="class-poll" aria-describedby="try-class-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="ส่งโพลสั้นๆ">Send a quick poll</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="class-answer" aria-describedby="try-class-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="ปิดโพลแล้วเฉลย">End it and show the answer</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+          </ul>
+          <a class="uc-try__next" href="#council" data-try-next hidden><span data-th="ต่อไป: ประชุมสภาและลงมติ">Next: hold a council vote</span><svg class="i"><use href="#i-chevron"/></svg></a>
+        </div>
         <div class="fx-tabs" role="tablist" aria-label="Class screens" data-th-al="หน้าจอการสอน">
           <button class="fx-tab" role="tab" id="ucc-t1" data-slug="list" aria-controls="ucc-p1" aria-selected="true" type="button" data-th="คลาสของฉัน">My classes</button>
           <button class="fx-tab" role="tab" id="ucc-t2" data-slug="live" aria-controls="ucc-p2" aria-selected="false" tabindex="-1" type="button" data-th="ระหว่างสอน">In class</button>
@@ -77,7 +86,7 @@
           <!-- My classes -->
           <div class="shots__panel dm" role="tabpanel" id="ucc-p1" aria-labelledby="ucc-t1">
             <div class="dm__nav">
-              <span class="dm__logo"><b aria-hidden="true">D</b>Dmeets</span>
+              <span class="dm__logo"><img src="assets/img/dmeets-logo.png" alt="" width="26" height="26">Dmeets</span>
               <span class="dm__links" aria-hidden="true"><span class="is-on" data-th="การประชุมของฉัน">My meetings</span></span>
               <i class="avatar avatar--lg" aria-hidden="true">KP</i>
             </div>
@@ -203,24 +212,36 @@
     <div class="uc__head">
       <div class="uc__intro">
         <p class="uc__app"><img src="assets/img/dmeets-logo.png" alt="" width="28" height="28">Dmeets</p>
-        <h2 class="h-2" data-th="การประชุมสภามหาวิทยาลัย">University council meeting</h2>
-        <p class="lead" data-th="เลขานุการสภาจัดประชุมแบบไฮบริด กรรมการเข้าร่วมด้วยรหัสผ่านและบัญชีของตนเอง เลขานุการอนุญาตให้แต่ละคนเข้าจากห้องรอ และทุกระเบียบวาระที่ต้องลงมติจะมีผลการลงคะแนนเก็บไว้เป็นหลักฐาน">The council secretary runs a hybrid meeting. Members join with a passcode and their own account, the secretary admits each one from the waiting room, and every resolution is voted on with its result on record.</p>
+        <h2 class="h-2" data-th="ประชุมสภาและลงมติ">Hold a council vote</h2>
+        <p class="lead" data-th="<span class='nowrap'>กรรมการเข้าประชุมด้วยรหัสผ่าน</span> <span class='nowrap'>เลขานุการอนุญาตให้เข้าทีละคน</span> <span class='nowrap'>ทุกมติลงคะแนน</span> <span class='nowrap'>และเก็บผลไว้เป็นหลักฐาน</span>">Members join with a passcode, the secretary admits each one, and every resolution is voted on and kept on record.</p>
+        <p class="uc__note" data-th="ข้อมูลตัวอย่าง คลิกได้ทุกจุด">Sample data. Click anything.</p>
         <div class="uc-acts">
-          <button class="uc-act uc-present-only" type="button" data-present="council"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
-          <button class="uc-act" type="button" data-print="council"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+          <button class="uc-act uc-present-only" type="button" data-present="council"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอ">Present</span></button>
+          <button class="uc-act" type="button" data-print="council"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารแจก">Print handout</span></button>
         </div>
       </div>
       <ol class="uc-steps">
         <li><b data-th="ล็อกการประชุม">Lock the meeting</b><span data-th="รหัสผ่าน ต้องเข้าสู่ระบบ และห้องรอ เข้าได้เฉพาะกรรมการสภา">A passcode, required sign-in and a waiting room, so only council members get in.</span></li>
         <li><b data-th="อนุญาตให้กรรมการเข้าห้อง">Admit the members</b><span data-th="เลขานุการอนุญาตทีละคน และเห็นว่าใครเข้าร่วมแล้ว เพื่อตรวจองค์ประชุม">The secretary lets each member in and sees who is present, to confirm the quorum.</span></li>
         <li><b data-th="ลงมติทีละวาระ">Vote on each item</b><span data-th="เปิดลงคะแนน กรรมการเลือก เห็นชอบ ไม่เห็นชอบ หรืองดออกเสียง">Open the vote. Members choose For, Against or Abstain.</span></li>
-        <li><b data-th="เก็บเป็นหลักฐาน">Keep the record</b><span data-th="รายงานผลการลงคะแนนและวิดีโอบันทึกช่วยในการจัดทำรายงานการประชุม และเลือกให้ที่ปรึกษากฎหมายจัดทำและลงนามรายงานการประชุมได้">The vote report and the recording support the minutes. Minutes prepared and signed by licensed legal advisors are optional.</span></li>
+        <li><b data-th="เก็บเป็นหลักฐาน">Keep the record</b><span data-th="รายงานผลการลงคะแนนและวิดีโอบันทึกช่วยในการจัดทำรายงานการประชุม และเลือกให้ทนายความที่ปรึกษาจัดทำและลงนามรายงานการประชุมได้">The vote report and the recording support the minutes. Minutes prepared and signed by licensed legal advisors are optional.</span></li>
       </ol>
     </div>
 
     <div class="shots shots--dmeets uc-demo" data-tabs="horizontal" data-uc="council">
       <div class="shots__head">
-        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม รายชื่อกรรมการและระเบียบวาระเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The members and the agenda are sample data.</p>
+        <!-- Try it: three things to do in the demo below. Each ticks when the demo does it (by hand or in a tour);
+             pressing one switches to its screen and rings the control to press. use-cases.js, Try it. -->
+        <div class="uc-try" data-try="council">
+          <p class="uc-try__h"><span class="uc-try__lbl"><span data-try-lbl="todo" data-th="ลองทำดู">Try it</span><span data-try-lbl="done" hidden data-th="ครบแล้ว">All done</span></span><span class="uc-try__n" aria-hidden="true"><b data-try-n>0</b>/3</span></p>
+          <span class="visually-hidden" id="try-council-how" data-th="แสดงจุดที่ต้องคลิกในเดโม">Shows where to click in the demo</span>
+          <ul class="uc-try__list">
+            <li><button class="uc-try__i" type="button" data-mission="council-admit" aria-describedby="try-council-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="ให้ทุกคนเข้าห้องประชุม">Let everyone in</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="council-open" aria-describedby="try-council-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="เปิดลงคะแนน">Open the vote</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="council-close" aria-describedby="try-council-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="ปิดโหวตแล้วรับรายงานผล">Close it and get the report</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+          </ul>
+          <a class="uc-try__next" href="#cafe" data-try-next hidden><span data-th="ต่อไป: ดูแลร้านกาแฟ">Next: run a café</span><svg class="i"><use href="#i-chevron"/></svg></a>
+        </div>
         <div class="fx-tabs" role="tablist" aria-label="Council meeting screens" data-th-al="หน้าจอการประชุมสภา">
           <button class="fx-tab" role="tab" id="ucu-t1" data-slug="lobby" aria-controls="ucu-p1" aria-selected="true" type="button" data-th="ห้องรอ">Waiting room</button>
           <button class="fx-tab" role="tab" id="ucu-t2" data-slug="vote" aria-controls="ucu-p2" aria-selected="false" tabindex="-1" type="button" data-th="ลงมติ">Vote</button>
@@ -303,11 +324,11 @@
                 </ul>
               </div>
               <aside class="mr-side" data-room-side aria-labelledby="ucu-side-h2">
-                <div class="mr-side__head"><h5 id="ucu-side-h2" data-side-title></h5><button class="mr-x" type="button" data-side-close aria-label="Close the panel" data-th-al="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></button></div>
+                <div class="mr-side__head"><h5 id="ucu-side-h2" data-side-title></h5><button class="mr-again" type="button" data-vote-again hidden><svg class="i"><use href="#i-refresh"/></svg><span data-vote-again-t></span></button><button class="mr-x" type="button" data-side-close aria-label="Close the panel" data-th-al="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></button></div>
                 <div class="mr-side__body" data-side-panel="polls">
                   <div class="mr-poll" data-ballot>
                     <p class="mr-poll__state" data-vote-state></p>
-                    <p class="mr-poll__q" data-th="วาระ 4.2: อนุมัติหลักสูตรวิศวกรรมศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2570) หรือไม่">Item 4.2: approve the revised Bachelor of Engineering curriculum (2570)?</p>
+                    <p class="mr-poll__q" data-th="วาระ 4.2: อนุมัติ<wbr><span class='nowrap'>หลักสูตรวิศวกรรมศาสตรบัณฑิต</span> <span class='nowrap'>(หลักสูตรปรับปรุง พ.ศ. 2570)</span> หรือไม่">Item 4.2: approve the revised Bachelor of Engineering curriculum (2570)?</p>
                     <ul class="mr-poll__opts" data-vote-opts></ul>
                     <button class="dm-btn dm-btn--primary dm-btn--block" type="button" data-vote-go></button>
                     <div class="mr-report" data-vote-report hidden>
@@ -368,11 +389,12 @@
     <div class="uc__head">
       <div class="uc__intro">
         <p class="uc__app"><img src="assets/img/dtime-logo.png" alt="" width="28" height="28">DTime</p>
-        <h2 class="h-2" data-th="การบริหารร้านกาแฟ">Running a café</h2>
-        <p class="lead" data-th="เจ้าของร้านกาแฟเล็กๆ ดูว่าใครเข้ากะเช้าแล้วบ้าง อนุมัติวันหยุด และออกใบแจ้งหนี้ให้ลูกค้าธุรกิจของร้าน ทั้งบริการกาแฟสำนักงาน เมล็ดกาแฟส่ง และงานจัดเลี้ยง">The owner of a small café sees who has checked in for the morning shift, approves a day off, and bills the café's business customers: an office coffee service, wholesale beans and catering.</p>
+        <h2 class="h-2" data-th="ดูแลร้านกาแฟ">Run a café</h2>
+        <p class="lead" data-th="<span class='nowrap'>เจ้าของร้านดูว่าใครเข้ากะเช้าแล้ว</span> <span class='nowrap'>อนุมัติวันลา</span> <span class='nowrap'>และออกใบแจ้งหนี้</span> <span class='nowrap'>ให้ลูกค้าธุรกิจของร้าน</span>">The owner sees who's in for the morning shift, approves a day off and bills the café's business customers.</p>
+        <p class="uc__note" data-th="ข้อมูลตัวอย่าง คลิกได้ทุกจุด">Sample data. Click anything.</p>
         <div class="uc-acts">
-          <button class="uc-act uc-present-only" type="button" data-present="cafe"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอส่วนนี้">Present this part</span></button>
-          <button class="uc-act" type="button" data-print="cafe"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารสรุป 1 หน้า">Print a one-page handout</span></button>
+          <button class="uc-act uc-present-only" type="button" data-present="cafe"><svg class="i"><use href="#i-present"/></svg><span data-th="นำเสนอ">Present</span></button>
+          <button class="uc-act" type="button" data-print="cafe"><svg class="i"><use href="#i-print"/></svg><span data-th="พิมพ์เอกสารแจก">Print handout</span></button>
         </div>
       </div>
       <ol class="uc-steps">
@@ -385,7 +407,18 @@
 
     <div class="shots uc-demo" data-tabs="horizontal" data-uc="cafe">
       <div class="shots__head">
-        <p class="shots__hint" data-th="เดโมนี้ลองใช้ได้จริง คลิกได้ทุกส่วน หรือกด “ดูการสาธิต” ให้เมาส์พาชม ร้าน พนักงาน ลูกค้า และยอดเงินเป็นข้อมูลตัวอย่าง">A working demo: click anything, or press “Watch the tour”. The café, staff, customers and amounts are sample data.</p>
+        <!-- Try it: three things to do in the demo below. Each ticks when the demo does it (by hand or in a tour);
+             pressing one switches to its screen and rings the control to press. use-cases.js, Try it. -->
+        <div class="uc-try" data-try="cafe">
+          <p class="uc-try__h"><span class="uc-try__lbl"><span data-try-lbl="todo" data-th="ลองทำดู">Try it</span><span data-try-lbl="done" hidden data-th="ครบแล้ว">All done</span></span><span class="uc-try__n" aria-hidden="true"><b data-try-n>0</b>/3</span></p>
+          <span class="visually-hidden" id="try-cafe-how" data-th="แสดงจุดที่ต้องคลิกในเดโม">Shows where to click in the demo</span>
+          <ul class="uc-try__list">
+            <li><button class="uc-try__i" type="button" data-mission="cafe-approve" aria-describedby="try-cafe-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="อนุมัติวันลา">Approve a day off</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="cafe-pay" aria-describedby="try-cafe-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="บันทึกการรับชำระ">Record a payment</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+            <li><button class="uc-try__i" type="button" data-mission="cafe-bill" aria-describedby="try-cafe-how"><span class="uc-try__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span class="uc-try__t" data-th="ออกใบแจ้งหนี้">Bill a customer</span><span class="visually-hidden" data-try-done hidden data-th="(ทำแล้ว)">(done)</span><svg class="i uc-try__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button></li>
+          </ul>
+          <a class="uc-try__next" href="contact.html?subject=demo" data-try-next hidden><span data-th="ขอนัดสาธิตกับทีมของคุณ">Request a demo for your team</span><svg class="i"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
         <div class="fx-tabs" role="tablist" aria-label="Café screens" data-th-al="หน้าจอร้านกาแฟ">
           <button class="fx-tab" role="tab" id="ucf-t1" data-slug="today" aria-controls="ucf-p1" aria-selected="true" type="button" data-th="วันนี้">Today</button>
           <button class="fx-tab" role="tab" id="ucf-t2" data-slug="invoices" aria-controls="ucf-p2" aria-selected="false" tabindex="-1" type="button" data-th="ใบแจ้งหนี้">Invoices</button>
@@ -397,7 +430,7 @@
         <div class="shots__view shots__view--app">
           <div class="app dt">
             <nav class="dt__side" aria-label="DTime menu" data-th-al="เมนู DTime">
-              <span class="dt__logo" aria-hidden="true">D</span>
+              <img class="dt__logo" src="assets/img/dtime-logo.png" alt="" width="34" height="34">
               <button class="dt__nav" type="button" data-goto="ucf-t1" aria-label="Today" data-th-al="วันนี้"><svg class="i"><use href="#i-grid"/></svg></button>
               <button class="dt__nav" type="button" data-goto="ucf-t2" aria-label="Invoices" data-th-al="ใบแจ้งหนี้"><svg class="i"><use href="#i-file"/></svg></button>
               <button class="dt__nav" type="button" data-goto="ucf-t3" aria-label="Receipts" data-th-al="ใบเสร็จรับเงิน"><svg class="i"><use href="#i-receipt"/></svg></button>
@@ -415,7 +448,7 @@
               <div class="shots__panel dt__panel" role="tabpanel" id="ucf-p1" aria-labelledby="ucf-t1">
                 <div class="dt__head">
                   <div>
-                    <h4 class="dt__h"><span data-greet>Hello</span>, <span class="dt__accent" data-th="มะลิ">Mali</span></h4>
+                    <h4 class="dt__h"><span data-greet>Hello</span><span data-th="">,</span> <span class="dt__accent" data-th="มะลิ">Mali</span></h4>
                     <p class="dt__sub" data-date="long"></p>
                   </div>
                 </div>
@@ -542,14 +575,14 @@
 </section>
 
 <section class="cta-band">
-  <div class="timegrid" aria-hidden="true"></div>
   <div class="container cta-band__inner">
     <div>
-      <h2 class="h-2" data-th="อยากลองกับทีมของคุณเอง?">Want to try this with your own team?</h2>
-      <p data-th="นัดเดโมกับเรา แล้วเราจะตั้งค่าให้เหมาะกับคลาสเรียน การประชุม หรือร้านของคุณ">Book a demo and we'll set it up around your classes, your meetings or your shop.</p>
+      <h2 class="h-2" data-th="<span class='nowrap'>ดู DTime และ Dmeets</span> <span class='nowrap'>กับทีมของคุณเอง</span>">See DTime and Dmeets with your own team</h2>
+      <p data-th="<span class='nowrap'>เมื่อขอนัดสาธิต</span> <span class='nowrap'>บอกเราได้เลยว่า</span><wbr><span class='nowrap'>ทีมของคุณสอน</span> <span class='nowrap'>ประชุม</span> <span class='nowrap'>หรือจัดกะงานอย่างไร</span>">Tell us about your classes, meetings or shifts when you request a demo.</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--light btn--lg" href="contact.html?subject=demo" data-th="นัดหมายเดโม">Schedule a demo</a>
+      <a class="btn btn--light btn--lg" href="contact.html?subject=demo" data-th="ขอนัดสาธิต">Request a demo</a>
+      <a class="btn btn--outline-light btn--lg" href="products.html" data-th="ดูผลิตภัณฑ์">See the products</a>
     </div>
   </div>
 </section>
@@ -579,7 +612,7 @@
     <div class="uc-share__row">
       <label class="visually-hidden" for="uc-share-url" data-th="ลิงก์">Link</label>
       <input class="uc-share__url" id="uc-share-url" type="text" readonly data-share-url>
-      <button class="btn btn--primary btn--sm" type="button" data-share-copy><svg class="i"><use href="#i-link"/></svg><span data-share-copy-t></span></button>
+      <button class="btn btn--primary btn--sm" type="button" data-share-copy><span class="ico-swap" aria-hidden="true"><svg class="i"><use href="#i-link"/></svg><svg class="i ico-tick" viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span data-share-copy-t></span></button>
     </div>
     <p class="uc-share__local" data-share-local hidden data-th="นี่คือหน้าตัวอย่างในเครื่องนี้ อุปกรณ์อื่นจึงยังเปิดลิงก์ไม่ได้ ลิงก์และคิวอาร์โค้ดจะใช้ได้เมื่อหน้านี้ออนไลน์แล้ว">This is a local preview, so other devices can't open the link yet. The link and the QR code work once the page is online.</p>
     <div class="uc-share__foot">

@@ -45,12 +45,12 @@
       shareOn: "You're sharing your screen.", shareOff: 'You stopped sharing your screen.',
       toastLeave: 'In Dmeets, this is where you leave the meeting. The demo stays open.',
       pollDraft: 'Draft, not sent yet', pollLive: (n, t) => `Live: ${n} of ${t} answered`, pollEnded: (n, t) => `Ended: ${n} of ${t} answered`,
-      pollSend: 'Send poll', pollEnd: 'End poll', again: 'Run it again',
+      pollSend: 'Send poll', pollEnd: 'End poll', again: 'Run it again', voteAgain: 'Vote again',
       toastPollSent: (n) => `Poll sent to ${n} students.`, toastPollEnded: (p, a) => `Poll ended. ${p}% chose ${a}.`,
       you: 'You', hostYou: 'Host (you)', handAt: (t) => `Hand up at ${t}`, andMore: (n) => `and ${n} more`,
       admit: 'Admit', admitFor: (n) => `Admit ${n}`, waitingFor: (m) => `Waiting ${m} min`, noneWaiting: 'No one is waiting.',
       toastAdmitted: (n) => `${n} joined the meeting.`, toastAdmittedAll: (n, t) => `Admitted ${n}. ${t} members are in the meeting.`,
-      voteDraft: 'Not open yet', voteLive: (n, t) => `Voting: ${n} of ${t} have voted`, voteEnded: (n, t) => `Closed: ${n} of ${t} voted`,
+      voteDraft: 'Not open yet', voteLive: (n, t) => `Voting: ${n} of ${t} have voted`, voteEnded: 'Vote closed', voteCast: (n, t) => `${n} of ${t} voted`, // the count shows on the closed chip's hover, and in the report below
       voteOpen: 'Open the vote', voteClose: 'Close the vote', vFor: 'For', vAgainst: 'Against', vAbstain: 'Abstain',
       toastVoteOpen: 'Vote open. Members vote from their own screens.',
       toastVoteDone: (a, b, c) => `Item 4.2 approved: ${a} for, ${b} against, ${c} abstaining.`,
@@ -98,12 +98,12 @@
       shareOn: 'กำลังแชร์หน้าจอ', shareOff: 'หยุดแชร์หน้าจอแล้ว',
       toastLeave: 'ใน Dmeets ปุ่มนี้ใช้ออกจากการประชุม เดโมนี้จะยังเปิดไว้',
       pollDraft: 'ฉบับร่าง ยังไม่ได้ส่ง', pollLive: (n, t) => `เปิดอยู่ ตอบแล้ว ${n} จาก ${t} คน`, pollEnded: (n, t) => `ปิดแล้ว ตอบ ${n} จาก ${t} คน`,
-      pollSend: 'ส่งโพล', pollEnd: 'ปิดโพล', again: 'เริ่มใหม่',
+      pollSend: 'ส่งโพล', pollEnd: 'ปิดโพล', again: 'เริ่มใหม่', voteAgain: 'ลงคะแนนใหม่',
       toastPollSent: (n) => `ส่งโพลถึงนักศึกษา ${n} คนแล้ว`, toastPollEnded: (p, a) => `ปิดโพลแล้ว ${p}% เลือก${a}`,
       you: 'คุณ', hostYou: 'เจ้าภาพ (คุณ)', handAt: (t) => `ยกมือเมื่อ ${t}`, andMore: (n) => `และอีก ${n} คน`,
       admit: 'อนุญาต', admitFor: (n) => `อนุญาตให้ ${n} เข้าร่วม`, waitingFor: (m) => `รอ ${m} นาที`, noneWaiting: 'ไม่มีผู้รอเข้าร่วม',
       toastAdmitted: (n) => `${n} เข้าร่วมการประชุมแล้ว`, toastAdmittedAll: (n, t) => `อนุญาตแล้ว ${n} คน มีกรรมการในห้องประชุม ${t} คน`,
-      voteDraft: 'ยังไม่เปิดลงคะแนน', voteLive: (n, t) => `กำลังลงคะแนน ลงแล้ว ${n} จาก ${t} คน`, voteEnded: (n, t) => `ปิดการลงคะแนนแล้ว ลงคะแนน ${n} จาก ${t} คน`,
+      voteDraft: 'ยังไม่เปิดลงคะแนน', voteLive: (n, t) => `กำลังลงคะแนน ลง\u2060แล้ว\u00a0${n}\u00a0จาก\u00a0${t}\u00a0คน`, voteEnded: 'ปิดการลงคะแนนแล้ว', voteCast: (n, t) => `ลง\u2060คะแนน\u00a0${n}\u00a0จาก\u00a0${t}\u00a0คน`,
       voteOpen: 'เปิดลงคะแนน', voteClose: 'ปิดการลงคะแนน', vFor: 'เห็นชอบ', vAgainst: 'ไม่เห็นชอบ', vAbstain: 'งดออกเสียง',
       toastVoteOpen: 'เปิดลงคะแนนแล้ว กรรมการลงคะแนนจากหน้าจอของตนเอง',
       toastVoteDone: (a, b, c) => `วาระ 4.2 ที่ประชุมมีมติอนุมัติ เห็นชอบ ${a} ไม่เห็นชอบ ${b} งดออกเสียง ${c}`,
@@ -144,6 +144,16 @@
   };
   const s = (k, ...a) => { const v = STR[lang()][k]; return typeof v === 'function' ? v(...a) : v; };
   const icon = (id) => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  // In-place changes (site.js): words that swap, numbers that come up, a copy icon that turns
+  // into a check. Without site.js they simply change.
+  /* A demo reports each "Try it" thing as it happens, whoever does it: a visitor or a tour. */
+  const tried = (key) => document.dispatchEvent(new CustomEvent('uc:tried', { detail: key }));
+  const M = () => window.DCMMotion || {
+    swapText: (el, text) => { if (el) el.textContent = text; },
+    num: (el, v) => { if (el) el.textContent = v; },
+    done: () => {},
+    copyIcon: () => icon('clipboard'),
+  };
 
   /* Counts that climb to their final values, then call done. Reduced motion jumps straight there. */
   function climb(final, ms, onStep, done) {
@@ -254,7 +264,7 @@
         return `<li class="dm-meet" data-id="${m.id}">
           <span class="dm-date" aria-hidden="true"><small>${fmt(m.day, { month: 'short' })}</small><b>${m.day.getUTCDate()}</b></span>
           <div class="dm-meet__body"><b>${esc(name)}</b><span class="dm-meet__meta">${fmt(m.day, { weekday: 'long', day: 'numeric', month: 'long' })}, ${m.time}</span><span class="dm-ready">${s('ready')}</span><div class="dm-tags">${tags}</div></div>
-          <div class="dm-meet__act"><button class="dm-btn dm-btn--line dm-btn--sm" type="button" data-meet="copy" aria-label="${esc(s('copyFor', name))}">${icon('clipboard')}${s('copyLink')}</button><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-meet="start" aria-label="${esc(s('startFor', name))}">${s('start')}</button></div>
+          <div class="dm-meet__act"><button class="dm-btn dm-btn--line dm-btn--sm" type="button" data-meet="copy" aria-label="${esc(s('copyFor', name))}">${M().copyIcon()}${s('copyLink')}</button><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-meet="start" aria-label="${esc(s('startFor', name))}">${s('start')}</button></div>
         </li>`;
       }).join('');
     };
@@ -262,10 +272,11 @@
       const b = e.target.closest('[data-meet]');
       if (!b) return;
       const m = MEETS.find((x) => x.id === b.closest('li').dataset.id);
-      if (b.dataset.meet === 'copy') { toast(s('toastLink')); return; }
+      if (b.dataset.meet === 'copy') { M().done(b); toast(s('toastLink')); return; }
       if (!m.live) { toast(s('toastNotYet', fmt(m.day, { weekday: 'long', day: 'numeric', month: 'long' }))); return; }
       $('#ucc-t2').click();
       toast(s('toastStarted'));
+      tried('class-start');
     });
 
     /* In class: chat, poll, participants */
@@ -325,12 +336,14 @@
       renderPoll();
       const total = FINAL.reduce((a, b) => a + b, 0);
       toast(s('toastPollEnded', Math.round((FINAL[0] / total) * 100), L(OPTS[0]).toLowerCase()));
+      tried('class-answer');
     };
     pollGo.addEventListener('click', () => {
       if (poll.state === 'draft') {
         poll.state = 'live';
         renderPoll();
         toast(s('toastPollSent', STUDENTS));
+        tried('class-poll');
         poll.stop = climb(FINAL, 2600, (n) => { poll.n = n; renderPoll(); }, () => {});
       } else if (poll.state === 'live') {
         endPoll();
@@ -385,31 +398,32 @@
      ====================================================================== */
   const MEMBER = { en: 'Council member', th: 'กรรมการสภามหาวิทยาลัย' };
   const COUNCIL = [
-    { ini: 'AS', n: { en: 'Dr. Arunee S.', th: 'ดร.อรุณี ส.' }, role: { en: 'Council secretary (you)', th: 'เลขานุการสภามหาวิทยาลัย (คุณ)' }, you: true },
-    { ini: 'SW', n: { en: 'Prof. Dr. Somsak W.', th: 'ศ.ดร.สมศักดิ์ ว.' }, role: { en: 'Council chair', th: 'นายกสภามหาวิทยาลัย' }, talk: true },
-    { ini: 'PK', n: { en: 'Assoc. Prof. Dr. Pranee K.', th: 'รศ.ดร.ปราณี ก.' }, role: { en: 'University president', th: 'อธิการบดี' } },
-    { ini: 'WT', n: { en: 'Prof. Dr. Wichai T.', th: 'ศ.ดร.วิชัย ต.' } },
-    { ini: 'NS', n: { en: 'Dr. Nattapong S.', th: 'ดร.ณัฐพงศ์ ส.' } },
-    { ini: 'MC', n: { en: 'Assoc. Prof. Malee C.', th: 'รศ.มาลี จ.' } },
-    { ini: 'PS', n: { en: 'Mr. Prasert S.', th: 'นายประเสริฐ ส.' } },
-    { ini: 'SL', n: { en: 'Ms. Siriporn L.', th: 'นางสาวศิริพร ล.' } },
-    { ini: 'KM', n: { en: 'Asst. Prof. Dr. Kittipong M.', th: 'ผศ.ดร.กิตติพงษ์ ม.' } },
-    { ini: 'CP', n: { en: 'Dr. Chalida P.', th: 'ดร.ชลิดา พ.' } },
-    { ini: 'AB', n: { en: 'Mr. Anan B.', th: 'นายอนันต์ บ.' } },
-    { ini: 'RJ', n: { en: 'Prof. Dr. Rattana J.', th: 'ศ.ดร.รัตนา จ.' } },
-    { ini: 'SR', n: { en: 'Dr. Sompong R.', th: 'ดร.สมพงษ์ ร.' } },
-    { ini: 'PW', n: { en: 'Ms. Pimchanok W.', th: 'นางสาวพิมพ์ชนก ว.' } },
-    { ini: 'TN', n: { en: 'Assoc. Prof. Dr. Thanakorn N.', th: 'รศ.ดร.ธนากร น.' } },
-    { ini: 'SD', n: { en: 'Mr. Surachai D.', th: 'นายสุรชัย ด.' } },
+    { ini: 'AS', av: '', n: { en: 'Dr. Arunee S.', th: 'ดร.อรุณี ส.' }, role: { en: 'Council secretary (you)', th: 'เลขานุการสภามหาวิทยาลัย (คุณ)' }, you: true },
+    { ini: 'SW', av: 'b', n: { en: 'Prof. Dr. Somsak W.', th: 'ศ.ดร.สมศักดิ์ ว.' }, role: { en: 'Council chair', th: 'นายกสภามหาวิทยาลัย' }, talk: true },
+    { ini: 'PK', av: 'c', n: { en: 'Assoc. Prof. Dr. Pranee K.', th: 'รศ.ดร.ปราณี ก.' }, role: { en: 'University president', th: 'อธิการบดี' } },
+    { ini: 'WT', av: 'd', n: { en: 'Prof. Dr. Wichai T.', th: 'ศ.ดร.วิชัย ต.' } },
+    { ini: 'NS', av: '', n: { en: 'Dr. Nattapong S.', th: 'ดร.ณัฐพงศ์ ส.' } },
+    { ini: 'MC', av: 'b', n: { en: 'Assoc. Prof. Malee C.', th: 'รศ.มาลี จ.' } },
+    { ini: 'PS', av: 'c', n: { en: 'Mr. Prasert S.', th: 'นายประเสริฐ ส.' } },
+    { ini: 'SL', av: 'd', n: { en: 'Ms. Siriporn L.', th: 'นางสาวศิริพร ล.' } },
+    { ini: 'KM', av: '', n: { en: 'Asst. Prof. Dr. Kittipong M.', th: 'ผศ.ดร.กิตติพงษ์ ม.' } },
+    { ini: 'CP', av: 'b', n: { en: 'Dr. Chalida P.', th: 'ดร.ชลิดา พ.' } },
+    { ini: 'AB', av: 'c', n: { en: 'Mr. Anan B.', th: 'นายอนันต์ บ.' } },
+    { ini: 'RJ', av: 'd', n: { en: 'Prof. Dr. Rattana J.', th: 'ศ.ดร.รัตนา จ.' } },
+    { ini: 'SR', av: '', n: { en: 'Dr. Sompong R.', th: 'ดร.สมพงษ์ ร.' } },
+    { ini: 'PW', av: 'b', n: { en: 'Ms. Pimchanok W.', th: 'นางสาวพิมพ์ชนก ว.' } },
+    { ini: 'TN', av: 'c', n: { en: 'Assoc. Prof. Dr. Thanakorn N.', th: 'รศ.ดร.ธนากร น.' } },
+    { ini: 'SD', av: 'd', n: { en: 'Mr. Surachai D.', th: 'นายสุรชัย ด.' } },
   ];
   const WAITING = [
-    { ini: 'TR', n: { en: 'Mr. Thawatchai R.', th: 'นายธวัชชัย ร.' }, m: 4 },
-    { ini: 'WP', n: { en: 'Dr. Wilai P.', th: 'ดร.วิไล ป.' }, m: 3 },
-    { ini: 'CN', n: { en: 'Prof. Dr. Chaiwat N.', th: 'ศ.ดร.ชัยวัฒน์ น.' }, m: 2 },
-    { ini: 'KT', n: { en: 'Ms. Kanokwan T.', th: 'นางสาวกนกวรรณ ท.' }, m: 1 },
+    { av: 'd', ini: 'TR', n: { en: 'Mr. Thawatchai R.', th: 'นายธวัชชัย ร.' }, m: 4 },
+    { av: 'd', ini: 'WP', n: { en: 'Dr. Wilai P.', th: 'ดร.วิไล ป.' }, m: 3 },
+    { av: 'd', ini: 'CN', n: { en: 'Prof. Dr. Chaiwat N.', th: 'ศ.ดร.ชัยวัฒน์ น.' }, m: 2 },
+    { av: 'd', ini: 'KT', n: { en: 'Ms. Kanokwan T.', th: 'นางสาวกนกวรรณ ท.' }, m: 1 },
   ];
-  const AV = ['', 'b', 'c', 'd'];
-  const tile = (p, i) => `<li class="${p.you ? 'is-you' : p.talk ? 'is-talk' : ''}"><i class="avatar${AV[i % 4] ? ` avatar--${AV[i % 4]}` : ''}" aria-hidden="true">${p.ini}</i><span>${esc(L(p.n))}${p.you ? ` (${s('you').toLowerCase()})` : ''}</span></li>`;
+  /* Each person keeps one avatar tone (p.av) wherever they appear: waiting, in the list, on a tile */
+  const av = (p) => `avatar${p.av ? ` avatar--${p.av}` : ''}`;
+  const tile = (p) => `<li class="${p.you ? 'is-you' : p.talk ? 'is-talk' : ''}"><i class="${av(p)}" aria-hidden="true">${p.ini}</i><span>${esc(L(p.n))}${p.you ? ` (${s('you').toLowerCase()})` : ''}</span></li>`;
 
   function initLobby(box, toast) {
     const panel = $('#ucu-p1', box);
@@ -421,17 +435,17 @@
     let inRoom, waiting, fresh;
 
     const render = () => {
-      $('[data-lobby-wait-n]', panel).textContent = waiting.length;
-      $('[data-lobby-in-n]', panel).textContent = inRoom.length;
-      $('[data-room-count]', panel).textContent = inRoom.length;
+      M().num($('[data-lobby-wait-n]', panel), waiting.length);
+      M().num($('[data-lobby-in-n]', panel), inRoom.length);
+      M().num($('[data-room-count]', panel), inRoom.length);
       const badge = $('[data-wait-badge]', panel);
-      badge.textContent = waiting.length;
+      M().num(badge, waiting.length);
       badge.hidden = !waiting.length;
       allBtn.hidden = !waiting.length;
       waitList.innerHTML = waiting.length
-        ? waiting.map((p) => `<li data-id="${esc(p.n.en)}"><i class="avatar avatar--d" aria-hidden="true">${p.ini}</i><span class="mr-people__n"><b>${esc(L(p.n))}</b><small>${s('waitingFor', p.m)}</small></span><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-admit aria-label="${esc(s('admitFor', L(p.n)))}">${s('admit')}</button></li>`).join('')
+        ? waiting.map((p) => `<li data-id="${esc(p.n.en)}"><i class="${av(p)}" aria-hidden="true">${p.ini}</i><span class="mr-people__n"><b>${esc(L(p.n))}</b><small>${s('waitingFor', p.m)}</small></span><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-admit aria-label="${esc(s('admitFor', L(p.n)))}">${s('admit')}</button></li>`).join('')
         : `<li class="mr-people__more">${s('noneWaiting')}</li>`;
-      inList.innerHTML = inRoom.map((p, i) => `<li${fresh.has(p) ? ' class="is-new"' : ''}><i class="avatar${AV[i % 4] ? ` avatar--${AV[i % 4]}` : ''}" aria-hidden="true">${p.ini}</i><span class="mr-people__n"><b>${esc(L(p.n))}</b><small>${esc(L(p.role || MEMBER))}</small></span></li>`).join('');
+      inList.innerHTML = inRoom.map((p) => `<li${fresh.has(p) ? ' class="is-new"' : ''}><i class="${av(p)}" aria-hidden="true">${p.ini}</i><span class="mr-people__n"><b>${esc(L(p.n))}</b><small>${esc(L(p.role || MEMBER))}</small></span></li>`).join('');
       const shown = inRoom.slice(0, phone.matches ? 5 : 11);
       $('[data-lobby-tiles]', panel).innerHTML = shown.map(tile).join('') + (inRoom.length > shown.length ? `<li class="mr-tiles__more"><b>+${inRoom.length - shown.length}</b></li>` : '');
       fresh = new Set();
@@ -441,6 +455,7 @@
       render();
       if (people.length === 1) toast(s('toastAdmitted', L(people[0].n)));
       else toast(s('toastAdmittedAll', people.length, inRoom.length));
+      if (!waiting.length) tried('council-admit');
       if (people.length === 1) {
         const next = $('[data-admit]', waitList) || allBtn;
         if (!next.hidden) next.focus({ preventScroll: true });
@@ -473,16 +488,38 @@
     const go = $('[data-vote-go]', panel);
     const report = $('[data-vote-report]', panel);
     const stamp = $('[data-vote-stamp]', panel);
+    // Once the vote is closed the report is the payoff, so it gets the panel: the three result
+    // rows fold into one line with a split bar, and "Vote again" moves up into the panel's header
+    // as a small text button. The report then sits whole above the panel's bottom fade.
+    const again = $('[data-vote-again]', panel);
+    const againT = $('[data-vote-again-t]', panel);
 
+    let drawn = ''; // the state and language the option rows were drawn for
     const render = () => {
       const total = v.n.reduce((a, b) => a + b, 0);
       st.dataset.state = v.state;
+      st.parentElement.dataset.state = v.state; // site.css: a narrow panel drops the question once closed
       st.textContent = v.state === 'draft' ? s('voteDraft') : s(v.state === 'live' ? 'voteLive' : 'voteEnded', total, MEMBERS);
-      opts.innerHTML = OPTS.map((k, i) => {
-        const pct = total ? Math.round((v.n[i] / total) * 100) : 0;
-        return `<li class="mr-opt mr-opt--${k}${v.state === 'ended' && i === 0 ? ' is-right' : ''}"><span class="mr-opt__t">${s(k)}</span>${v.state === 'draft' ? '' : `<span class="mr-opt__n">${v.n[i]}</span><i class="mr-opt__bar" style="--p:${pct}%"></i>`}</li>`;
-      }).join('');
-      go.textContent = s(v.state === 'draft' ? 'voteOpen' : v.state === 'live' ? 'voteClose' : 'again');
+      if (v.state === 'ended') st.title = s('voteCast', total, MEMBERS); else st.removeAttribute('title');
+      const pctOf = (i) => (total ? Math.round((v.n[i] / total) * 100) : 0);
+      if (drawn !== `${v.state}|${lang()}`) {
+        drawn = `${v.state}|${lang()}`;
+        opts.innerHTML = v.state === 'ended'
+          ? `<li class="mr-sum"><span class="mr-sum__bar" aria-hidden="true">${OPTS.map((k, i) => `<i class="mr-sum__${k}" style="--p:${pctOf(i)}%"></i>`).join('')}</span><span class="mr-sum__t">${OPTS.map((k, i) => `<span class="mr-sum__${k}"><span class="nowrap">${s(k)} <b class="num">${v.n[i]}</b></span></span>`).join(' ')}</span></li>`
+          : OPTS.map((k, i) => `<li class="mr-opt mr-opt--${k}"><span class="mr-opt__t">${s(k)}</span>${v.state === 'draft' ? '' : `<span class="mr-opt__n num">${v.n[i]}</span><i class="mr-opt__bar" style="--p:${pctOf(i)}%"></i>`}</li>`).join('');
+      } else if (v.state === 'live') {
+        // While the votes come in, the rows stay and each count comes up as it changes.
+        $$('.mr-opt', opts).forEach((li, i) => {
+          M().num($('.mr-opt__n', li), v.n[i]);
+          $('.mr-opt__bar', li).style.setProperty('--p', `${pctOf(i)}%`);
+        });
+      }
+      // Focus stays with the control that replaces the one just pressed.
+      const had = document.activeElement === go ? go : document.activeElement === again ? again : null;
+      go.hidden = v.state === 'ended';
+      go.textContent = s(v.state === 'draft' ? 'voteOpen' : 'voteClose');
+      if (again) { again.hidden = v.state !== 'ended'; againT.textContent = s('voteAgain'); }
+      if (had && had.hidden) (had === go ? again : go)?.focus({ preventScroll: true });
       report.hidden = v.state !== 'ended';
       stamp.hidden = v.state !== 'ended';
       if (v.state === 'ended') {
@@ -502,6 +539,7 @@
         v.state = 'live';
         render();
         toast(s('toastVoteOpen'));
+        tried('council-open');
         v.stop = climb(FINAL, 2800, (n) => { v.n = n; render(); }, () => {});
       } else if (v.state === 'live') {
         v.stop();
@@ -510,6 +548,7 @@
         v.closed = hm(13 * 60 + 30 + rm.minutes());
         render();
         toast(s('toastVoteDone', ...FINAL));
+        tried('council-close');
       } else {
         v.stop();
         v.state = 'draft';
@@ -517,6 +556,7 @@
         render();
       }
     });
+    if (again) again.addEventListener('click', () => { v.stop(); v.state = 'draft'; v.n = [0, 0, 0]; render(); });
 
     const reset = () => { rm.reset(); v.stop(); v.state = 'draft'; v.n = [0, 0, 0]; render(); };
     reset();
@@ -631,6 +671,7 @@
       renderReqs();
       renderStats();
       toast(s(r.status === 'approved' ? 'toastApproved' : 'toastRejected', L(r.n)));
+      if (r.status === 'approved') tried('cafe-approve');
       const next = $('[data-req="ok"]', reqsEl);
       if (next && document.activeElement === document.body) next.focus({ preventScroll: true });
     });
@@ -824,6 +865,7 @@
       }
       const no = Math.max(...rcs.map((r) => r.no)) + 1;
       rcs.unshift({ no, inv: paying.no, c: paying.c, date: fromISO(payDate.value), method: payMethod.value, amount: amt, status: 'submitted' });
+      tried('cafe-pay');
       paying.paid = round2(paying.paid + amt);
       paying.rcs.push(no);
       freshInv = paying.no;
@@ -894,6 +936,7 @@
       const text = newItem.value.trim();
       const x = { no, c: newCust.value, item: { en: text, th: text }, issued: T, due: add(T, Number(newDue.value)), total: sums().total, paid: 0, rcs: [] };
       invs.unshift(x);
+      tried('cafe-bill');
       invFilter = 'all';
       freshInv = no;
       newDlg.close();
@@ -945,7 +988,7 @@
       { sel: '[data-side-open="chat"]', act: 'click', say: { en: 'Questions come in through the chat.', th: 'คำถามของนักศึกษาเข้ามาทางแชต' } },
       { sel: '[data-chat-input]', act: 'type', text: { en: 'Yes, the slides and the recording go up after class.', th: 'ได้ค่ะ สไลด์และวิดีโอบันทึกจะขึ้นหลังจบคลาสนะคะ' }, say: { en: 'Answer without stopping the lesson.', th: 'ตอบได้โดยไม่ต้องหยุดสอน' } },
       { sel: '[data-chat-send]', act: 'click', say: { en: 'Send it to everyone.', th: 'ส่งถึงทุกคน' } },
-      { sel: '[data-side-open="polls"]', act: 'click', say: { en: 'Check understanding with a quick poll.', th: 'เช็กความเข้าใจด้วยโพลสั้นๆ' } },
+      { sel: '[data-side-open="polls"]', act: 'click', say: { en: 'Check understanding with a quick poll.', th: 'เช็คความเข้าใจด้วยโพลสั้นๆ' } },
       { sel: '[data-poll-go]', act: 'click', say: { en: 'Send it to the whole class and watch the answers come in.', th: 'ส่งให้ทั้งห้อง แล้วดูคำตอบเข้ามาแบบสด' }, after: 3000 },
       { sel: '[data-poll-go]', act: 'click', say: { en: 'End it when the answers are in. The answer appears on your slide.', th: 'ปิดโพลเมื่อคำตอบเข้ามาครบ แล้วเฉลยจะขึ้นบนสไลด์' }, after: 1200 },
       { sel: '[data-side-open="people"]', act: 'click', say: { en: 'See who has a hand up, in the order they raised it.', th: 'ดูว่าใครยกมืออยู่ เรียงตามลำดับที่ยก' } },
@@ -1427,6 +1470,7 @@
     const qr = $('[data-share-qr]', dlg);
     const input = $('[data-share-url]', dlg);
     const copyT = $('[data-share-copy-t]', dlg);
+    const copyB = $('[data-share-copy]', dlg);
     let box = null;
     let url = '';
     let timer;
@@ -1437,7 +1481,9 @@
       $('[data-share-what]', dlg).textContent = s('shareWhat', name);
       qr.innerHTML = window.DCMQR.svg(url, s('qrFor', name));
       input.value = url;
-      copyT.textContent = s('shareCopy');
+      clearTimeout(timer);
+      copyB.classList.remove('is-done');
+      M().swapText(copyT, s('shareCopy'), { instant: true });
       $('[data-share-local]', dlg).hidden = !isLocal();
     };
     demos.forEach((d) => {
@@ -1455,16 +1501,19 @@
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { box = null; clearTimeout(timer); });
     input.addEventListener('focus', () => input.select());
-    $('[data-share-copy]', dlg).addEventListener('click', async () => {
+    copyB.addEventListener('click', async () => {
       let ok = false;
       try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
         input.focus();
         input.select();
         try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
       }
-      copyT.textContent = s(ok ? 'shareCopied' : 'shareCopyKey');
+      // The words change in place and the button eases to their width; copied, the link icon
+      // turns into a check.
+      M().swapText(copyT, s(ok ? 'shareCopied' : 'shareCopyKey'), { box: copyB });
+      if (ok) M().done(copyB, 2400);
       clearTimeout(timer);
-      timer = setTimeout(() => { copyT.textContent = s('shareCopy'); }, 2400);
+      timer = setTimeout(() => { M().swapText(copyT, s('shareCopy'), { box: copyB }); }, 2400);
     });
     $('[data-share-save]', dlg).addEventListener('click', () => {
       if (!box) return;
@@ -1516,6 +1565,148 @@
     fill();
   }
 
+  /* ======================================================================
+     Try it: three things to do in each demo, in the row above it.
+     An item ticks when its demo reports it (see tried()); the third tick
+     turns the row to "All done", lands a small burst on the count and shows
+     the way on. Pressing an item that isn't done yet opens the screen it
+     happens on and rings the control to press. The hero's cards keep score.
+     ====================================================================== */
+  // ring: the controls to point at, first visible one wins. need: what the screen must still have for
+  // the item to be doable; a tour may have used it up (everyone admitted), and then the screen starts over.
+  const HINTS = {
+    'class-start': { ring: ['[data-class-list] > li:first-child [data-meet="start"]'] },
+    'class-poll': { ring: ['[data-poll-go]', '[data-side-open="polls"]'] },
+    'class-answer': { ring: ['[data-poll-go]', '[data-side-open="polls"]'] },
+    'council-admit': { ring: ['[data-lobby-all]', '[data-admit]', '[data-side-open="people"]'], need: '[data-admit]' },
+    'council-open': { ring: ['[data-vote-go]', '[data-vote-again]'] },
+    'council-close': { ring: ['[data-vote-go]', '[data-vote-again]'] },
+    'cafe-approve': { ring: ['[data-cafe-reqs] [data-req="ok"]'], need: '[data-cafe-reqs] [data-req="ok"]' },
+    'cafe-pay': { ring: ['[data-pay-save]', '[data-inv-table] [data-pay]'] },
+    'cafe-bill': { ring: ['[data-new-save]', '[data-inv-new]'] },
+  };
+  const BURST = ['var(--blue)', 'var(--sky)', 'var(--green)', '#e0a63a'];
+
+  function initTry(demos) {
+    const root = document.documentElement;
+    const demoOf = (el) => demos.find((d) => d.box.contains(el));
+    const shown = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // Eight dots leave the count as the last tick lands; each takes itself away when it has faded.
+    const burst = (at) => {
+      for (let i = 0; i < 8; i++) {
+        const d = document.createElement('i');
+        d.className = 'uc-burst';
+        d.style.background = BURST[i % BURST.length];
+        at.appendChild(d);
+        const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+        const r = 18 + (i % 3) * 6;
+        const gone = () => d.parentNode && d.parentNode.removeChild(d);
+        d.animate(
+          [{ transform: 'scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) scale(1)`, opacity: 0 }],
+          { duration: 520, delay: 300 + (i % 3) * 30, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+        ).finished.then(gone, gone);
+      }
+    };
+
+    const tick = (key) => {
+      const btn = $(`[data-mission="${key}"]`);
+      if (!btn || btn.classList.contains('is-done')) return;
+      const d = demoOf(btn);
+      if (d && d.tour.at() >= 0) return;
+      btn.classList.add('is-done');
+      $('[data-try-done]', btn).hidden = false;
+      const row = btn.closest('[data-try]');
+      const n = $$('.is-done', row).length;
+      M().num($('[data-try-n]', row), n);
+      const card = $(`.uc-scene[data-scene="${row.dataset.try}"]`);
+      const pip = card && $$('.uc-scene__pips i', card)[n - 1];
+      if (pip) pip.classList.add('is-on');
+      if (!reduce) {
+        $('.uc-try__box', btn).animate(
+          [{ transform: 'scale(.86)' }, { transform: 'scale(1.1)', offset: 0.6 }, { transform: 'scale(1)' }],
+          { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+        );
+      }
+      if (n < 3) return;
+      row.classList.add('is-complete');
+      $('[data-try-lbl="todo"]', row).hidden = true;
+      $('[data-try-lbl="done"]', row).hidden = false;
+      if (card) card.classList.add('is-complete');
+      const next = $('[data-try-next]', row);
+      next.hidden = false;
+      if (!reduce) {
+        burst($('.uc-try__n', row));
+        next.animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 300, delay: 380, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+      }
+    };
+    document.addEventListener('uc:tried', (e) => tick(e.detail));
+
+    // Showing where: the right screen, the control inside any list that scrolls, then a ring.
+    let ring = null;
+    let ringed = null;
+    const unring = () => {
+      if (ring) ring.cancel();
+      if (ringed) ringed.classList.remove('uc-hint-on');
+      ring = ringed = null;
+    };
+    const intoView = (el, frame) => {
+      for (let p = el.parentElement; p && p !== frame; p = p.parentElement) {
+        if (p.scrollHeight <= p.clientHeight + 1 || !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) continue;
+        const pr = p.getBoundingClientRect();
+        const er = el.getBoundingClientRect();
+        if (er.top < pr.top || er.bottom > pr.bottom) p.scrollTop += er.top - pr.top - (pr.height - er.height) / 2;
+      }
+    };
+    const point = async (btn) => {
+      if (root.classList.contains('is-presenting')) return;
+      const box = btn.closest('.uc-demo');
+      const d = demoOf(btn);
+      const h = HINTS[btn.dataset.mission];
+      if (!d || !h) return;
+      // The visitor takes over: a running tour stops, and this demo plays no more tours by itself.
+      d.tour.stop();
+      const pick = () => h.ring.map((q) => $(q, box)).find(shown);
+      const any = h.ring.map((q) => $(q, box)).find((x) => x && x.closest('[role="tabpanel"]'));
+      const panel = any && any.closest('[role="tabpanel"]');
+      const tab = panel && $(`[role="tab"][aria-controls="${panel.id}"]`, box);
+      if (!pick() && tab && tab.getAttribute('aria-selected') !== 'true') {
+        tab.click();
+        await wait(120);
+      }
+      if (h.need && !$(h.need, box) && panel && d.resets && d.resets[panel.id]) {
+        d.resets[panel.id]();
+        await wait(60);
+      }
+      let el = pick();
+      if (!el) return;
+      const frame = $('[data-tour-frame]', box) || box;
+      intoView(el, frame);
+      const top = ($('.site-header') || { offsetHeight: 0 }).offsetHeight + 16;
+      const r = el.getBoundingClientRect();
+      if (r.top < top || r.bottom > innerHeight - 16) {
+        scrollBy({ top: r.top - (innerHeight + top - r.height) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        if (!reduce) await Promise.race([new Promise((res) => addEventListener('scrollend', res, { once: true })), wait(700)]);
+      }
+      el = pick() || el;
+      unring();
+      ringed = el;
+      el.focus({ preventScroll: true });
+      if (reduce) {
+        el.classList.add('uc-hint-on');
+        setTimeout(() => { if (ringed === el) unring(); }, 1800);
+        return;
+      }
+      ring = el.animate(
+        [{ boxShadow: '0 0 0 0 rgba(77, 143, 224, .75)' }, { boxShadow: '0 0 0 14px rgba(77, 143, 224, 0)' }],
+        { duration: 900, iterations: 2, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+      );
+    };
+    $$('[data-mission]').forEach((btn) => btn.addEventListener('click', () => point(btn)));
+  }
+
   function boot() {
     const api = window.DCMDemos;
     if (!api) return;
@@ -1535,6 +1726,7 @@
     initShare(demos);
     initPrint(show, demos);
     initDeepLinks(demos);
+    initTry(demos);
   }
   if (document.readyState === 'complete') boot();
   else document.addEventListener('DOMContentLoaded', boot);

@@ -16,6 +16,14 @@
   const L = (o) => (o && typeof o === 'object' ? o[lang()] : o);
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // In-place changes (site.js): words that swap, numbers that come up, a copy icon that turns
+  // into a check. Without site.js they simply change.
+  const M = () => window.DCMMotion || {
+    swapText: (el, text) => { if (el) el.textContent = text; },
+    num: (el, v) => { if (el) el.textContent = v; },
+    done: () => {},
+    copyIcon: (id = 'i-clipboard') => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`,
+  };
 
   /* ---------- Words ---------- */
   const STR = {
@@ -40,6 +48,7 @@
       toastStart: 'In Dmeets, the meeting room opens now. This demo stops here.',
       toastAdmitted: 'The host let you in. In Dmeets, the meeting opens now.',
       tourPlay: 'Watch the tour', tourStop: 'Stop the tour',
+      barStep: (p, k, n) => `${p} tour · ${k} of ${n}`, barPause: 'Pause', barResume: 'Resume', barStop: 'Stop',
     },
     th: {
       notIn: 'ยังไม่เช็คอิน', locating: 'กำลังตรวจสอบตำแหน่ง…', checkedIn: 'เช็คอินแล้ว', checkedOut: (t) => `เช็คเอาต์แล้ว เวลา ${t}`,
@@ -62,6 +71,7 @@
       toastStart: 'ใน Dmeets ห้องประชุมจะเปิดขึ้นตอนนี้ เดโมนี้จบที่ขั้นตอนนี้',
       toastAdmitted: 'เจ้าภาพอนุญาตให้เข้าร่วมแล้ว ใน Dmeets การประชุมจะเริ่มตอนนี้',
       tourPlay: 'ดูการสาธิต', tourStop: 'หยุดการสาธิต',
+      barStep: (p, k, n) => `สาธิต ${p} · ${k} จาก ${n}`, barPause: 'หยุดชั่วคราว', barResume: 'เล่นต่อ', barStop: 'หยุด',
     },
   };
   const s = (k, ...a) => { const v = STR[lang()][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -88,14 +98,24 @@
   const clock = (d) => new Intl.DateTimeFormat(loc(), { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
   const workdays = (a, b) => { let n = 0; for (let d = a; d <= b; d = add(d, 1)) if (!isWeekend(d)) n += 1; return Math.max(1, n); };
 
-  /* ---------- A toast inside each demo window ---------- */
+  /* ---------- A toast inside each demo window ----------
+     A message that arrives while the toast is showing replaces the words in place, and the toast
+     eases to its new size. */
+  // A demo whose tour is speaking: its result goes into the tour's note instead of a second bubble.
+  const voices = new WeakMap();
   function toaster(view) {
     const el = $('.app-toast', view);
     let timer;
+    let words = null;
     return (msg) => {
       if (!el) return;
-      el.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg><span></span>';
-      el.lastChild.textContent = msg;
+      const voice = voices.get(el.closest('[data-tour-frame]'));
+      if (voice && voice(msg)) return;
+      if (!words || !el.contains(words)) {
+        el.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg><span></span>';
+        words = el.lastChild;
+      }
+      M().swapText(words, msg, { box: el, instant: !el.classList.contains('is-on') });
       el.classList.add('is-on');
       clearTimeout(timer);
       timer = setTimeout(() => el.classList.remove('is-on'), 2800);
@@ -170,7 +190,7 @@
     const pendingCount = () => rows.filter((r) => r.status === 'pending').length;
     const renderPending = () => {
       const n = pendingCount();
-      $$('[data-dt-pending], [data-toff-pending]', box).forEach((el) => { el.textContent = n; });
+      $$('[data-dt-pending], [data-toff-pending]', box).forEach((el) => M().num(el, n));
       const lab = $('[data-dt-pending-label]', box);
       if (lab) lab.textContent = s(n === 1 ? 'pendingOne' : 'pendingMany');
     };
@@ -476,7 +496,7 @@
     const MEETS = () => {
       const y = T.getUTCFullYear();
       return [
-        { id: 'm1', name: { en: `Board meeting 4/${y}`, th: `ประชุมคณะกรรมการ ครั้งที่ 4/${y + 543}` }, day: weekday(add(T, 2)), time: '10:00', code: '318 204', pass: true, rec: true },
+        { id: 'm1', name: { en: `Board meeting 4/${y + 543}`, th: `ประชุมคณะกรรมการ ครั้งที่ 4/${y + 543}` }, day: weekday(add(T, 2)), time: '10:00', code: '318 204', pass: true, rec: true },
         { id: 'm2', name: { en: 'Weekly HR sync', th: 'ประชุมฝ่ายบุคคลประจำสัปดาห์' }, day: weekday(add(T, 5)), time: '09:30', code: '745 090', wait: true },
         { id: 'm3', name: { en: 'Quarterly sales review', th: 'ประชุมทบทวนยอดขายรายไตรมาส' }, day: weekday(add(T, 8)), time: '14:00', code: '206 381', pass: true, auth: true },
         { id: 'm4', name: { en: 'New staff onboarding', th: 'ปฐมนิเทศพนักงานใหม่' }, day: weekday(add(T, 12)), time: '09:00', code: '559 712', rec: true, wait: true },
@@ -497,7 +517,7 @@
         return `<li class="dm-meet${m.id === fresh ? ' is-new' : ''}" data-id="${m.id}">
           <span class="dm-date" aria-hidden="true"><small>${fmt(m.day, { month: 'short' })}</small><b>${m.day.getUTCDate()}</b></span>
           <div class="dm-meet__body"><b>${esc(name)}</b><span class="dm-meet__meta">${fmt(m.day, { weekday: 'long', day: 'numeric', month: 'long' })}, ${m.time}</span><span class="dm-meet__meta dm-meet__code">${s('code')} ${m.code}</span>${tags ? `<div class="dm-tags">${tags}</div>` : ''}</div>
-          <div class="dm-meet__act"><button class="dm-btn dm-btn--line dm-btn--sm" type="button" data-meet="copy" aria-label="${esc(s('copyFor', name))}"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg>${s('copyCode')}</button><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-meet="start" aria-label="${esc(s('startFor', name))}">${s('start')}</button></div>
+          <div class="dm-meet__act"><button class="dm-btn dm-btn--line dm-btn--sm" type="button" data-meet="copy" aria-label="${esc(s('copyFor', name))}">${M().copyIcon()}${s('copyCode')}</button><button class="dm-btn dm-btn--primary dm-btn--sm" type="button" data-meet="start" aria-label="${esc(s('startFor', name))}">${s('start')}</button></div>
         </li>`;
       }).join('');
     };
@@ -507,6 +527,7 @@
       const m = meets.find((x) => x.id === b.closest('[data-id]').dataset.id);
       if (b.dataset.meet === 'copy') {
         if (navigator.clipboard) navigator.clipboard.writeText(m.code.replace(' ', '')).catch(() => {});
+        M().done(b);
         toast(s('toastCopied', m.code));
       } else {
         toast(s('toastStart'));
@@ -687,7 +708,10 @@
   // While a demo is presented full screen, it is fixed in place: the page does not scroll.
   const hold = { on: false, present: false };
 
-  function initTour(box, reset) {
+  /* opts.bar (the Products page): while a tour runs and the window's own bar has scrolled away, a
+     bar fixed under the top of the page carries the step, Pause and Stop; and the demo's result
+     speaks through the tour's note rather than a toast beside it. */
+  function initTour(box, reset, opts0 = {}) {
     const frame = $('[data-tour-frame]', box);
     const btn = $('[data-tour-play]', frame);
     if (!frame || !btn) return null;
@@ -712,12 +736,81 @@
       const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
       return t ? t.getAttribute('aria-controls') : null;
     };
+    const paused = { on: false };
+    let bar = null;
+    let barShown = false;
+    let chromeSeen = true;
+    let lastBox = null;
+    const updateBar = () => {
+      if (!bar) return;
+      const want = !!run && !chromeSeen;
+      if (want) {
+        const steps = TOURS[current()] || [];
+        const k = Math.max(0, Math.min(run.k, steps.length - 1));
+        const step = steps[k];
+        $('[data-pt-step]', bar).textContent = s('barStep', opts0.name || '', k + 1, steps.length);
+        const now = $('[data-pt-now]', bar);
+        const words = step ? L(step.say) : '';
+        if (now.textContent !== words) M().swapText(now, words, { instant: !barShown });
+        bar.style.setProperty('--p', steps.length ? ((Math.min(run.k, steps.length - 1) + 1) / steps.length).toFixed(3) : 0);
+        $('[data-pt-pause] span', bar).textContent = s(paused.on ? 'barResume' : 'barPause');
+        $('[data-pt-pause]', bar).setAttribute('aria-pressed', String(paused.on));
+        $('[data-pt-pause] svg', bar).innerHTML = paused.on ? '<path d="M8 5.5v13l10.5-6.5z"/>' : '<path d="M9 6v12M15 6v12"/>';
+        $('[data-pt-stop] span', bar).textContent = s('barStop');
+      }
+      if (want === barShown) return;
+      barShown = want;
+      clearTimeout(bar._t);
+      if (want) { bar.classList.remove('is-leaving'); bar.hidden = false; }
+      else {
+        bar.classList.add('is-leaving');
+        bar._t = setTimeout(() => { bar.hidden = true; bar.classList.remove('is-leaving'); }, reduce ? 0 : 180);
+      }
+    };
     const setBtn = () => {
       const going = !!run;
       btn.setAttribute('aria-pressed', String(going));
       label.textContent = s(going ? 'tourStop' : 'tourPlay');
       btn.hidden = !TOURS[current()];
+      if (!going) paused.on = false;
+      updateBar();
     };
+    if (opts0.bar) {
+      bar = document.createElement('div');
+      bar.className = 'uc-tourbar pt-bar';
+      bar.hidden = true;
+      bar.innerHTML = '<i class="uc-tourbar__progress" aria-hidden="true"></i><span class="uc-tourbar__step" data-pt-step></span>' +
+        '<div class="uc-tourbar__text"><b class="uc-tourbar__now" data-pt-now></b></div>' +
+        '<div class="uc-tourbar__btns"><button class="uc-tourbar__b" type="button" data-pt-pause aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>' +
+        '<button class="uc-tourbar__stop" type="button" data-pt-stop><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span></span></button></div>';
+      document.body.append(bar);
+      $('[data-pt-pause]', bar).addEventListener('click', () => {
+        paused.on = !paused.on;
+        if (!paused.on) resume();
+        updateBar();
+      });
+      $('[data-pt-stop]', bar).addEventListener('click', () => stop(true));
+      // The window's own bar (with its Stop button) is on screen: no second set of controls.
+      const chrome = $('.shots__bar', frame);
+      if (chrome && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([en]) => { chromeSeen = en.isIntersecting; updateBar(); },
+          { rootMargin: '-76px 0px 0px 0px', threshold: 1 }).observe(chrome);
+      }
+      // One voice: while the note is showing, a result replaces its words instead of opening a toast.
+      voices.set(frame, (msg) => {
+        if (!run || !note.classList.contains('is-on')) return false;
+        let words = $('.tour__note-w', note);
+        if (!words) {
+          note.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="tour__note-w"></span>';
+          words = $('.tour__note-w', note);
+          words.textContent = note.dataset.said || '';
+        }
+        M().swapText(words, msg, { box: note });
+        if (run.manual) live.textContent = msg;
+        if (lastBox) setTimeout(() => { if (run) place(lastBox); }, reduce ? 0 : 340);
+        return true;
+      });
+    }
 
     const wait = async (ms, r) => { await sleep(ms); if (r.stop) throw STOP; };
     // How much the window is scaled on screen (a presented demo is scaled to fit), so the ring,
@@ -789,6 +882,14 @@
 
     function say(text, box2) {
       note.textContent = text;
+      note.dataset.said = text;
+      place(box2);
+      if (run && run.manual) live.textContent = text;
+      updateBar();
+    }
+
+    function place(box2) {
+      lastBox = box2;
       const fw = frame.clientWidth, fh = frame.clientHeight;
       const nw = note.offsetWidth, nh = note.offsetHeight, gap = 14;
       let ny = box2.y + box2.h + gap;
@@ -798,10 +899,11 @@
       const apply = () => { note.style.transform = `translate(${Math.round(nx)}px, ${Math.round(ny)}px)`; };
       if (!note.classList.contains('is-on')) jump(note, apply); else apply();
       note.classList.add('is-on');
-      if (run && run.manual) live.textContent = text;
     }
 
-    async function glide(x, y, r) {
+    /* The pointer travels to (x, y); the ring travels with it, over the same time and curve, to
+       frame b. A ring not yet showing appears where the pointer lands, never ahead of it. */
+    async function glide(x, y, b, r) {
       if (!pos) {
         pos = { x: frame.clientWidth * 0.72, y: frame.clientHeight * 0.9 };
         jump(cursor, () => { cursor.style.transform = `translate(${pos.x - 3}px, ${pos.y - 2}px)`; });
@@ -809,10 +911,16 @@
       cursor.classList.add('is-on');
       const dist = Math.hypot(x - pos.x, y - pos.y);
       const ms = reduce ? 0 : Math.round(Math.max(360, Math.min(900, 280 + dist * 0.85)));
+      const ringOn = ring.classList.contains('is-on');
+      if (ringOn) {
+        ring.style.transitionDuration = `${ms}ms, ${ms}ms, ${ms}ms, .25s`;
+        frameRing(b);
+      }
       cursor.style.transitionDuration = `${ms}ms, .3s`;
       cursor.style.transform = `translate(${x - 3}px, ${y - 2}px)`;
       pos = { x, y };
       await wait(r.hurry ? 0 : ms + 60, r);
+      if (!ringOn) frameRing(b);
     }
 
     async function press(el, r) {
@@ -894,7 +1002,8 @@
       if (reset[id]) reset[id]();
       // k: the step on screen now (steps.length once the last one is done).
       // paced may be a function, so the presenter can switch between step by step and playing by itself.
-      const paced = typeof opts.paced === 'function' ? opts.paced : () => !!opts.paced;
+      // With no presenter, the page bar's Pause holds the tour at the next step's note.
+      const paced = typeof opts.paced === 'function' ? opts.paced : opts.paced ? () => true : () => paused.on;
       const r = { stop: false, manual, paced, k: -1, gate: null, held: false, hurry: false };
       run = r;
       setBtn();
@@ -910,8 +1019,8 @@
           await reveal(el, r);
           const b = rel(el);
           note.classList.remove('is-on');
-          frameRing(b);
-          await glide(b.x + Math.min(b.w * 0.55, b.w - 8), b.y + b.h * 0.62, r);
+          // Aim low and to the right of the control, so the arrow never covers the words it clicks.
+          await glide(b.x + Math.min(b.w * 0.85, b.w - 10), b.y + b.h * 0.7, b, r);
           say(L(step.say), b);
           // Time to read the note; a paced tour waits for the presenter.
           await gate(Math.max(900, L(step.say).length * (lang() === 'th' ? 38 : 30)), r, r.paced());
@@ -986,11 +1095,89 @@
     presenting: (on) => { hold.present = !!on; },
   };
 
+  /* ======================================================================
+     Products › Dmeets: the vote window and the record it produces.
+     The visitor's vote fills their seat and the count, and the vote report
+     below carries their vote; the report's chip in the window leads to it.
+     ====================================================================== */
+  function initRecord() {
+    const rec = $('[data-rec]');
+    const vote = $('#dmeets [data-vote]');
+    if (!rec) return;
+    const SAMPLE = [6, 1, 1];
+    const cells = $$('[data-rec-n]', rec);
+    const setCounts = (c) => cells.forEach((el) => { el.textContent = String(c[+el.dataset.recN]); });
+    let pending = true;
+    let inView = false;
+    const fill = () => { rec.classList.add('is-in', 'is-filled'); pending = false; };
+    // The counts refill row by row when the report is next on screen.
+    const refill = () => {
+      rec.classList.add('is-reset');
+      rec.classList.remove('is-filled');
+      void rec.offsetWidth;
+      rec.classList.remove('is-reset');
+      pending = true;
+      if (inView) requestAnimationFrame(() => requestAnimationFrame(fill));
+    };
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(([en]) => {
+        inView = en.isIntersecting;
+        if (inView && pending) fill();
+      }, { threshold: 0.35 }).observe($('.vrec__stage', rec));
+    } else fill();
+
+    if (!vote) return;
+    const base = (vote.dataset.base || '5,1,1').split(',').map(Number);
+    const you = $('.voters__you', vote);
+    const n = $('[data-voters-n]', vote);
+    vote.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-choice]');
+      // site.js has counted the vote by now (its listener is on the button itself).
+      if (choice && choice.getAttribute('aria-pressed') === 'true') {
+        const c = base.slice();
+        c[+choice.dataset.choice] += 1;
+        if (you) you.classList.add('is-in');
+        if (n) M().num(n, 8);
+        setCounts(c);
+        refill();
+        return;
+      }
+      if (e.target.closest('[data-revote]')) {
+        if (you) you.classList.remove('is-in');
+        if (n) M().num(n, 7);
+        setCounts(SAMPLE);
+        return;
+      }
+      // The report's file chip: go to the report itself.
+      const chip = e.target.closest('.doc-chip');
+      if (chip && chip.tagName === 'A') {
+        e.preventDefault();
+        $('.vrec__stage', rec).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        try { history.replaceState(history.state, '', '#dm-record'); } catch (err) { /* a file:// page */ }
+      }
+    });
+    // site.js draws the vote result (and redraws it on a language switch); its file chip becomes a link.
+    const result = $('[data-vote-result]', vote);
+    const linkChip = () => {
+      const chip = $('span.doc-chip', result);
+      if (!chip) return;
+      const a = document.createElement('a');
+      a.className = 'doc-chip';
+      a.href = '#dm-record';
+      a.innerHTML = chip.innerHTML;
+      chip.replaceWith(a);
+    };
+    if (result) { new MutationObserver(linkChip).observe(result, { childList: true }); linkChip(); }
+  }
+
   function boot() {
     const dt = $('#dts-p1') && $('#dts-p1').closest('[data-tabs]');
     const dm = $('#dms-p1') && $('#dms-p1').closest('[data-tabs]');
-    if (dt) initTour(dt, initDTime(dt));
-    if (dm) initTour(dm, initDmeets(dm));
+    // The bar and the single voice belong to the Products page's own tours.
+    const own = !!$('#dm-record');
+    if (dt) initTour(dt, initDTime(dt), { bar: own, name: 'DTime' });
+    if (dm) initTour(dm, initDmeets(dm), { bar: own, name: 'Dmeets' });
+    initRecord();
   }
   if (document.readyState === 'complete') boot();
   else document.addEventListener('DOMContentLoaded', boot);

@@ -43,6 +43,12 @@ SHELL = """<!DOCTYPE html>
       if (want) localStorage.setItem('dcm-lang', want);
       else want = localStorage.getItem('dcm-lang');
     } catch (e) {}
+    // No link and no saved choice: a browser whose first language is Thai opens the site in Thai.
+    // It is a default, not a choice, so it is not saved; a tap on EN or ไทย is, and wins from then on.
+    if (!want) {
+      var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      if (/^th(-|$)/i.test(nl)) want = 'th';
+    }
     if (want === 'th') { d.lang = 'th'; d.dataset.lang = 'th'; }
     if (q) {
       try {
@@ -82,7 +88,7 @@ SHELL = """<!DOCTYPE html>
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="{{key}}">
@@ -103,6 +109,70 @@ SHELL = """<!DOCTYPE html>
 def asset_version(path: str) -> str:
     """Short content hash of src/<path>, used as a ?v= cache-buster."""
     return hashlib.sha1((SRC / path).read_bytes()).hexdigest()[:10]
+
+
+# Thai is written without spaces, so the browser finds line breaks with a word list, and that
+# list splits many compounds and loanwords (กฎ|หมาย, เจ้า|ภาพ, ร้าน|กาแฟ, เรี|ยลไทม์). Every phrase
+# in src/thai-keep.txt is kept on one line wherever it appears in a data-th value: it is wrapped
+# in <thai-keep> (white-space: nowrap in site.css), which takes away the breaks inside it and
+# leaves those around it. It is its own element, not a span, so no "… span" rule restyles it,
+# and the run of text around it is held together in one plain inline <thai-text>.
+THAI_LEADING_VOWEL = "เ-ไ"  # เ แ โ ใ ไ: written before the consonant they follow
+THAI_MARK = "ัิ-ฺ็-๎"  # vowels and tone marks above or below a consonant
+NOWRAP_TAG = re.compile(r"""class=["'][^"']*(?<![\w-])nowrap(?![\w-])""")
+# An element and its data-th value. Its other attribute values may hold < or >, so they are
+# skipped whole. Options, SVG text and the like take plain text only and are left alone.
+DATA_TH = re.compile(r"""(<(\w[\w-]*)(?:[^<>"']|"[^"]*"|'[^']*')*?\sdata-th=)(["'])(.*?)\3""", re.S)
+PLAIN_TEXT_ONLY = {"option", "textarea", "title", "text", "tspan", "desc"}
+# Numbers stay with what they count: 2556–2559, 09:00–12:00, พ.ศ. 2563, ครั้งที่ 4/2569, 6.5 ชม.
+THAI_NUMBER_KEEP = (
+    r"\d+(?:[.:]\d+)?–\d+(?:[.:]\d+)?"
+    r"|(?:พ\.ศ\.|พุทธศักราช) \d{4}"
+    r"|(?:ครั้ง|รุ่น)?ที่ \d+(?:[/–]\d+)?"
+    r"|\d+(?:\.\d+)? (?:ชม\.|วัน|นาที|คน)"
+)
+
+
+@functools.lru_cache(maxsize=None)
+def thai_keep_pattern():
+    path = SRC / "thai-keep.txt"
+    if not path.exists():
+        return None
+    words = {w for line in path.read_text(encoding="utf-8").splitlines() if (w := line.split("#", 1)[0].strip())}
+    if not words:
+        return None
+    longest_first = "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
+    return re.compile(rf"(?<![{THAI_LEADING_VOWEL}])(?:{longest_first}|{THAI_NUMBER_KEEP})(?![{THAI_MARK}])")
+
+
+def keep_thai_phrases(html: str) -> str:
+    pattern = thai_keep_pattern()
+    if pattern is None:
+        return html
+
+    def one_value(m: re.Match) -> str:
+        start, tag, quote, value = m.groups()
+        if tag.lower() in PLAIN_TEXT_ONLY:
+            return m.group(0)
+        out, open_tags = [], []  # open_tags: is each open element a .nowrap one?
+        for part in re.split(r"(<[^>]*>)", value):
+            if part.startswith("</"):
+                if open_tags:
+                    open_tags.pop()
+            elif part.startswith("<"):
+                name = re.match(r"<\s*(\w+)", part)
+                if name and name.group(1).lower() not in ("wbr", "br", "img") and not part.endswith("/>"):
+                    open_tags.append(bool(NOWRAP_TAG.search(part)))
+            elif part and not any(open_tags):
+                kept = pattern.sub(lambda w: f"<thai-keep>{w.group(0)}</thai-keep>", part)
+                # The run stays one piece in a flex or grid parent (a button, a tab, a list
+                # item with an icon), where bare text beside elements would become separate items.
+                if kept != part:
+                    part = f"<thai-text>{kept}</thai-text>"
+            out.append(part)
+        return f"{start}{quote}{''.join(out)}{quote}"
+
+    return DATA_TH.sub(one_value, html)
 
 
 def build(preview: bool = False) -> None:
@@ -139,6 +209,9 @@ def build(preview: bool = False) -> None:
 
         # Sprite icons sit next to visible text, so screen readers should skip them.
         html = re.sub(r'<svg class="(i[^"]*)">', r'<svg class="\1" aria-hidden="true">', html)
+
+        # Thai compounds the browser would split stay on one line (see thai-keep.txt).
+        html = keep_thai_phrases(html)
 
         # Notes for editors stay in src; the published pages do not carry them.
         html = re.sub(r"[ \t]*<!--.*?-->[ \t]*\n?", "", html, flags=re.S)
