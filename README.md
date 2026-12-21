@@ -32,7 +32,9 @@ python3 -m http.server 4321 --directory site
 
 `build.py` adds the shared header, footer and icon sprite to every page, marks the current page in the nav, and removes the editor notes (`<!-- ... -->`) from the published HTML. It also adds `?v=` and a hash of the file's contents to every stylesheet and script URL, so a browser holding an older copy fetches the new one.
 
-Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--preview` and publishes `site/` to GitHub Pages.
+Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--preview` and publishes `site/` to GitHub Pages. The workflow grants nothing by default: the build job can only read, and only the deploy job can publish or get a sign-in token.
+
+Security: every page carries a small Content Security Policy (`object-src 'none'; base-uri 'self'`) in `build.py`. It blocks plugin content and a planted `<base>` tag, and it does not block scripts, fonts or analytics a host adds. A stricter policy, with a list of allowed script sources, belongs in the web server's headers, set by whoever hosts the site: a list in the page would block the host's own scripts (analytics, an ICP licence badge) without a word. The audit of December 2026 (Cloudflare's security-audit skill, 10 units) found no security defect.
 
 ## How it is put together
 

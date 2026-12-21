@@ -242,8 +242,10 @@
   }
 
   // A PNG for slides and documents: whole pixels per module, so it stays sharp.
+  // Resolves to null, not an error, when the text is too long for a code.
   function png(text, px = 1024) {
-    const m = matrix(text);
+    let m;
+    try { m = matrix(text); } catch (e) { return Promise.resolve(null); }
     const w = m.length + QUIET * 2;
     const k = Math.max(1, Math.floor(px / w));
     const c = document.createElement('canvas');

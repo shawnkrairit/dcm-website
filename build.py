@@ -26,6 +26,7 @@ SHELL = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <title>{{title_en}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="title-th" content="{{title_th}}">

@@ -1045,6 +1045,12 @@
     u.hash = `${sectionOf(box).id}-${tabOf(box).dataset.slug}`;
     return u.href;
   }
+  // The QR maker holds about 200 bytes. A page opened from a deep folder on disk (a Thai or
+  // Chinese folder name takes 9 bytes a letter in a link) can be longer: it then gets no code,
+  // rather than an error that would stop the rest of the page's scripts.
+  const qrSvg = (url, label) => {
+    try { return window.DCMQR.svg(url, label); } catch (e) { return ''; }
+  };
   const headerH = () => ($('.site-header') ? $('.site-header').offsetHeight : 64);
 
   // Bring a demo window into view below the sticky header, then wait for the scroll to arrive
@@ -1479,7 +1485,11 @@
       url = linkFor(box);
       const name = screenName(box);
       $('[data-share-what]', dlg).textContent = s('shareWhat', name);
-      qr.innerHTML = window.DCMQR.svg(url, s('qrFor', name));
+      const code = qrSvg(url, s('qrFor', name));
+      qr.innerHTML = code;
+      qr.hidden = !code;
+      $('[data-share-save]', dlg).hidden = !code;
+      $('[data-share-scan]', dlg).hidden = !code;
       input.value = url;
       clearTimeout(timer);
       copyB.classList.remove('is-done');
@@ -1544,7 +1554,10 @@
         const pb = $('[data-print-box]', sectionOf(d.box));
         if (!pb) return;
         const url = linkFor(d.box);
-        $('[data-print-qr]', pb).innerHTML = window.DCMQR.svg(url, s('qrFor', screenName(d.box)));
+        const code = qrSvg(url, s('qrFor', screenName(d.box)));
+        const slot = $('[data-print-qr]', pb);
+        slot.innerHTML = code;
+        slot.hidden = !code;
         $('[data-print-url]', pb).textContent = url.replace(/^https?:\/\//, '');
         $('[data-print-note]', pb).textContent = isLocal() ? s('printLocal') : '';
       });
@@ -1721,12 +1734,14 @@
       const tour = api.initTour(box, resets);
       if (tour) demos.push({ box, tour, resets });
     });
-    const show = initShow(api, demos);
-    initResets(api, demos);
-    initShare(demos);
-    initPrint(show, demos);
-    initDeepLinks(demos);
-    initTry(demos);
+    // Each part starts on its own, so one that fails leaves the others working.
+    const safe = (f) => { try { return f(); } catch (e) { console.error(e); return undefined; } };
+    const show = safe(() => initShow(api, demos));
+    safe(() => initResets(api, demos));
+    safe(() => initShare(demos));
+    safe(() => initPrint(show, demos));
+    safe(() => initDeepLinks(demos));
+    safe(() => initTry(demos));
   }
   if (document.readyState === 'complete') boot();
   else document.addEventListener('DOMContentLoaded', boot);
