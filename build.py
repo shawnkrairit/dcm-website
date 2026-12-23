@@ -6,6 +6,9 @@ src/assets/       -> site/assets/
 
 Each page starts with a JSON comment holding its metadata:
 <!--{"key": "home", "title_en": "...", "title_th": "...", "desc": "..."}-->
+Every page also gets its link preview (Open Graph) tags. The live build adds each page's main
+address (canonical), sitemap.xml and a robots.txt that lets search engines in.
+404.html is the page the web server shows for an unknown address.
 Run:  python3 build.py             production build
       python3 build.py --preview   public preview: every page kept out of search engines
 """
@@ -16,10 +19,17 @@ import pathlib
 import re
 import shutil
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
 OUT = ROOT / "site"
+
+# Where each build is served. Link previews and the sitemap need whole addresses.
+LIVE_URL = "https://dcm.co.th/"
+PREVIEW_URL = "https://shawnkrairit.github.io/dcm-website/"
+SHARE_IMAGE = "assets/img/share.jpg"  # 1200 x 630, shown when a link is shared
+NOT_FOUND = "404.html"
 
 SHELL = """<!DOCTYPE html>
 <html lang="en">
@@ -30,7 +40,7 @@ SHELL = """<!DOCTYPE html>
 <title>{{title_en}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="title-th" content="{{title_th}}">
-<meta name="theme-color" content="#2062A4">{{robots}}
+<meta name="theme-color" content="#2062A4">{{robots}}{{share}}
 <link rel="icon" href="assets/img/dcm-logo.png">
 <script>
   (function () {
@@ -176,14 +186,55 @@ def keep_thai_phrases(html: str) -> str:
     return DATA_TH.sub(one_value, html)
 
 
+def page_url(base: str, name: str) -> str:
+    return base if name == "index.html" else base + name
+
+
+def share_tags(name: str, meta: dict, base: str, preview: bool) -> str:
+    """The title, text and picture LINE, Facebook and others show for a shared link.
+
+    They read the page without running its scripts, so they get the English title; the
+    picture carries the headline in both languages.
+    """
+    url = page_url(base, name)
+    tags = [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Digital Corporate Management">',
+        f'<meta property="og:title" content="{meta["title_en"]}">',
+        f'<meta property="og:description" content="{meta["desc"]}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{base}{SHARE_IMAGE}?v={asset_version(SHARE_IMAGE)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="DCM: time attendance and meeting software for Thai organizations">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    # The preview is kept out of search engines, so it names no main address.
+    if not preview:
+        tags.insert(0, f'<link rel="canonical" href="{url}">')
+    return "\n" + "\n".join(tags)
+
+
+def from_root(html: str, base: str) -> str:
+    """Point relative links at the site's root.
+
+    The web server shows 404.html at whatever address was asked for (/old/page), where
+    "assets/css/site.css" would be looked up under /old/. Links to #parts stay as they are.
+    """
+    root = urllib.parse.urlsplit(base).path
+    return re.sub(r"""((?:href|src)=["'])(?![#/]|[a-z][a-z0-9+.-]*:)""", lambda m: m.group(1) + root, html)
+
+
 def build(preview: bool = False) -> None:
+    base = PREVIEW_URL if preview else LIVE_URL
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
 
     partial = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "partials").iterdir()}
 
-    for page in sorted((SRC / "pages").glob("*.html")):
+    listed = []  # the pages search engines should know about
+    for page in sorted((SRC / "pages").glob("*.html"), key=lambda p: (p.name != "index.html", p.name)):
         raw = page.read_text(encoding="utf-8")
         match = re.match(r"<!--(.*?)-->\s*", raw, re.S)
         if not match:
@@ -194,6 +245,10 @@ def build(preview: bool = False) -> None:
         header = partial["header"].replace(
             f'data-key="{meta["key"]}"', f'data-key="{meta["key"]}" aria-current="page"'
         )
+        not_found = page.name == NOT_FOUND
+        if not not_found:
+            listed.append(page.name)
+        robots = "noindex, nofollow" if preview else "noindex" if not_found else ""
         html = SHELL
         for name, value in {
             "title_en": meta["title_en"],
@@ -204,7 +259,8 @@ def build(preview: bool = False) -> None:
             "header": header,
             "footer": partial["footer"],
             "body": body,
-            "robots": '\n<meta name="robots" content="noindex, nofollow">' if preview else "",
+            "robots": f'\n<meta name="robots" content="{robots}">' if robots else "",
+            "share": "" if not_found else share_tags(page.name, meta, base, preview),
         }.items():
             html = html.replace("{{" + name + "}}", value)
 
@@ -225,6 +281,9 @@ def build(preview: bool = False) -> None:
             html,
         )
 
+        if not_found:
+            html = from_root(html, base)
+
         (OUT / page.name).write_text(html, encoding="utf-8")
         print(f"built {page.name}")
 
@@ -233,6 +292,15 @@ def build(preview: bool = False) -> None:
     if preview:
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         print("preview: noindex on every page, robots.txt disallows all")
+    else:
+        urls = "".join(f"  <url><loc>{page_url(base, name)}</loc></url>\n" for name in listed)
+        (OUT / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
+            encoding="utf-8",
+        )
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+        print(f"live: {len(listed)} pages in sitemap.xml, robots.txt lets search engines in")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ The preview is view-only. Every page carries `noindex` and `robots.txt` blocks c
 | Use cases: a university and a café | `src/pages/use-cases.html` |
 | Contact | `src/pages/contact.html` |
 | Privacy policy | `src/pages/privacy-policy.html` |
+| Page not found | `src/pages/404.html` |
 
 ## Build
 
@@ -31,6 +32,14 @@ python3 -m http.server 4321 --directory site
 ```
 
 `build.py` adds the shared header, footer and icon sprite to every page, marks the current page in the nav, and removes the editor notes (`<!-- ... -->`) from the published HTML. It also adds `?v=` and a hash of the file's contents to every stylesheet and script URL, so a browser holding an older copy fetches the new one.
+
+For search engines and shared links, `build.py` also adds:
+
+- **Link previews** (Open Graph tags) on every page: its English title and description, and one picture, `src/assets/img/share.jpg` (1200 x 630). Apps like LINE and Facebook read the page without running its scripts, so they always get the English text; the picture carries the headline in both languages. The picture is a still of the homepage hero: make a new one if that headline changes.
+- **One main address per page** (`rel="canonical"`), `sitemap.xml` and a `robots.txt` that lets search engines in. Live build only: the preview stays `noindex` and names no main address.
+- **`404.html`**, the page for an unknown address. Its links start at the site's root, because the web server can show it at any address. GitHub Pages picks it up by itself; on nginx it needs `error_page 404 /404.html;`. It carries `noindex` and is left out of the sitemap.
+
+The addresses come from `LIVE_URL` and `PREVIEW_URL` at the top of `build.py`.
 
 Every push to `main` runs `.github/workflows/pages.yml`. It builds with `--preview` and publishes `site/` to GitHub Pages. The workflow grants nothing by default: the build job can only read, and only the deploy job can publish or get a sign-in token.
 
@@ -117,10 +126,9 @@ By default, **Send by email** opens the visitor's email app with the message add
 
 - [ ] Chanyanit Krairit: the Thai spelling of the name, and a bio (`src/pages/about.html`, `src/pages/chanyanit-krairit.html`). Her page now says only her title; add her LinkedIn link, what she does and her experience once the profile has been read.
 - [ ] Privacy policy, section 8 (Security): it now says only "appropriate technical and organizational measures". Add specific measures (encryption, access controls, audits) only if DCM confirms them, and check the "Last updated" date.
-- [ ] Whether DTime and Dmeets may be called PDPA compliant. The site says only that DCM advises on the PDPA and that the Dmeets join screen reads "PDPA-conscious data handling".
-- [ ] The recreated Dmeets join screen (Products) copies the real one, including its line about meeting infrastructure in Thailand. Confirm it is still true.
 - [ ] Confirm the About photo shows DCM's own office.
 - [ ] Confirm that the About page may mention Dej-Udom & Associates.
 - [ ] Homepage: confirm "Thai and English" (both products work in both languages) and "PDPA consulting" (offered as a service) under the hero buttons, and that the Security list matches how DTime and Dmeets are set up (`src/pages/index.html`).
 - [ ] Prof. Dej-Udom's positions: his profile is in English only, so check the Thai names marked `CONFIRM` in `src/pages/dej-udom-krairit.html`: the Thai Bar's International Affairs Committee, the Advanced Judicial Administration Program, the two Senate committees, the National Reconciliation Commission (taken to be the 2005–2006 one, กอส.) and the Legal Governance Foundation (shown in English on the Thai page for now).
+- [ ] The web server: show `404.html` for unknown addresses, open `about.html` at `/about` (the old site's addresses had no `.html`), and send `/case-studies` to `/use-cases.html`.
 - [ ] Build without `--preview` for the live domain.
