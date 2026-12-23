@@ -611,6 +611,7 @@
           <li><span class="icon-tile"><svg class="i"><use href="#i-vote"/></svg></span><div><strong data-th="รายงานผลการลงคะแนน">Vote report</strong><span data-th="<span class='nowrap'>จัดทำโดยอัตโนมัติ</span><wbr><span class='nowrap'>ทุกวาระที่มีการลงมติ</span>">Produced automatically for every item put to a vote.</span></div></li>
           <li><span class="icon-tile"><svg class="i"><use href="#i-file"/></svg></span><div><strong data-th="รายงานการประชุมอย่างเป็นทางการ">Official minutes</strong><span data-th="<span class='nowrap'>บริการเสริม:</span> <span class='nowrap'>จัดทำและลงนาม</span><wbr><span class='nowrap'>โดยทนายความที่ปรึกษา</span><wbr><span class='nowrap'>ที่มีใบอนุญาต</span>">An optional service: prepared and signed by licensed legal advisors.</span></div></li>
         </ul>
+        <a class="btn btn--ghost vrec__make" href="vote-report.html"><svg class="i"><use href="#i-vote"/></svg><span data-th="ลองทำด้วยวาระของคุณเอง">Make one with your own item</span></a>
       </div>
 
       <figure class="vrec__stage">
@@ -836,6 +837,24 @@
   </div>
 </section>
 
+<!-- Shown once src/facts.json holds DCM's own setup steps and prices. -->
+<!--if setup_steps-->
+<section class="section setup" aria-labelledby="setup-h">
+  <div class="container">
+    <h2 class="h-2" id="setup-h" data-th="หลังตกลงใช้งานแล้วเป็นอย่างไรต่อ">What happens after you say yes</h2>
+    <ol class="setup__list">{{fact:setup_steps}}</ol>
+  </div>
+</section>
+<!--endif setup_steps-->
+<!--if prices-->
+<section class="section section--mist prices" id="prices" aria-labelledby="prices-h">
+  <div class="container">
+    <h2 class="h-2" id="prices-h" data-th="ราคา">Prices</h2>
+    <ul class="prices__list">{{fact:prices}}</ul>
+  </div>
+</section>
+<!--endif prices-->
+
 <section class="cta-band">
   <div class="container cta-band__inner">
     <div>
@@ -844,6 +863,7 @@
     </div>
     <div class="cta-band__actions">
       <a class="btn btn--light btn--lg" href="contact.html?subject=demo" data-th="ขอนัดสาธิต">Request a demo</a>
+      <a class="btn btn--outline-light btn--lg" href="demo-planner.html" data-th="วางแผนการสาธิต">Plan your demo</a>
       <a class="btn btn--outline-light btn--lg" href="use-cases.html" data-th="ลองใช้เดโม">Try the live demos</a>
     </div>
   </div>

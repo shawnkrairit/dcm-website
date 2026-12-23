@@ -103,6 +103,9 @@
       tell(i);
     };
 
+    // Each moment sends a ring through the dots behind the window (signal.js).
+    const ring = (el, o) => { if (window.DCMSignal && el) window.DCMSignal.ping(el, { speed: 700, width: 60, ...o }); };
+
     const setAtt = (state) => {
       att.classList.remove('is-idle', 'is-locating', 'is-in');
       att.classList.add('is-' + state);
@@ -174,6 +177,7 @@
       if (!await pause(380)) return;
       setAtt('in');
       light(0);
+      ring(att);
 
       // 10:30 As HR, she approves Pichai's two days of leave.
       if (!await pause(1400)) return;
@@ -184,6 +188,7 @@
       if (!await press(approve)) return;
       req.classList.add('is-approved', 'is-flash');
       light(1);
+      ring(req);
 
       // 14:00 The board meets on Dmeets: paste the meeting ID, continue, vote.
       if (!await pause(1400)) return;
@@ -201,11 +206,14 @@
       if (!await pause(700)) return;
       dm.classList.add('is-voted');
       light(2);
+      ring(phone, { power: 1 });
 
       // 14:01 Dmeets has made the vote report by itself.
       if (!await pause(1500)) return;
       dm.classList.add('is-minutes');
       light(3);
+      ring(phone, { power: 0.8 });
+      ring(phone, { power: 0.6, delay: 220 });
     };
 
     // The day starts as soon as the visitor can watch it: the top of the stage is on screen with

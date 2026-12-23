@@ -1,0 +1,10 @@
+{
+  "form_endpoint": "",
+  "line_name": "",
+  "line_url": "",
+  "customers": [],
+  "setup_steps": [],
+  "prices": [],
+  "visitor_counter": { "script": "", "attributes": {} },
+  "pdpa_check_approved": false
+}

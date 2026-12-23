@@ -25,6 +25,15 @@
           <small data-th="จันทร์–ศุกร์ 09.00–18.00 น.">Monday to Friday, 9:00 to 18:00</small>
         </div>
       </li>
+      <!--if line-->
+      <li class="channel">
+        <span class="icon-tile"><svg class="i"><use href="#i-chat"/></svg></span>
+        <div>
+          <h2>LINE</h2>
+          <a href="{{fact:line_url}}" target="_blank" rel="noopener">{{fact:line_name}}</a>
+        </div>
+      </li>
+      <!--endif line-->
     </ul>
   </div>
 </section>
@@ -38,7 +47,7 @@
       The form comes first in the page (on a phone it sits straight under the email and phone
       cards); from 901px it takes the right-hand column, beside what happens next and the office.
     -->
-    <div class="form-card" data-form-card data-mode="mail" data-to="contact@dcm.co.th" data-endpoint="">
+    <div class="form-card" data-form-card data-mode="mail" data-to="contact@dcm.co.th" data-endpoint="{{fact:form_endpoint}}">
       <div data-form-intro>
         <h2 data-th="ส่งข้อความถึงเรา">Send us a message</h2>
         <p data-th="<span class='nowrap'>เลือกหัวข้อ</span> <span class='nowrap'>แล้วเล่าเรื่ององค์กรของคุณ</span><wbr><span class='nowrap'>ให้เราฟัง</span> <span class='nowrap'>หากเป็นเรื่องเร่งด่วน</span> <span class='nowrap'>กรุณาโทรหาเรา</span><wbr><span class='nowrap'>ในเวลาทำการ</span>">Choose a subject, then tell us about your organization. For anything urgent, call us during business hours.</p>
@@ -89,6 +98,7 @@
               <label><input type="radio" name="product" value="dmeets"><span class="subj__name"><img src="assets/img/dmeets-logo.png" alt="" width="20" height="20">Dmeets</span></label>
               <label><input type="radio" name="product" value="both"><span class="subj__name" data-th="ทั้งสองระบบ">Both</span></label>
             </div>
+            <p class="subj-plan"><a class="link" href="demo-planner.html"><span data-th="วางแผนการสาธิตก่อน">Plan your demo first</span><svg class="i"><use href="#i-arrow-up-right"/></svg></a></p>
           </fieldset>
         </div>
         <div class="field">
@@ -111,6 +121,11 @@
         </div>
         <div class="field field--full">
           <label for="f-message"><span data-th="ข้อความ">Message</span> <em aria-hidden="true">*</em></label>
+          <p class="note-in" data-note hidden>
+            <svg class="i"><use href="#i-check"/></svg>
+            <span data-note-from="plan"><span data-th="แผนการสาธิตของคุณอยู่ในข้อความแล้ว">Your demo plan is in the message.</span> <a class="link" href="demo-planner.html" data-th="แก้ไขแผน">Change the plan</a></span>
+            <span data-note-from="check" hidden data-th="หัวข้อจากแบบตรวจสอบอยู่ในข้อความแล้ว">The topics from your self-check are in the message.</span>
+          </p>
           <textarea class="input" id="f-message" name="message" rows="5" maxlength="1000" required aria-describedby="e-message"></textarea>
           <span class="err" id="e-message"></span>
           <span class="counter" data-counter aria-hidden="true"></span>

@@ -9,11 +9,15 @@ Each page starts with a JSON comment holding its metadata:
 Every page also gets its link preview (Open Graph) tags. The live build adds each page's main
 address (canonical), sitemap.xml and a robots.txt that lets search engines in.
 404.html is the page the web server shows for an unknown address.
+src/facts.json holds what only DCM can supply (prices, customers, LINE, setup steps, the form's
+sending address, the visitor counter). A part of a page that needs one of them is left out of the
+build until it is filled in: see "Facts from DCM" in README.md.
 Run:  python3 build.py             production build
       python3 build.py --preview   public preview: every page kept out of search engines
 """
 import functools
 import hashlib
+import html as html_lib
 import json
 import pathlib
 import re
@@ -111,6 +115,7 @@ SHELL = """<!DOCTYPE html>
 </main>
 {{footer}}
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/signal.js" defer></script>{{counter}}
 </body>
 </html>
 """
@@ -186,6 +191,112 @@ def keep_thai_phrases(html: str) -> str:
     return DATA_TH.sub(one_value, html)
 
 
+# ---------------------------------------------------------------- Facts from DCM
+BLOCK = re.compile(r"[ \t]*<!--if (\w+)-->\n?(.*?)[ \t]*<!--endif \1-->\n?", re.S)
+FACT = re.compile(r"\{\{fact:(\w+)\}\}")
+WEB = re.compile(r"https://[^\s\"'<>]+\Z")
+
+
+def load_facts() -> dict:
+    """Read src/facts.json and stop with a plain message if an entry is only half filled in."""
+
+    def stop(message: str):
+        raise SystemExit(f"facts.json: {message}")
+
+    blank = {
+        "form_endpoint": "", "line_name": "", "line_url": "", "customers": [], "setup_steps": [], "prices": [],
+        "visitor_counter": {"script": "", "attributes": {}}, "pdpa_check_approved": False,
+    }
+    try:
+        given = json.loads((SRC / "facts.json").read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        stop(f"line {err.lineno} can't be read. Look for a missing comma or quotation mark there or on the line above")
+    for key, value in given.items():
+        if key not in blank:
+            stop(f'"{key}" is not one of its names. They are: {", ".join(blank)}')
+        if type(value) is not type(blank[key]):
+            stop(f'"{key}" has the wrong kind of value. See "Facts from DCM" in README.md')
+    facts = {**blank, **given}
+    facts["visitor_counter"] = {**blank["visitor_counter"], **facts["visitor_counter"]}
+
+    def both(entry: dict, where: str, *names: str) -> None:
+        for name in names:
+            for code in ("en", "th"):
+                if not str(entry.get(f"{name}_{code}", "")).strip():
+                    stop(f'{where} needs "{name}_{code}"')
+
+    for key in ("form_endpoint", "line_url"):
+        if facts[key] and not WEB.match(facts[key]):
+            stop(f'"{key}" must be a whole https:// address')
+    if bool(facts["line_url"]) != bool(facts["line_name"]):
+        stop('fill in both "line_name" and "line_url", or neither')
+    for i, c in enumerate(facts["customers"], 1):
+        if not c.get("name") or c.get("permission") is not True:
+            stop(f'customer {i} needs "name", and "permission": true once they have agreed to be shown')
+        if c.get("logo") and not (SRC / "assets" / "img" / c["logo"]).is_file():
+            stop(f'customer {i}: there is no src/assets/img/{c["logo"]}')
+        if c.get("quote_en") or c.get("quote_th"):
+            both(c, f"customer {i}'s quote", "quote", "person")
+    for i, step in enumerate(facts["setup_steps"], 1):
+        both(step, f"setup step {i}", "title", "text")
+    for i, plan in enumerate(facts["prices"], 1):
+        both(plan, f"price {i}", "name", "price", "unit", "covers")
+    counter = facts["visitor_counter"]
+    if counter["script"] and not WEB.match(counter["script"]):
+        stop('"visitor_counter" needs "script" to be a whole https:// address')
+    return facts
+
+
+def fact_rows(facts: dict) -> dict:
+    """The lists in facts.json as HTML, in both languages, for {{fact:...}} in the pages."""
+    esc = functools.partial(html_lib.escape, quote=True)
+
+    def words(tag: str, entry: dict, name: str, cls: str = "") -> str:
+        cls = f' class="{cls}"' if cls else ""
+        return f'<{tag}{cls} data-th="{esc(esc(entry[name + "_th"]))}">{esc(entry[name + "_en"])}</{tag}>'
+
+    names, quotes = [], []
+    for c in facts["customers"]:
+        mark = f'<img src="assets/img/{esc(c["logo"])}" alt="{esc(c["name"])}" loading="lazy">' if c.get("logo") else f'<span>{esc(c["name"])}</span>'
+        names.append(f'<li class="clients__one">{mark}</li>')
+        if c.get("quote_en"):
+            quotes.append(f'<li class="clients__quote"><blockquote>{words("p", c, "quote")}</blockquote>{words("p", c, "person", "clients__by")}</li>')
+    steps = [f'<li class="setup__step">{words("h3", s, "title")}{words("p", s, "text")}</li>' for s in facts["setup_steps"]]
+    prices = [
+        f'<li class="price" data-lit>{words("h3", p, "name")}<p class="price__n">{words("b", p, "price")} {words("span", p, "unit")}</p>{words("p", p, "covers")}</li>'
+        for p in facts["prices"]
+    ]
+    return {"customers": "".join(names), "quotes": "".join(quotes), "setup_steps": "".join(steps), "prices": "".join(prices)}
+
+
+def put_facts(html: str, facts: dict, preview: bool) -> str:
+    """Keep or drop each <!--if name-->...<!--endif name--> part, then fill in {{fact:name}}."""
+    have = {
+        "line": bool(facts["line_url"]),
+        "customers": bool(facts["customers"]),
+        "quotes": any(c.get("quote_en") for c in facts["customers"]),
+        "setup_steps": bool(facts["setup_steps"]),
+        "prices": bool(facts["prices"]),
+        # The PDPA self-check states the law. It stays off the live site until a lawyer has approved
+        # it; the preview shows it, marked as a draft.
+        "pdpa_check": preview or facts["pdpa_check_approved"],
+        "pdpa_draft": preview and not facts["pdpa_check_approved"],
+    }
+    while BLOCK.search(html):
+        html = BLOCK.sub(lambda m: m.group(2) if have[m.group(1)] else "", html)
+    values = {k: html_lib.escape(facts[k], quote=True) for k in ("form_endpoint", "line_name", "line_url")} | fact_rows(facts)
+    return FACT.sub(lambda m: values[m.group(1)], html)
+
+
+def counter_tag(facts: dict, preview: bool) -> str:
+    """The visitor counter's script, on the live site only, so previews are never counted."""
+    counter = facts["visitor_counter"]
+    if preview or not counter["script"]:
+        return ""
+    extra = "".join(f' {name}="{html_lib.escape(str(value), quote=True)}"' for name, value in counter["attributes"].items())
+    return f'\n<script src="{counter["script"]}"{extra} defer></script>'
+
+
 def page_url(base: str, name: str) -> str:
     return base if name == "index.html" else base + name
 
@@ -227,6 +338,7 @@ def from_root(html: str, base: str) -> str:
 
 def build(preview: bool = False) -> None:
     base = PREVIEW_URL if preview else LIVE_URL
+    facts = load_facts()
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
@@ -240,6 +352,9 @@ def build(preview: bool = False) -> None:
         if not match:
             raise SystemExit(f"{page.name}: missing metadata comment")
         meta = json.loads(match.group(1))
+        if meta["key"] == "pdpacheck" and not (preview or facts["pdpa_check_approved"]):
+            print(f"left out {page.name}: waiting for a lawyer's approval (facts.json)")
+            continue
         body = raw[match.end():]
 
         header = partial["header"].replace(
@@ -259,10 +374,13 @@ def build(preview: bool = False) -> None:
             "header": header,
             "footer": partial["footer"],
             "body": body,
+            "counter": counter_tag(facts, preview),
             "robots": f'\n<meta name="robots" content="{robots}">' if robots else "",
             "share": "" if not_found else share_tags(page.name, meta, base, preview),
         }.items():
             html = html.replace("{{" + name + "}}", value)
+
+        html = put_facts(html, facts, preview)
 
         # Sprite icons sit next to visible text, so screen readers should skip them.
         html = re.sub(r'<svg class="(i[^"]*)">', r'<svg class="\1" aria-hidden="true">', html)

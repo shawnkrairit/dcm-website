@@ -1083,7 +1083,17 @@
     // A first line for the message once a demo or a trial and a product are chosen. It is written
     // only into an empty message, or over a line the page wrote itself: the visitor's words stay.
     let auto = '';
+    // The demo planner and the PDPA self-check leave a note in this tab and link here with
+    // &note=plan or &note=check: the note becomes the message, in the language of the page.
+    let note = null;
+    const wantN = new URLSearchParams(location.search).get('note');
+    try {
+      const kept = wantN && JSON.parse(sessionStorage.getItem('dcm-note'));
+      if (kept && kept.from === wantN && typeof kept.en === 'string' && typeof kept.th === 'string') note = kept;
+    } catch (e) { /* no storage or no note: the form starts as usual */ }
+    const noteBox = $('[data-note]');
     const starter = () => {
+      if (note && subjects && subjects.value === note.subject) return note[lang].slice(0, msg.maxLength);
       const p = products ? products.value : '';
       if (!wantsProduct() || !p) return '';
       return ft((p === 'dtime' ? 'msgDtime' : p === 'dmeets' ? 'msgDmeets' : 'msgBoth') + (subjects.value === 'trial' ? 'Trial' : ''));
@@ -1109,6 +1119,10 @@
         pickV.parentElement.classList.toggle('is-empty', !s);
       }
       if (fill) fillMessage();
+      if (noteBox) {
+        noteBox.hidden = !(note && subjects.value === note.subject && auto && msg.value.trim() === auto);
+        if (note) $$('[data-note-from]', noteBox).forEach((el) => { el.hidden = el.dataset.noteFrom !== note.from; });
+      }
     };
     if (subjects) [...subjects, ...(products ? [...products] : [])].forEach((r) => r.addEventListener('change', () => sync(true)));
     document.addEventListener('langchange', () => {
@@ -1124,11 +1138,12 @@
     const wantS = q.get('subject');
     const sPick = subjects && wantS ? [...subjects].find((r) => r.value === wantS) : null;
     if (sPick) sPick.checked = true;
-    const wantP = q.get('product');
+    const wantP = note && note.product ? note.product : q.get('product');
     const pPick = sPick && products && wantP ? [...products].find((r) => r.value === wantP) : null;
     if (pPick && wantsProduct()) pPick.checked = true;
     sync(false);
     fillMessage();
+    sync(false); // the line about the note, now that the message is in
 
     const fieldText = (name) => {
       const el = form.elements[name];

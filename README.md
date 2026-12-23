@@ -17,6 +17,8 @@ The preview is view-only. Every page carries `noindex` and `robots.txt` blocks c
 | Solutions | `src/pages/solutions.html` |
 | Products: DTime and Dmeets | `src/pages/products.html` |
 | Use cases: a university and a café | `src/pages/use-cases.html` |
+| Plan your demo | `src/pages/demo-planner.html` |
+| PDPA self-check (not on the live site until a lawyer approves it) | `src/pages/pdpa-check.html` |
 | Contact | `src/pages/contact.html` |
 | Privacy policy | `src/pages/privacy-policy.html` |
 | Page not found | `src/pages/404.html` |
@@ -69,6 +71,19 @@ Security: every page carries a small Content Security Policy (`object-src 'none'
   - **Print a one-page handout** (under each setting) prints that setting on one A4 landscape page: a DCM header, its steps, the demo as it is on screen, a QR code that opens that screen, and a footer with the company's contact details (no copyright line). Printing the page any other way (Ctrl+P) gives all three, one per page. The layout is the `@media print` block at the end of `site.css`; it changes only this page. The page has no margin, so the browser adds no date, title, address or page number. The layout follows the page's real width with a container query, because while printing Chrome matches media queries against the paper picked in its dialog rather than the page size; a browser that prints portrait anyway gets the parts stacked on one portrait page.
   - The QR codes come from `src/assets/js/qr.js`, a small encoder in the page (`window.DCMQR.svg(text, label)` and `.png(text)`), so no link is sent anywhere to make them.
   - How it fits together: while a show is on, `DCMDemos.hold(true)` keeps each demo from starting its own tour and `DCMDemos.presenting(true)` stops a tour from scrolling the page. Each demo's tour returns `{ play, stop, halt, next, resume, at }`: `play({ paced })` resolves to `'done'`, `'user'` (the visitor took over) or `'system'`; `paced` may be a function, so Auto-play can be switched mid-screen.
+- Vote report maker (`src/pages/vote-report.html`, `src/assets/js/vote-report.js`, the `.vm` rules in `site.css`): the visitor writes an agenda item, casts the votes of 3 to 15 members round a table, and a sample vote report fills in beside it, to print or save as a PDF (one A4 page, only the paper).
+  - It is always marked as a sample, on screen and in print, and its footer says it isn't a record of a real meeting. Keep both: it carries the visitor's organization name and the Dmeets logo.
+  - What is typed stays in the page. Nothing is stored or sent, and it is only written as text (`textContent`).
+  - An item passes when For is more than half of the votes cast, the same rule as the vote on the Products page. The page says so, and that an organization's own rules may differ.
+  - The parts of the report (item, votes cast, For, Against, Abstain, resolution) are the ones the Products page lists for Dmeets. The layout is ours, not a copy of the real report.
+  - Linked from the homepage's Dmeets panel, the Products page ("Every vote ends in a report you can file"), the council vote on Use cases, and the footer.
+- Demo planner (`src/pages/demo-planner.html`, `src/assets/js/demo-planner.js`, the `.dp` rules in `site.css`): the visitor chooses topics, a length, a team size and times, and a run sheet fills in beside them. Topics are only things DTime and Dmeets do; add one only when the product does it.
+  - The plan keeps 10 minutes for questions (5 in a 30-minute demo) and shares the rest equally. Under 5 minutes a topic, it suggests fewer topics or a longer demo.
+  - **Send this plan** opens the contact form with the plan as the message, in the language of the page. The plan travels in `sessionStorage` (`dcm-note`), so it stays in the visitor's browser tab until they press Send. `demo-planner.html?product=dtime` or `?product=dmeets` starts with that product's topics chosen.
+- PDPA self-check (`src/pages/pdpa-check.html`, `src/assets/js/pdpa-check.js`, the `.pc` rules in `site.css`): ten questions, each with what the Act says and its section number, and a list at the end of what to look at first.
+  - The law was written from the Act's official Thai text (Office of the Council of State) and checked against it section by section on 23 December 2026. It covers the Act only, not the Committee's notifications. A lawyer still has to approve it. If you change a sentence, have it checked again.
+  - It never says an organization complies or doesn't. Keep it that way: ten Yes answers don't prove compliance, and a No doesn't prove a breach.
+  - Answers stay in the page. "Ask DCM about these" puts only the topics, not the answers, in the contact form.
 - Homepage, top to bottom: the hero (headline naming DTime and Dmeets, "Request a demo" and "Try the live demos", the line of the day and the stage below); About DCM (one band of facts about the CEO, worded as on `dej-udom-krairit.html`); the Solutions explorer; Featured products (try check-in and voting in place); a bento of five screens from the working demos, each linking to the demo or product section it comes from (still pictures with sample data: no figures, nothing counts up); Security (two plain lists of what DTime and Dmeets do, nothing that can't be checked); and the closing band. Add nothing to these that the products or the CEO's profile don't show.
 - Homepage hero: the DTime dashboard and Dmeets on a phone are HTML recreations (sample data) drawn at a fixed design size (the dashboard 1080px wide, the phone 260px, so the phone's text shows near its real size) and scaled to their frames by `src/assets/js/hero-scene.js` (the CSS `tan(atan2())` value is only a no-script fallback, since Safari computes it wrongly). The dashboard's three cards read left to right in the day's order: attendance, approvals, then "My time off", which the phone covers; the phone never covers the approvals. The window has no foot: the hero's bottom edge cuts it, through filler rows only. The same script plays one working day once at least half the stage is on screen: Nattaya checks in and GPS confirms it, she approves Pichai's leave, the phone pastes a meeting ID and joins the board meeting, the resolution passes 7 to 1, and the signed minutes arrive. Each moment fills its dot on the line of page text above the stage (`[data-day]`), and its replay button plays the day again. With reduced motion it shows the finished day at once. While the hero's buttons are on screen, the header's "Request a demo" is an outline (`.is-hero` on the header), so the first screen has one solid button. On phones the dashboard switches to its own narrow layout (drawn 360px wide, so its text stays readable): the attendance card, then a pan down to the approvals for that step. The phone is hidden there.
 - Interior pages (everything but Home) share these parts:
@@ -90,10 +105,16 @@ Security: every page carries a small Content Security Policy (`object-src 'none'
 
 ## Motion
 
-Motion answers something the visitor did, or what comes into view as they scroll. Beyond that, only the homepage hero, the homepage app panels, the closing band's glow and the demo tours move on their own. The owner wants the site lively, so keep this motion. Interface motion stays under 300ms and eases out on one curve, `--ease-out: cubic-bezier(.23, 1, .32, 1)`; only moves across the screen (between pages, Present, the tour pointer) take longer. The timings are tokens in `:root` in `site.css`, by role: `--t-press` 100ms, `--t-nudge` 150ms, `--t-swap-out` 120ms, `--t-swap-in` 180ms, `--t-num` 180ms, `--t-fade` 200ms, `--t-reveal` 200ms, `--t-move` 240ms, `--t-draw` 240ms and `--t-enter` 400ms (the first screen on a fresh landing). Hover effects only happen with a mouse or trackpad (`(hover: hover) and (pointer: fine)`). With reduced motion every one of these is off (the change happens at once, nothing shakes), and a browser without view transitions changes at once as before.
+Motion answers something the visitor did, or what comes into view as they scroll. Beyond that, only the homepage hero, the homepage app panels, the closing band's glow, the demo tours and the first few seconds of the dots (see The signal layer) move on their own. The owner wants the site lively, so keep this motion. Interface motion stays under 300ms and eases out on one curve, `--ease-out: cubic-bezier(.23, 1, .32, 1)`; only moves across the screen (between pages, Present, the tour pointer) take longer. The timings are tokens in `:root` in `site.css`, by role: `--t-press` 100ms, `--t-nudge` 150ms, `--t-swap-out` 120ms, `--t-swap-in` 180ms, `--t-num` 180ms, `--t-fade` 200ms, `--t-reveal` 200ms, `--t-move` 240ms, `--t-draw` 240ms and `--t-enter` 400ms (the first screen on a fresh landing). Hover effects only happen with a mouse or trackpad (`(hover: hover) and (pointer: fine)`). With reduced motion every one of these is off (the change happens at once, nothing shakes), and a browser without view transitions changes at once as before.
 
 - **Between pages**: the page fades and rises into the next one (`@view-transition` in `site.css`). The leader photos travel between About and each bio page, and a product's logo, name and tagline travel from its home page card to its section on the Products page (`products.html#dtime`, `#dmeets`) and back. Off screen when the link is clicked, they leave with the page instead of flying in from far away (`initPageMoves` in `site.js`). A link to a part of a page opens right there instead of scrolling smoothly down from the top, which matters most for the QR links to the Use cases demos; in Chrome it also holds the first paint until that part has loaded, so the top doesn't flash first (the head script in `build.py`). The header is `position: fixed`, not sticky: Safari draws a sticky header blank during a transition on a scrolled page.
 - **Arriving on a page**: on a fresh landing the first screen's parts (`[data-anim]`) settle in once: they fade in over 400ms and rise 12px, 60ms apart. Arriving from another page through a page transition, that transition is the entrance: the head script in `build.py` marks `html.from-vt` and the parts are simply there.
+- **The signal layer** (`src/assets/js/signal.js`): one idea used across the site, a field of dots like the ones the map of Thailand is drawn with, that light up when something happens.
+  - **Fields** sit behind page heroes, navy sections, closing bands and anything with `data-signal` (`light`, `dark` or `blue`). A ring opens each one the first time it is seen, the pointer lights the dots round it, a tap sends a ring out, and short packets run along the grid while the page scrolls.
+  - **Product moments** send a ring from where they happen: `DCMSignal.ping(element)`. The hero's check-in, approval, vote and vote report do, and so do the vote report maker's stamp, a topic added to the demo plan and an answer in the self-check.
+  - **The map** (`data-land`) sends packets between dots inside Thailand; none crosses the border.
+  - **Cards** listed in `LIT` (or marked `data-lit`) take a soft light under the mouse.
+  - Dots keep clear of words and buttons; mark anything else they should avoid with `data-quiet`. Whatever starts by itself stops within 5 seconds, and nothing is drawn while a field is still or off screen. With reduced motion the dots stand still.
 - **Scrolling down** (`initScrollMotion` in `site.js`): each part plays once per page view, when it comes into view. Anything already on screen when the page opens is never hidden.
   - **Section headings** (`RISE_HEADS`) rise into view word by word from behind a mask, one line after another, and the lead paragraph under each heading fades up 12px after them.
   - **Groups** (`RISE_GROUPS`: the facts and leader cards on About, the books, the FAQ, the next steps and so on) bring their items up 24px on uneven gaps, so they arrive as a wave rather than a metronome.
@@ -120,7 +141,40 @@ Motion answers something the visitor did, or what comes into view as they scroll
 
 ## Contact form
 
-By default, **Send by email** opens the visitor's email app with the message addressed to `contact@dcm.co.th`. To send straight from the page instead, set `data-endpoint` on the form card in `src/pages/contact.html` to a form service, or to your own API that accepts a JSON POST.
+By default, **Send by email** opens the visitor's email app with the message addressed to `contact@dcm.co.th`. To send straight from the page instead, put the address of a form service, or of your own API that accepts a JSON POST, in `form_endpoint` in `src/facts.json` (see Facts from DCM).
+
+## Facts from DCM
+
+Some parts of the site need facts only DCM has. They are built and stay hidden until the fact is in `src/facts.json`. Leave an entry blank and nothing about it shows. If an entry is half filled in, the build stops and says what is missing. Never fill one with an example: whatever is in this file is published.
+
+| Entry | What it shows |
+| --- | --- |
+| `form_endpoint` | The contact form sends from the page instead of opening an email app. A whole `https://` address. |
+| `line_name`, `line_url` | LINE on the Contact page and in the footer. |
+| `customers` | "Organizations that use DTime and Dmeets" on the homepage. `permission` must be `true`: the customer has agreed to be named. |
+| `setup_steps` | "What happens after you say yes" on Products. |
+| `prices` | Prices on Products. |
+| `visitor_counter` | The script of a visitor counting service, on the live site only. |
+| `pdpa_check_approved` | `true` puts the PDPA self-check, and the links to it, on the live site. The preview always shows it, marked as a draft. |
+
+How the entries are written:
+
+```json
+"customers": [
+  { "name": "", "logo": "file-in-assets-img.png", "permission": true,
+    "quote_en": "", "quote_th": "", "person_en": "", "person_th": "" }
+],
+"setup_steps": [
+  { "title_en": "", "title_th": "", "text_en": "", "text_th": "" }
+],
+"prices": [
+  { "name_en": "", "name_th": "", "price_en": "", "price_th": "",
+    "unit_en": "", "unit_th": "", "covers_en": "", "covers_th": "" }
+],
+"visitor_counter": { "script": "https://...", "attributes": { "data-site": "" } }
+```
+
+A customer needs only `name` and `permission`; the logo and the quote are optional. A quote needs all four of its parts.
 
 ## Before going live
 
@@ -130,5 +184,8 @@ By default, **Send by email** opens the visitor's email app with the message add
 - [ ] Confirm that the About page may mention Dej-Udom & Associates.
 - [ ] Homepage: confirm "Thai and English" (both products work in both languages) and "PDPA consulting" (offered as a service) under the hero buttons, and that the Security list matches how DTime and Dmeets are set up (`src/pages/index.html`).
 - [ ] Prof. Dej-Udom's positions: his profile is in English only, so check the Thai names marked `CONFIRM` in `src/pages/dej-udom-krairit.html`: the Thai Bar's International Affairs Committee, the Advanced Judicial Administration Program, the two Senate committees, the National Reconciliation Commission (taken to be the 2005–2006 one, กอส.) and the Legal Governance Foundation (shown in English on the Thai page for now).
+- [ ] Vote report maker: compare the sample with a real Dmeets vote report, and match its headings and order if they differ (`src/pages/vote-report.html`).
+- [ ] PDPA self-check: a lawyer reads all ten questions in both languages, and DCM confirms it offers PDPA consulting. Then set `pdpa_check_approved` to `true` in `src/facts.json`. Until then the live build leaves the page out.
+- [ ] `src/facts.json`: fill in what DCM supplies (see Facts from DCM). If a form service or a visitor counter is added, update the privacy policy to name it (section 9 covers cookies).
 - [ ] The web server: show `404.html` for unknown addresses, open `about.html` at `/about` (the old site's addresses had no `.html`), and send `/case-studies` to `/use-cases.html`.
 - [ ] Build without `--preview` for the live domain.

@@ -1,0 +1,153 @@
+<!--{"key": "demoplanner", "title_en": "Plan your demo | DCM", "title_th": "วางแผนการสาธิต | DCM", "desc": "Choose what you want to see in DTime and Dmeets, how long you have and when suits you, then send the plan to DCM with your demo request."}-->
+<section class="page-hero dp-hero">
+  <div class="container">
+    <ol class="crumbs" data-anim="1">
+      <li><a href="index.html" data-th="หน้าแรก">Home</a></li>
+      <li><a href="contact.html" data-th="ติดต่อเรา">Contact</a></li>
+      <li aria-current="page" data-th="วางแผนการสาธิต">Plan your demo</li>
+    </ol>
+    <h1 class="h-1" data-anim="1" data-th="<span class='nowrap'>เลือกสิ่งที่อยากเห็น</span><wbr><span class='nowrap'>ในการสาธิต</span>">Choose what you'll see in your demo</h1>
+    <p class="lead" data-anim="2" data-th="เลือกหัวข้อที่สนใจ แล้วแผนการสาธิตจะเรียงให้เห็นทันที จากนั้นส่งให้ DCM พร้อมคำขอนัดสาธิต">Pick the topics that matter to your team and watch the plan take shape. Then send it to DCM with your demo request.</p>
+  </div>
+</section>
+
+<!-- The planner. demo-planner.js builds the plan beside the choices and hands it to the contact form
+     (sessionStorage 'dcm-note'). Topics are only things DTime and Dmeets do, worded as on Products. -->
+<section class="dp" data-dp>
+  <div class="container dp__grid">
+    <form class="dp__pick" novalidate>
+      <fieldset class="dp-set">
+        <legend class="dp-set__h" data-th="อยากเห็นอะไรบ้าง">What would you like to see?</legend>
+        <p class="dp-set__p" data-th="แผนจะเรียงตามลำดับที่คุณเลือก">The plan follows the order you choose them in.</p>
+        <div class="dp-group">
+          <h3 class="dp-group__h"><img src="assets/img/dtime-logo.png" alt="" width="28" height="28">DTime</h3>
+          <div class="dp-group__list">
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="checkin" data-product="dtime">
+              <svg class="i"><use href="#i-pin"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="เช็คอินจากมือถือ">Check-in from a phone</b><small data-th="ใครเข้างานแล้ว และเช็คอินจากที่ไหน">Who is in, and where they checked in</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="leave" data-product="dtime">
+              <svg class="i"><use href="#i-palm"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="การขอลาและการอนุมัติ">Leave requests and approvals</b><small data-th="ขอลา อนุมัติ และนับวันลาคงเหลือในที่เดียว">Requested, approved and counted in one place</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="teams" data-product="dtime">
+              <svg class="i"><use href="#i-chart"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="ภาพรวมทีมและแผนก">Teams and departments</b><small data-th="ติดตามงานของทุกทีมและทุกแผนก">Follow the work of every team</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="portal" data-product="dtime">
+              <svg class="i"><use href="#i-monitor"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="ระบบผู้ดูแล DTime">The DTime portal</b><small data-th="หน้าจอที่ทีม HR ใช้ทุกวัน">What HR teams use every day</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+          </div>
+        </div>
+        <div class="dp-group">
+          <h3 class="dp-group__h"><img src="assets/img/dmeets-logo.png" alt="" width="28" height="28">Dmeets</h3>
+          <div class="dp-group__list">
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="vote" data-product="dmeets">
+              <svg class="i"><use href="#i-vote"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="การลงมติในที่ประชุม">Voting in a meeting</b><small data-th="ลงคะแนนและเห็นผลทันที">Cast votes and see the result live</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="report" data-product="dmeets">
+              <svg class="i"><use href="#i-file"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="รายงานผลการลงคะแนน">The vote report</b><small data-th="ระบบสร้างให้อัตโนมัติหลังการลงมติ">Made automatically after a vote</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="entry" data-product="dmeets">
+              <svg class="i"><use href="#i-door"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="การอนุญาตให้เข้าประชุม">Who gets in</b><small data-th="ห้องรอ รหัสผ่าน และการเข้าสู่ระบบ">Waiting room, passcode and sign-in</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+            <label class="dp-topic">
+              <input type="checkbox" name="topic" value="meet" data-product="dmeets">
+              <svg class="i"><use href="#i-video"/></svg>
+              <span class="dp-topic__t"><b data-name data-th="การประชุมออนไลน์">Video meetings</b><small data-th="นัดหมาย เข้าร่วม แชร์หน้าจอ และบันทึกการประชุม">Schedule, join, share a screen and record</small></span>
+              <svg class="dp-topic__tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="dp-set">
+        <legend class="dp-set__h" data-th="มีเวลานานเท่าใด">How long do you have?</legend>
+        <div class="subj-seg dp-seg">
+          <label><input type="radio" name="minutes" value="30"><span data-name data-th="30 นาที">30 minutes</span></label>
+          <label><input type="radio" name="minutes" value="45" checked><span data-name data-th="45 นาที">45 minutes</span></label>
+          <label><input type="radio" name="minutes" value="60"><span data-name data-th="60 นาที">60 minutes</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dp-set">
+        <legend class="dp-set__h" data-th="จะมีผู้ใช้งานประมาณกี่คน">About how many people would use it?</legend>
+        <div class="subj-seg dp-seg dp-seg--4">
+          <label><input type="radio" name="people" value="20"><span data-name data-th="ไม่เกิน 20 คน">Up to 20</span></label>
+          <label><input type="radio" name="people" value="100"><span data-name data-th="21–100 คน">21 to 100</span></label>
+          <label><input type="radio" name="people" value="500"><span data-name data-th="101–500 คน">101 to 500</span></label>
+          <label><input type="radio" name="people" value="more"><span data-name data-th="มากกว่า 500 คน">More than 500</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dp-set">
+        <legend class="dp-set__h" data-th="ช่วงเวลาใดสะดวก">When suits you?</legend>
+        <p class="dp-set__p" data-th="เลือกได้มากกว่าหนึ่งช่วง">Choose as many as you like.</p>
+        <div class="dp-slots">
+          <span></span>
+          <span class="dp-slots__d" aria-hidden="true" data-th="จ.">Mon</span>
+          <span class="dp-slots__d" aria-hidden="true" data-th="อ.">Tue</span>
+          <span class="dp-slots__d" aria-hidden="true" data-th="พ.">Wed</span>
+          <span class="dp-slots__d" aria-hidden="true" data-th="พฤ.">Thu</span>
+          <span class="dp-slots__d" aria-hidden="true" data-th="ศ.">Fri</span>
+          <span class="dp-slots__p" aria-hidden="true" data-th="ช่วงเช้า">Morning</span>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="mon-am" aria-label="Monday morning" data-th-al="วันจันทร์ ช่วงเช้า"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="tue-am" aria-label="Tuesday morning" data-th-al="วันอังคาร ช่วงเช้า"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="wed-am" aria-label="Wednesday morning" data-th-al="วันพุธ ช่วงเช้า"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="thu-am" aria-label="Thursday morning" data-th-al="วันพฤหัสบดี ช่วงเช้า"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="fri-am" aria-label="Friday morning" data-th-al="วันศุกร์ ช่วงเช้า"><i aria-hidden="true"></i></label>
+          <span class="dp-slots__p" aria-hidden="true" data-th="ช่วงบ่าย">Afternoon</span>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="mon-pm" aria-label="Monday afternoon" data-th-al="วันจันทร์ ช่วงบ่าย"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="tue-pm" aria-label="Tuesday afternoon" data-th-al="วันอังคาร ช่วงบ่าย"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="wed-pm" aria-label="Wednesday afternoon" data-th-al="วันพุธ ช่วงบ่าย"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="thu-pm" aria-label="Thursday afternoon" data-th-al="วันพฤหัสบดี ช่วงบ่าย"><i aria-hidden="true"></i></label>
+          <label class="dp-slot"><input type="checkbox" name="slot" value="fri-pm" aria-label="Friday afternoon" data-th-al="วันศุกร์ ช่วงบ่าย"><i aria-hidden="true"></i></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="dp__side">
+      <div class="dp-plan" id="plan" data-signal="dark">
+        <div class="dp-plan__in">
+          <div class="dp-plan__top">
+            <h2 class="dp-plan__h" data-th="แผนการสาธิตของคุณ">Your demo plan</h2>
+            <p class="dp-plan__len"><b data-len>45</b> <span data-th="นาที">minutes</span></p>
+          </div>
+          <div class="dp-run">
+            <span class="dp-run__line" aria-hidden="true"><i data-pulse></i></span>
+            <ol data-run></ol>
+          </div>
+          <p class="dp-plan__empty" data-empty data-th="เลือกหัวข้อ แล้วหัวข้อนั้นจะแสดงที่นี่">Choose a topic and it appears here.</p>
+          <p class="dp-plan__tip" data-tip hidden></p>
+          <dl class="dp-plan__facts">
+            <div data-row="people" hidden><dt data-th="ผู้ใช้งาน">People</dt><dd></dd></div>
+            <div data-row="slots" hidden><dt data-th="เวลาที่สะดวก">Times that suit you</dt><dd></dd></div>
+          </dl>
+          <a class="btn btn--light btn--lg btn--block" href="contact.html?subject=demo" data-send><span data-th="ส่งแผนนี้ให้ DCM">Send this plan to DCM</span></a>
+          <p class="dp-plan__note" data-th="ปุ่มนี้เปิดแบบฟอร์มติดต่อโดยใส่แผนไว้ในข้อความ ระบบจะยังไม่ส่งจนกว่าคุณจะกดส่ง และ DCM จะยืนยันวันเวลากับคุณอีกครั้ง">This opens the contact form with your plan in the message. Nothing is sent until you press Send there. DCM confirms the day and time with you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+  <a class="dp-bar" href="#plan" data-bar><span data-bar-t></span><svg class="i"><use href="#i-chevron"/></svg></a>
+</section>
+<script src="assets/js/demo-planner.js" defer></script>

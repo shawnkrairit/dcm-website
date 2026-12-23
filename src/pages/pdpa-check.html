@@ -1,0 +1,141 @@
+<!--{"key": "pdpacheck", "title_en": "PDPA self-check: ten questions | DCM", "title_th": "แบบตรวจสอบ PDPA ด้วยตนเอง 10 ข้อ | DCM", "desc": "Ten questions based on Thailand's Personal Data Protection Act. See which parts of handling personal data your organization should look at first."}-->
+<section class="page-hero pc-hero">
+  <div class="container">
+    <ol class="crumbs" data-anim="1">
+      <li><a href="index.html" data-th="หน้าแรก">Home</a></li>
+      <li><a href="solutions.html#pdpa" data-th="ที่ปรึกษาด้าน PDPA">PDPA consulting</a></li>
+      <li aria-current="page" data-th="แบบตรวจสอบด้วยตนเอง">Self-check</li>
+    </ol>
+    <!--if pdpa_draft-->
+    <p class="pc-draft" data-th="ฉบับร่าง: รอนักกฎหมายตรวจทาน หน้านี้ยังไม่แสดงบนเว็บไซต์จริง">Draft: a lawyer still has to review this page. It isn't on the live site.</p>
+    <!--endif pdpa_draft-->
+    <h1 class="h-1" data-anim="1" data-th="<span class='nowrap'>ตรวจสอบการดูแล</span><wbr><span class='nowrap'>ข้อมูลส่วนบุคคล</span><wbr><span class='nowrap'>ขององค์กรคุณ</span>">Check how you handle personal data</h1>
+    <p class="lead" data-anim="2" data-th="คำถาม 10 ข้อจากพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 คำตอบของคุณอยู่ในหน้านี้เท่านั้น">Ten questions based on Thailand's Personal Data Protection Act. Your answers stay on this page.</p>
+  </div>
+</section>
+
+<!-- The law on this page was written from the Act's official Thai text (Office of the Council of State,
+     read 23 December 2026) and checked against it section by section. It must not go live until a lawyer
+     has approved it: "pdpa_check_approved" in src/facts.json. Change a sentence here and it needs
+     checking again. Without scripts the ten questions stand as a plain list. -->
+<section class="section section--navy pc" data-pc>
+  <div class="container pc__grid">
+    <div class="pc__ask">
+      <p class="pc__count" data-count hidden></p>
+      <ol class="pc__list" data-list>
+        <li class="pc-q" data-q="ground">
+          <p class="pc-q__t" data-t data-th="เหตุตามกฎหมาย">Legal ground</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณทราบหรือไม่ว่ากฎหมายให้เก็บข้อมูลส่วนบุคคลแต่ละประเภทที่มีอยู่ได้ด้วยเหตุใด">Do you know why you're allowed to hold each kind of personal data you keep?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 24">Section 24</p>
+            <p data-law data-th="การเก็บรวบรวมข้อมูลส่วนบุคคลต้องได้รับความยินยอมจากเจ้าของข้อมูล เว้นแต่มีเหตุตามมาตรา 24 เช่น จำเป็นเพื่อปฏิบัติตามสัญญาที่เจ้าของข้อมูลเป็นคู่สัญญา หรือเป็นการปฏิบัติตามกฎหมาย">Collecting personal data needs the person's consent, unless a ground in section 24 applies. Two examples are when you need the data to carry out a contract with that person, and when you're complying with a law.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="notice">
+          <p class="pc-q__t" data-t data-th="การแจ้งเจ้าของข้อมูล">Telling people</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณแจ้งวัตถุประสงค์ให้เจ้าของข้อมูลทราบก่อนหรือในขณะเก็บข้อมูลจากเจ้าของข้อมูลหรือไม่">Do you tell people why you're collecting their data, before or while you collect it from them?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 23">Section 23</p>
+            <p data-law data-th="มาตรา 23 กำหนดรายละเอียดที่ต้องแจ้ง เช่น วัตถุประสงค์ ระยะเวลาเก็บ ผู้ที่อาจได้รับข้อมูล วิธีติดต่อ และสิทธิของเจ้าของข้อมูล เว้นแต่เจ้าของข้อมูลทราบรายละเอียดนั้นอยู่แล้ว">Section 23 lists what to tell them, including the purpose, how long you keep the data, who may receive it, how to contact you and their rights. You don't have to tell people what they already know.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="sensitive" data-na>
+          <p class="pc-q__t" data-t data-th="ข้อมูลอ่อนไหว">Sensitive data</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="หากเก็บข้อมูลอ่อนไหว เช่น ข้อมูลสุขภาพ ศาสนา หรือข้อมูลสแกนลายนิ้วมือ คุณได้รับความยินยอมโดยชัดแจ้งหรือมีเหตุอื่นที่กฎหมายอนุญาตหรือไม่">For sensitive data, such as health records, religion or fingerprint scans, do you have explicit consent or another ground the Act allows?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 26">Section 26</p>
+            <p data-law data-th="มาตรา 26 ห้ามเก็บรวบรวมข้อมูลอ่อนไหวโดยไม่ได้รับความยินยอมโดยชัดแจ้ง เว้นแต่เข้าข้อยกเว้นในมาตรานี้ ข้อมูลอ่อนไหวยังรวมถึงประวัติอาชญากรรม ความพิการ ข้อมูลสหภาพแรงงาน และข้อมูลชีวภาพที่ทำให้ยืนยันตัวตนได้ เช่น ข้อมูลภาพจำลองใบหน้าหรือข้อมูลจำลองลายนิ้วมือ ประวัติอาชญากรรมต้องมีมาตรการคุ้มครองเพิ่มเติมด้วย">Section 26 prohibits collecting sensitive data without explicit consent, unless one of its exceptions applies. It also covers criminal records, disability, union data and biometric data that can confirm who someone is, such as face or fingerprint templates. Criminal records also need extra safeguards.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="requests">
+          <p class="pc-q__t" data-t data-th="คำขอสำเนาข้อมูล">Requests for copies</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="หากมีผู้ขอสำเนาข้อมูลของตน คุณดำเนินการให้ได้ภายใน 30 วันหรือไม่">If someone asks for a copy of their data, can you give it to them within 30 days?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 30">Section 30</p>
+            <p data-law data-th="เจ้าของข้อมูลมีสิทธิขอเข้าถึงและขอรับสำเนาข้อมูลของตน หากไม่มีเหตุปฏิเสธตามมาตรา 30 ต้องดำเนินการตามคำขอโดยไม่ชักช้า และไม่เกิน 30 วันนับแต่วันที่ได้รับคำขอ">People can ask to see and copy the data you hold about them. Unless section 30 lets you refuse, you must comply without delay, and no later than 30 days after you receive the request.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="security">
+          <p class="pc-q__t" data-t data-th="ความมั่นคงปลอดภัย">Security</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณมีมาตรการป้องกันไม่ให้ข้อมูลสูญหาย หรือถูกเข้าถึงหรือแก้ไขโดยผู้ไม่มีสิทธิหรือไม่">Do you have measures to stop personal data being lost, opened or changed by someone who shouldn't?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 37(1)">Section 37(1)</p>
+            <p data-law data-th="มาตรา 37(1) กำหนดให้มีมาตรการรักษาความมั่นคงปลอดภัยที่เหมาะสมตามมาตรฐานขั้นต่ำที่คณะกรรมการคุ้มครองข้อมูลส่วนบุคคลประกาศกำหนด และต้องทบทวนเมื่อมีความจำเป็นหรือเมื่อเทคโนโลยีเปลี่ยนแปลงไป">Section 37(1) requires appropriate security measures that meet the minimum standards set by the Personal Data Protection Committee. You must review them when necessary or when technology changes.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="deletion">
+          <p class="pc-q__t" data-t data-th="การลบข้อมูล">Deleting data</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณมีระบบลบข้อมูลส่วนบุคคลที่ไม่จำเป็นต้องใช้แล้วหรือไม่">Do you have a system for deleting personal data you no longer need?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 37(3)">Section 37(3)</p>
+            <p data-law data-th="มาตรา 37(3) กำหนดให้มีระบบตรวจสอบเพื่อลบหรือทำลายข้อมูลเมื่อพ้นระยะเวลาเก็บรักษา เมื่อเกินความจำเป็น หรือเมื่อเจ้าของข้อมูลใช้สิทธิขอให้ลบหรือถอนความยินยอม โดยมีข้อยกเว้น เช่น การเก็บไว้เพื่อปฏิบัติตามกฎหมาย">Section 37(3) requires a system for checking and deleting data when its retention period ends, when it is no longer needed, or when the person withdraws consent or uses their right to have it deleted. There are exceptions, such as keeping data to comply with a law.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="breach">
+          <p class="pc-q__t" data-t data-th="เหตุข้อมูลรั่วไหล">Data leaks</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="หากข้อมูลรั่วไหลคืนนี้ ทีมของคุณทราบหรือไม่ว่าต้องแจ้งใครและภายในเมื่อใด">If personal data leaked tonight, would your team know whom to tell, and by when?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 37(4)">Section 37(4)</p>
+            <p data-law data-th="ต้องแจ้งเหตุละเมิดแก่สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลโดยไม่ชักช้า ภายใน 72 ชั่วโมงนับแต่ทราบเหตุเท่าที่จะสามารถกระทำได้ เว้นแต่ไม่มีความเสี่ยงต่อสิทธิและเสรีภาพของบุคคล หากมีความเสี่ยงสูง ต้องแจ้งเจ้าของข้อมูลพร้อมแนวทางการเยียวยาโดยไม่ชักช้าด้วย">You must report a breach to the Office of the Personal Data Protection Committee without delay and, where possible, within 72 hours of learning of it, unless it poses no risk to people's rights and freedoms. If the risk is high, you must also tell the people affected without delay, and how it will be remedied.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="providers" data-na>
+          <p class="pc-q__t" data-t data-th="ผู้ให้บริการภายนอก">Outside providers</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณมีข้อตกลงเรื่องข้อมูลกับผู้ให้บริการทุกรายที่ดูแลข้อมูลส่วนบุคคลแทนคุณหรือไม่">Do you have a data agreement with every provider that handles personal data for you?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 40">Section 40</p>
+            <p data-law data-th="ผู้ให้บริการที่ดำเนินการกับข้อมูลส่วนบุคคลตามคำสั่งของคุณ เช่น บริษัทรับทำเงินเดือน เป็นผู้ประมวลผลข้อมูลส่วนบุคคล มาตรา 40 กำหนดให้คุณมีข้อตกลงระหว่างกันเพื่อควบคุมให้การดำเนินงานเป็นไปตามกฎหมายนี้">A provider that handles personal data on your instructions, such as a payroll company, is a processor. Section 40 requires you to have an agreement that keeps its work within the Act.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="records" data-na>
+          <p class="pc-q__t" data-t data-th="บันทึกรายการ">Records</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="คุณบันทึกไว้หรือไม่ว่าเก็บข้อมูลส่วนบุคคลใด เพื่ออะไร และนานเท่าใด">Do you keep a record of what personal data you collect, why, and for how long?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 39">Section 39</p>
+            <p data-law data-th="มาตรา 39 กำหนดรายการที่ต้องบันทึก จะเป็นหนังสือหรือระบบอิเล็กทรอนิกส์ก็ได้ กิจการขนาดเล็กอาจได้รับยกเว้นรายการส่วนใหญ่ตามหลักเกณฑ์ที่คณะกรรมการประกาศกำหนด เว้นแต่เก็บหรือใช้ข้อมูลส่วนบุคคลเกินกว่าเป็นครั้งคราว มีข้อมูลอ่อนไหว หรือมีความเสี่ยงต่อสิทธิและเสรีภาพของเจ้าของข้อมูล">Section 39 lists what to record, on paper or electronically. The Committee can exempt small businesses from most of the list, but not if they handle personal data more than occasionally, handle sensitive data, or put people's rights at risk.</p>
+          </div>
+        </li>
+        <li class="pc-q" data-q="abroad" data-na>
+          <p class="pc-q__t" data-t data-th="การส่งข้อมูลไปต่างประเทศ">Data sent abroad</p>
+          <h2 class="pc-q__h" tabindex="-1" data-th="หากส่งข้อมูลส่วนบุคคลไปต่างประเทศ คุณตรวจสอบแล้วหรือไม่ว่าส่งได้ตามกฎหมาย">If you send personal data abroad, have you checked that the transfer is allowed?</h2>
+          <div class="pc-q__law">
+            <p class="pc-q__sec" data-sec data-th="มาตรา 28, 29">Sections 28 and 29</p>
+            <p data-law data-th="ตามมาตรา 28 ประเทศปลายทางต้องมีมาตรฐานการคุ้มครองข้อมูลส่วนบุคคลที่เพียงพอ เว้นแต่เข้าข้อยกเว้น ส่วนมาตรา 29 กำหนดช่องทางอื่นไว้ รวมถึงการจัดให้มีมาตรการคุ้มครองที่เหมาะสมตามหลักเกณฑ์ที่คณะกรรมการประกาศกำหนด">Under section 28, the destination must have adequate data protection standards, unless an exception applies. Section 29 sets out other routes, including appropriate safeguards that meet the Committee's rules.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="pc__answers" data-answers role="group" aria-label="Your answer" data-th-al="คำตอบของคุณ" hidden>
+        <button class="pc-a" type="button" data-a="yes"><i aria-hidden="true"></i><span data-th="ใช่">Yes</span></button>
+        <button class="pc-a" type="button" data-a="unsure"><i aria-hidden="true"></i><span data-th="ไม่แน่ใจ">Not sure</span></button>
+        <button class="pc-a" type="button" data-a="no"><i aria-hidden="true"></i><span data-th="ไม่ใช่">No</span></button>
+        <button class="pc-a pc-a--na" type="button" data-a="na" hidden><span data-th="ไม่เกี่ยวข้องกับเรา">Doesn't apply to us</span></button>
+      </div>
+      <button class="pc__back" type="button" data-back hidden><svg class="i"><use href="#i-chev-l"/></svg><span data-th="ข้อก่อนหน้า">Previous question</span></button>
+
+      <div class="pc__done" data-done hidden>
+        <h2 class="pc__done-h" tabindex="-1" data-done-h></h2>
+        <p class="pc__done-p" data-done-p></p>
+        <ol class="pc__todo" data-todo></ol>
+        <div class="pc__done-btns">
+          <a class="btn btn--light btn--lg" href="contact.html?subject=other" data-askus data-th="ถาม DCM เรื่องนี้">Ask DCM about these</a>
+          <button class="btn btn--outline-light btn--lg" type="button" data-print data-th="พิมพ์รายการนี้">Print this list</button>
+          <button class="pc__again" type="button" data-again data-th="เริ่มใหม่">Start again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc__board" data-board-wrap hidden>
+      <div class="pc-board" data-quiet data-board role="group" aria-label="Your ten answers" data-th-al="คำตอบทั้งสิบข้อของคุณ"></div>
+      <ul class="pc-key" aria-hidden="true">
+        <li class="pc-key--yes" data-th="ใช่">Yes</li>
+        <li class="pc-key--unsure" data-th="ไม่แน่ใจ">Not sure</li>
+        <li class="pc-key--no" data-th="ไม่ใช่">No</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container pc__fine">
+    <p data-th="แบบตรวจสอบนี้เป็นจุดเริ่มต้น ไม่ใช่คำปรึกษาทางกฎหมาย และไม่ได้ครอบคลุมทุกหน้าที่ตามกฎหมาย เช่น บางองค์กรต้องจัดให้มีเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลด้วย (มาตรา 41) การตอบ “ใช่” ครบทุกข้อไม่ได้พิสูจน์ว่าคุณปฏิบัติตามกฎหมายครบถ้วน">This is a starting point, not legal advice, and it doesn't cover every duty. For example, some organizations must also have a data protection officer (section 41). A full set of Yes answers doesn't prove that you comply with the Act.</p>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+</section>
+<script src="assets/js/pdpa-check.js" defer></script>
